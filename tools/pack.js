@@ -41,7 +41,8 @@ for (const r of rows) for (const s of [r[3], ...r[4]]) for (const x of s || []) 
 }
 const affixes = [...counts].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([x]) => x);
 
-const build = (prefer, stems) => [lines.join('\n'), ['prefer', ...prefer].join('\n'), ['stems', ...stems].join('\n'), ['affixes', ...affixes].join('\n')].join('\n#');
+const bases = [];
+const build = (prefer, stems) => [lines.join('\n'), ['prefer', ...prefer].join('\n'), ['stems', ...stems].join('\n'), ['affixes', ...affixes].join('\n'), ['bases', ...bases].join('\n')].join('\n#');
 
 Morph.load(build([], []));
 const prefer = new Set();
@@ -55,6 +56,18 @@ for (const [, hit] of Morph.recipes()) {
 }
 
 Morph.load(build(prefer, []));
+const owners = new Map();
+for (const [w, , table] of rows) for (const c in table) for (const f in table[c]) for (const t of table[c][f]) {
+  if (t === w || t === '*') continue;
+  if (!owners.has(t)) owners.set(t, new Set());
+  owners.get(t).add(w);
+}
+for (const [t, set] of owners) {
+  if (set.size < 2) continue;
+  const best = [...set].reduce((a, b) => (freq.get(b) > freq.get(a) ? b : a));
+  const now = Morph.wordsFor(t).find((p) => p.form);
+  if (now && now.base !== best) bases.push(t + '\t' + best);
+}
 const stems = new Set();
 const known = new Map();
 const isWord = (parts) => {
@@ -115,5 +128,5 @@ rows.forEach(([w, , table], i) => {
     if (!same(want, e.forms[c + f] || []) && wrong++ < 10) console.log('MISMATCH', w, c, f, want, e.forms[c + f]);
   }
 });
-console.log({ words: rows.length, forms, wrong, clash, prefer: prefer.size, needStems: dead, stems: stems.size, affixes: affixes.length,
+console.log({ words: rows.length, forms, wrong, clash, prefer: prefer.size, needStems: dead, stems: stems.size, affixes: affixes.length, bases: bases.length,
   mb: +(text.length / 1e6).toFixed(2), gz: +(zlib.gzipSync(text, { level: 9 }).length / 1e6).toFixed(2) });

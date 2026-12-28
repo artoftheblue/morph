@@ -10,6 +10,7 @@ from rapidfuzz.distance import Indel
 
 TOKEN = re.compile(r"^[A-Za-zÀ-ɏ][A-Za-zÀ-ɏ'\-]*$")
 ITEM = re.compile(r"^-?[A-Za-zÀ-ɏ'][A-Za-zÀ-ɏ'\-]*$")
+BRITISH = {'UK', 'Commonwealth', 'British', 'Australia', 'Ireland', 'New-Zealand', 'Canada'}
 DEAD = {'obsolete', 'misspelling', 'nonstandard', 'pronunciation-spelling'}
 OFFENSIVE = {'slur', 'ethnic'}
 WEAK = {'archaic', 'obsolete', 'nonstandard', 'dialectal', 'alternative', 'dated', 'misspelling', 'proscribed',
@@ -181,6 +182,7 @@ class Lex:
         self.forms = {}
         self.segs = []
         self.alt_of = []
+        self.linked = set()
         self.offensive = True
 
 
@@ -196,6 +198,9 @@ def read_wiktionary():
             continue
         if not TOKEN.match(w) or w.endswith('-'):
             continue
+        for s in senses:
+            if set(s[0]) & BRITISH and 'alt-of' in s[0]:
+                s[0] = [t for t in s[0] if t != 'nonstandard']
         live = [s for s in senses if not set(s[0]) & DEAD and 'form-of' not in s[0]]
         for tags, targets, _ in senses:
             if 'form-of' in tags:
@@ -223,6 +228,8 @@ def read_wiktionary():
         no_compare = all('not-comparable' in s[0] for s in live)
         for f, tags in forms:
             f, t = norm(f), set(tags)
+            if 'alternative' in t and not t & SKIP_FORM and TOKEN.match(f):
+                e.linked.add(f)
             if t & SKIP_FORM or f in ('-', '?', '—'):
                 continue
             key = None
@@ -258,7 +265,7 @@ def read_wiktionary():
     return lex, dead, form_of, affixes
 
 
-def read_irregular(lex):
+def read_irregular(lex, freq):
     for line in open(IRREGULAR, encoding='utf-8'):
         line = line.split('#')[0].strip()
         if not line:
@@ -271,7 +278,7 @@ def read_irregular(lex):
         for key, cell in (('ed', past), ('en', part)):
             have = [x[1] for x in table[key]]
             first = [norm(x) for x in cell.split('/')]
-            table[key] = [(False, x) for x in first + [h for h in have if h not in first]]
+            table[key] = [(False, x) for x in first + [h for h in have if h not in first and freq.get(h, 0) >= 50 and not h.endswith('ed')]]
 
 
 def read_morpholex():
@@ -304,7 +311,7 @@ def ordered(pairs):
 def main():
     freq = read_frequency()
     lex, dead, form_of, affixes = read_wiktionary()
-    read_irregular(lex)
+    read_irregular(lex, freq)
     for w, table in CLOSED.items():
         lex[w].forms['v'] = {k: [(False, f) for f in v] for k, v in table.items()}
     for ending, words in CONTRACTIONS.items():
@@ -381,6 +388,10 @@ def main():
     for w, e in lex.items():
         for t in e.alt_of:
             if t in lex:
+                variants[t].add(w)
+                variants[w].add(t)
+        for t in e.linked:
+            if t in lex and t != w and t.lower() != w.lower():
                 variants[t].add(w)
                 variants[w].add(t)
 
@@ -502,7 +513,7 @@ def main():
             base = [x for x in items if x in lex]
             if base and not set(base) & set(seen):
                 return items, 'morphynet'
-        for t in lex[w].alt_of:
+        for t in list(dict.fromkeys(lex[w].alt_of + sorted(variants.get(w, ())))):
             if t not in lex or t in seen or t == w:
                 continue
             seg = choose(t, seen + (w,))
@@ -565,6 +576,9 @@ def main():
             m = mlex.get(w)
             form_first = False
             seg, alts = final[w]
+            if m and not seg and w in forms_of and w not in WHOLE:
+                first = {'NN': 'n', 'VB': 'v', 'JJ': 'a', 'RB': 'r'}.get(m[0][0])
+                form_first = bool(first) and first not in pos
             if m and seg and any(x[0] == '+' for x in seg):
                 first = {'NN': 'n', 'VB': 'v', 'JJ': 'a', 'RB': 'r'}.get(m[0][0])
                 if first in pos:

@@ -34,7 +34,7 @@ const Morph = (() => {
     est: (w) => addVowel(w, 'est'),
   };
 
-  let words, at, lines, exact, lower, recipes, preferred, irregular, stems, affixes, roots;
+  let words, at, lines, exact, lower, recipes, preferred, irregular, stems, affixes, roots, bases;
   const cache = new Map();
 
   const isAffix = (id) => id[0] === '-' || id[id.length - 1] === '-';
@@ -125,6 +125,7 @@ const Morph = (() => {
     preferred = new Set(extra[0].split('\n').slice(1));
     stems = new Set((extra[1] || '').split('\n').slice(1));
     affixes = new Map((extra[2] || '').split('\n').slice(1).filter(Boolean).map((x) => [x, true]));
+    bases = new Map((extra[3] || '').split('\n').slice(1).filter(Boolean).map((x) => x.split('\t')));
     roots = new Set();
     for (let i = 0; i < lines.length; i++) {
       const l = lines[i];
@@ -270,14 +271,143 @@ const Morph = (() => {
       const formed = attach(a, formPiece(FALLBACK[b.t]));
       if (formed) return formed;
     }
+    if (isForm(b.parts[b.parts.length - 1])) {
+      const whole = composed(parts);
+      if (whole.length) return inherit(pick(whole, a, b), a, b);
+    }
     return null;
   }
 
   function stem(a, b) {
     const parts = a.parts.concat(b.parts);
     if (!stems.has(keyOf(parts))) return null;
-    const show = parts.map((x) => bare(x).replace(/^[-+]|-$/g, '')).join('·');
-    return inherit({ k: 'stem', t: show, parts }, a, b);
+    const slices = [...segments(a), ...segments(b)].map((s) => isForm(s.id) ? ENDINGS[s.id.slice(1)][0] : s.role === 'root' ? s.text : s.text.replace(/^-|-$/g, ''));
+    return inherit({ k: 'stem', t: slices.join(''), parts, slices }, a, b);
+  }
+
+  function composed(parts) {
+    const out = [];
+    const last = parts[parts.length - 1];
+    if (isForm(last)) {
+      const form = last.slice(1), base = parts.slice(0, -1);
+      const single = base.length === 1 ? piece(base[0]) : null;
+      const bases = single ? (single.k === 'word' ? [single] : []) : base.length ? composed(base) : [];
+      for (const b of bases) {
+        const plural = b.form === 'pl';
+        if (plural && form !== "'s" || b.form && !plural && !exact.has(b.t)) continue;
+        for (const o of inflect(b.t, form, plural)) out.push(formedPiece(b.t, form, o.t, o.pos, parts));
+      }
+    }
+    const hit = recipes.get(keyOf(parts));
+    if (hit !== undefined) for (const i of typeof hit === 'number' ? [hit] : hit) out.push(wordPiece(i, parts));
+    return out;
+  }
+
+  const DISTANCE = [];
+  function distance(a, b) {
+    const n = b.length;
+    for (let j = 0; j <= n; j++) DISTANCE[j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      let diagonal = DISTANCE[0];
+      DISTANCE[0] = i;
+      for (let j = 1; j <= n; j++) {
+        const up = DISTANCE[j];
+        DISTANCE[j] = Math.min(up + 1, DISTANCE[j - 1] + 1, diagonal + (a[i - 1] === b[j - 1] ? 0 : 1));
+        diagonal = up;
+      }
+    }
+    return DISTANCE[n];
+  }
+
+  const ENDINGS = {
+    pl: ['s', 'es', 'i', 'a', 'ae', 'e', 'en', 'im'], s3: ['s', 'es'], ing: ['ing'], ed: ['ed', 'd', 't'], en: ['en', 'n', 'ne', 'ed', 'd', 't'],
+    er: ['er', 'r'], est: ['est', 'st'], "'s": ["'s", "'"],
+  };
+  const role = (id) => isForm(id) ? 'form' : id[0] === '-' ? (id.length > 1 && id[id.length - 1] === '-' ? 'infix' : 'suffix') : id[id.length - 1] === '-' ? 'prefix' : 'root';
+  const plain = (s) => s.toLowerCase().replace(/[\s-]/g, '');
+
+  function align(text, parts, fused) {
+    const n = parts.length, L = text.length;
+    const want = parts.map((x) => plain(bare(x)));
+    const cost = (i, from, to) => {
+      const slice = plain(text.slice(from, to));
+      if (isForm(parts[i])) {
+        if (from === to) return 0.9;
+        if (fused) return 99;
+        const ends = ENDINGS[parts[i].slice(1)];
+        return ends.includes(slice) ? 0 : 0.5 + Math.min(...ends.map((e) => distance(slice, e)));
+      }
+      if (from === to) return 6;
+      return distance(slice, want[i]) * (isAffix(parts[i]) ? 1.3 : 1) + (from && text[from] === '-' ? 0.1 : 0);
+    };
+    let row = new Array(L + 1).fill(Infinity);
+    row[0] = 0;
+    const back = [];
+    for (let i = 0; i < n; i++) {
+      const next = new Array(L + 1).fill(Infinity), from = new Array(L + 1).fill(0);
+      for (let to = 0; to <= L; to++) for (let f = 0; f <= to; f++) {
+        if (row[f] === Infinity || (i === n - 1 && to !== L)) continue;
+        const c = row[f] + cost(i, f, to);
+        if (c < next[to]) { next[to] = c; from[to] = f; }
+      }
+      row = next;
+      back.push(from);
+    }
+    const cuts = [L];
+    for (let i = n - 1, at = L; i >= 0; i--) { at = back[i][at]; cuts.unshift(at); }
+    return parts.map((id, i) => ({ part: i, id, role: role(id), text: text.slice(cuts[i], cuts[i + 1]) }));
+  }
+
+  const aligned = new Map();
+  function segments(p) {
+    const n = p.parts.length;
+    if (p.slices) return p.parts.map((id, i) => ({ part: i, id, role: role(id), text: p.slices[i] }));
+    if (n < 2) return [{ part: 0, id: p.parts[0], role: p.k, text: p.t }];
+    const key = p.t + '\t' + p.parts.join(' ');
+    const known = aligned.get(key);
+    if (known) return known;
+    const last = p.parts[n - 1], base = p.parts.slice(0, -1);
+    const more = (last === '+er' || last === '+est') && /^(more|most) /.exec(p.t);
+    const owner = last === "+'s" && /('s|')$/.exec(p.t);
+    const rest = (text) => base.length > 1 ? segments({ t: text, parts: base }) : [{ part: 0, id: base[0], role: role(base[0]), text }];
+    let out;
+    if (more) out = [{ part: n - 1, id: last, role: 'form', text: more[0] }, ...rest(p.t.slice(more[0].length))];
+    else if (owner) out = [...rest(p.t.slice(0, -owner[0].length)), { part: n - 1, id: last, role: 'form', text: owner[0] }];
+    else {
+      out = align(p.t, p.parts);
+      const end = out[n - 1], stemmed = out[n - 2];
+      if (end.role === 'form' && end.text && end.id !== '+ing' && stemmed.role === 'root') {
+        const target = plain(bare(stemmed.id));
+        if (p.base === p.t || distance(plain(stemmed.text), target) / target.length > 0.5) out = align(p.t, p.parts, true);
+      }
+    }
+    if (aligned.size > 3000) aligned.clear();
+    aligned.set(key, out);
+    return out;
+  }
+
+  function cut(p, at) {
+    finish();
+    const segs = segments(p), n = p.parts.length;
+    const front = segs[0].part === n - 1;
+    const hint = { origin: p.k === 'stem' ? p.origin : p.t, whole: p.k === 'stem' ? p.whole : n };
+    const text = new Map(segs.map((s) => [s.part, s.text]));
+    const side = (from, to) => {
+      const parts = p.parts.slice(from, to);
+      if (parts.length === 1) return piece(parts[0], hint.origin, hint.whole);
+      const options = composed(parts);
+      if (options.length) {
+        const q = pick(options, { parts, ...hint }, { parts: [] });
+        if (q.t !== hint.origin) Object.assign(q, hint);
+        return q;
+      }
+      const slices = parts.map((_, i) => text.get(from + i) || '');
+      const open = role(parts[0]) === 'suffix' || role(parts[0]) === 'form', close = role(parts[parts.length - 1]) === 'prefix';
+      return { k: 'stem', t: (open ? '-' : '') + slices.join('').replace(/^-|-$/g, '') + (close ? '-' : ''), parts, slices, ...hint };
+    };
+    if (!front) return [side(0, at), side(at, n)];
+    if (at === 1) return [side(n - 1, n), side(0, n - 1)];
+    return [side(n - 1, n), side(0, at - 1), side(at - 1, n - 1)];
   }
 
   function merge(a, b) {
@@ -355,10 +485,13 @@ const Morph = (() => {
     const out = [];
     const i = exact.get(w);
     const formed = formsOf(w);
+    const usual = bases.get(w);
+    if (usual) formed.sort((a, b) => (b.base === usual) - (a.base === usual));
     if (i !== undefined) {
       const p = wordPiece(i);
       const twin = formed.findIndex((f) => keyOf(f.parts) === keyOf(p.parts));
       if (twin >= 0 && entry(i).formFirst) out.push(formed.splice(twin, 1)[0], ...formed);
+      else if (formed.length && entry(i).formFirst) out.push(...formed, p);
       else {
         if (twin >= 0) formed.splice(twin, 1);
         out.push(p, ...formed);
@@ -391,7 +524,7 @@ const Morph = (() => {
   }
 
   return {
-    FORMS, RULE, VERB, load, index, read, merge, split, others, piece, inflect, flat, keyOf, formPiece, wordsFor, isForm, isAffix,
+    FORMS, RULE, VERB, load, index, read, merge, split, cut, segments, role, others, piece, inflect, flat, keyOf, formPiece, wordsFor, isForm, isAffix,
     get size() { return words; },
     word: (i) => lines[i].slice(0, lines[i].indexOf('\t')),
     entry, stems: () => stems, recipes: () => { finish(); return recipes; },

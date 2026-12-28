@@ -1,0 +1,690 @@
+un-|not, or the reverse
+in-|not, or into
+im-|not, or into
+il-|not
+ir-|not
+non-|not
+dis-|not, or apart
+dif-|apart
+de-|down, away, or undo
+re-|again, or back
+pre-|before
+pro-|forward, or in favour of
+per-|through, or completely
+ex-|out, or former
+ef-|out
+ec-|out
+e-|out, or electronic
+en-|make, or put into
+em-|make, or put into
+con-|together
+com-|together
+col-|together
+cor-|together
+co-|together
+sub-|under
+suc-|under
+suf-|under
+sug-|under
+sup-|under
+sus-|under
+sur-|over, or under
+super-|above, or more than usual
+over-|too much, or above
+under-|too little, or below
+out-|more than, or outside
+up-|up
+down-|down
+fore-|before, or front
+mid-|middle
+mis-|wrongly
+mal-|bad
+bene-|good
+anti-|against
+contra-|against
+counter-|against, or in return
+inter-|between
+intra-|inside
+intro-|into, inwards
+trans-|across
+dia-|through, or across
+peri-|around
+circum-|around
+para-|beside, or beyond
+epi-|on, or over
+hyper-|too much
+hypo-|too little, or under
+auto-|self, or by itself
+bi-|two
+tri-|three
+quadri-|four
+uni-|one
+mono-|one
+poly-|many
+multi-|many
+semi-|half
+demi-|half
+hemi-|half
+omni-|all
+pan-|all
+macro-|large
+micro-|very small
+mini-|small
+mega-|very large
+kilo-|thousand
+centi-|hundredth
+milli-|thousandth
+tele-|far away
+photo-|light
+bio-|life
+geo-|earth
+hydro-|water
+thermo-|heat
+electro-|electricity
+psycho-|mind
+neuro-|nerves
+cardio-|heart
+astro-|stars
+aero-|air
+eco-|environment
+socio-|society
+techno-|technology
+pseudo-|false
+neo-|new
+post-|after
+ante-|before
+ultra-|beyond, or extremely
+infra-|below
+extra-|outside, or beyond
+ab-|away from
+abs-|away from
+ad-|to, or towards
+ac-|to, or towards
+af-|to, or towards
+ag-|to, or towards
+al-|to, or all
+an-|to, or without
+ap-|to, or towards
+ar-|to, or towards
+as-|to, or towards
+at-|to, or towards
+a-|on, in, to, or without
+be-|make, or all over
+ob-|against, or in the way
+oc-|against, or towards
+of-|against, or towards
+op-|against
+syn-|together
+sym-|together
+syl-|together
+self-|yourself, or by itself
+ex-|out, or former
+grand-|one generation further away
+step-|related by remarriage
+half-|half
+with-|away, or against
+se-|apart
+arch-|chief
+vice-|deputy
+proto-|first
+crypto-|hidden
+homo-|same
+hetero-|different
+iso-|equal
+ortho-|straight, or correct
+-able|can be done
+-ible|can be done
+-ble|can be done
+-al|connected with
+-ial|connected with
+-ual|connected with
+-ical|connected with
+-ic|connected with
+-tic|connected with
+-etic|connected with
+-ous|full of, or having
+-ious|full of, or having
+-eous|full of, or having
+-uous|full of, or having
+-ful|full of
+-less|without
+-y|full of, or like
+-ly|in this way
+-ish|a little, or like
+-ive|likely to, or doing
+-ative|likely to, or doing
+-ant|doing, or a person who does
+-ent|doing, or a person who does
+-ary|connected with
+-ory|connected with, or a place for
+-ar|connected with
+-an|from, or connected with
+-ian|from, or a person who works with
+-ean|from, or connected with
+-ese|from a place, or its language
+-esque|in the style of
+-like|similar to
+-some|causing, or likely to
+-ward|in this direction
+-wards|in this direction
+-wise|in this way
+-ways|in this way
+-ern|from this direction
+-fold|this many times
+-most|furthest
+-proof|protected against
+-free|without
+-ion|an action, or its result
+-tion|an action, or its result
+-sion|an action, or its result
+-ation|an action, or its result
+-ition|an action, or its result
+-ication|an action, or its result
+-isation|making something so
+-ization|making something so
+-ment|an action, or its result
+-ness|the state or quality of being
+-ity|the state or quality of being
+-ety|the state or quality of being
+-ty|the state or quality of being
+-hood|a time, state or group
+-ship|a state, position or skill
+-dom|a state, or an area ruled
+-ance|an action or state
+-ence|an action or state
+-ancy|a state or quality
+-ency|a state or quality
+-cy|a state or quality
+-acy|a state or quality
+-age|an action, result or amount
+-ure|an action, or its result
+-th|a quality, or a position in a series
+-t|an action, or its result
+-er|a person or thing that does
+-or|a person or thing that does
+-ist|a person who does or believes
+-ee|a person who receives the action
+-eer|a person who works with
+-ess|a female
+-ster|a person connected with
+-ician|a person skilled in
+-ism|a belief, system or behaviour
+-ology|the study of
+-logy|the study of
+-ologist|a person who studies
+-graph|something written or recorded
+-graphy|writing, recording or describing
+-gram|something written or drawn
+-phone|sound
+-phobia|a strong fear of
+-phobic|afraid of
+-phile|a person who loves
+-meter|a device that measures
+-ometer|a device that measures
+-metre|a unit of length
+-metry|measuring
+-scope|a device for looking
+-cide|killing
+-cracy|rule by
+-crat|a person who rules or supports
+-itis|a painful swelling
+-ectomy|cutting out
+-pathy|feeling, or illness
+-ize|make, or become
+-ise|make, or become
+-ify|make, or become
+-fy|make, or become
+-ate|make, or having
+-en|make, or made of
+-ery|a place, work or behaviour
+-ry|a place, work or behaviour
+-let|small
+-ling|small, or young
+-ette|small, or female
+-ie|small, or friendly
+-et|small
+-ette|small, or female
+-kin|small
+-self|the same person or thing
+-selves|the same people or things
+-ever|any, or no matter which
+-teen|plus ten
+-ics|a subject or activity
+-ite|a person from, or a mineral
+-oid|like, in the shape of
+-ine|like, or made of
+-ose|full of, or a sugar
+-ide|a chemical compound
+-ium|a chemical element, or a place
+-um|a thing or place
+-us|a thing or person
+-a|a thing or person
+-s|in this way
+-n't|not
+-'ll|will
+-'ve|have
+-'re|are
+-'d|had, or would
+-'m|am
+^fect|do, make
+^fact|do, make
+^fic|do, make
+^gener|kind, birth
+^terr|frighten, or earth
+^cept|take
+^ceive|take
+^capt|take
+^cip|take
+^ject|throw
+^pict|paint
+^picto|picture
+^log|word, or study
+^socio|companion, group
+^pract|do
+^sci|know
+^vive|live
+^viv|live
+^vit|life
+^preci|value
+^loc|place
+^electr|electricity
+^cide|kill
+^memor|remember
+^energ|work, power
+^appar|seen, clear
+^ident|the same
+^ordin|order
+^majest|greatness
+^pend|hang
+^pens|hang, or weigh
+^sui|yourself
+^milit|soldier
+^horr|shake with fear
+^cognize|know
+^cogn|know
+^cess|go
+^ced|go
+^cede|go
+^vis|see
+^vid|see
+^vide|see
+^volve|turn
+^volu|turn
+^crimin|crime
+^gress|step
+^intellig|understand
+^plode|burst
+^brilli|shine
+^struct|build
+^sist|stand
+^celebr|famous, honoured
+^theor|idea, viewing
+^phys|nature, the body
+^jur|law, swear
+^venge|punish in return
+^myst|secret
+^surg|work by hand
+^equi|equal
+^geni|spirit, talent
+^regul|rule
+^tele|far away
+^rupt|break
+^relig|sacred bond
+^tain|hold
+^ten|hold
+^dict|say
+^therap|treat, heal
+^sono|sound
+^separ|divide
+^popul|people
+^stitute|set up
+^stit|set up
+^cid|fall, or cut
+^incid|happen
+^incide|happen
+^sacro|holy
+^patho|feeling, suffering
+^path|feeling, suffering
+^simil|like
+^solut|loosen
+^solve|loosen
+^spect|look
+^spec|look
+^neg|say no
+^capit|head
+^feder|agreement, union
+^tempor|time
+^liber|free
+^environ|around
+^propri|own
+^charit|love, kindness
+^anxi|worry
+^nucleo|centre
+^ultim|last
+^sume|take
+^clude|shut
+^clus|shut
+^suspici|mistrust
+^oper|work
+^vacu|empty
+^corpor|body
+^corp|body
+^qualit|kind
+^mand|order
+^contra|against
+^strateg|general, plan
+^academ|school
+^compan|companion
+^litera|letter
+^satis|enough
+^homi|human
+^hom|human
+^philo|love
+^grat|thankful, pleasing
+^delic|pleasing
+^volunt|wish
+^caut|careful
+^termin|end
+^initi|begin
+^relev|lift, matter
+^econom|managing a household
+^magnific|great
+^dign|worth
+^accur|done with care
+^nym|name
+^nomin|name
+^ann|year
+^limin|doorway
+^toler|bear
+^intim|inmost
+^perman|stay
+^pacif|peace
+^voc|voice, call
+^vok|call
+^voke|call
+^lect|read, or choose
+^mechan|machine
+^fere|carry, or strike
+^fer|carry
+^herit|heir
+^hesit|stick, pause
+^communic|share
+^domin|rule, master
+^geo|earth
+^toxico|poison
+^altern|other
+^senti|feel
+^sent|feel
+^sens|feel
+^ped|foot, or child
+^podo|foot
+^liqu|flow
+^proxim|near
+^formul|form, rule
+^migr|move
+^trude|push
+^trus|push
+^vert|turn
+^vers|turn
+^negoti|business
+^gnose|know
+^innoc|harmless
+^radic|root
+^capacit|able to hold
+^evitable|avoidable
+^fract|break
+^hilar|cheerful
+^fict|make, invent
+^pharma|medicine
+^thes|put
+^thet|put
+^legitim|lawful
+^optim|best
+^sanct|holy
+^melod|song
+^prehend|grasp
+^harmon|fitting together
+^hibit|hold
+^flect|bend
+^flex|bend
+^femin|woman
+^suffici|enough
+^authent|real
+^veri|true
+^frig|cold
+^urb|city
+^phor|carry
+^bacteri|tiny living thing
+^plic|fold
+^plex|fold
+^semin|seed
+^saur|lizard
+^exo|outside
+^spire|breathe
+^spir|breathe
+^bapt|dip in water
+^carn|flesh
+^spontane|of its own will
+^calcul|small stone, count
+^agri|field
+^archaeo|ancient
+^felic|happy
+^hypn|sleep
+^ign|fire
+^cline|lean
+^clin|lean
+^phon|sound
+^regi|king, rule
+^vincible|able to be beaten
+^vinc|conquer
+^vict|conquer
+^mote|move
+^mot|move
+^mob|move
+^plement|fill
+^ple|fill
+^thermo|heat
+^therm|heat
+^alti|high
+^typo|type, model
+^adequ|equal to the need
+^semble|together, like
+^juven|young
+^contag|touch
+^tact|touch
+^tang|touch
+^pred|prey
+^tard|slow
+^pone|put
+^pos|put
+^pon|put
+^demic|people
+^dem|people
+^demo|people
+^nutri|feed
+^fratern|brother
+^matern|mother
+^patern|father
+^stell|star
+^vene|come
+^ven|come
+^vent|come
+^imit|copy
+^secute|follow
+^sequ|follow
+^phobe|fear
+^phob|fear
+^deleg|send with power
+^chrono|time
+^chron|time
+^anthropo|human
+^cise|cut
+^cis|cut
+^simultane|at the same time
+^magn|great
+^judic|judge
+^rect|straight
+^concile|bring together
+^genit|birth
+^ov|egg
+^anomal|unusual
+^loqu|speak
+^loc|place
+^junct|join
+^immin|about to happen
+^sanit|health
+^spectr|appearance
+^penetr|go inside
+^quant|how much
+^dox|belief
+^sorb|suck in
+^gam|marriage
+^hydro|water
+^hydr|water
+^fici|make
+^quadr|four
+^ideo|idea
+^vibr|shake
+^crat|rule
+^unanim|of one mind
+^turbul|disorder
+^veloc|speed
+^perpetu|lasting for ever
+^coron|crown
+^cens|judge
+^choreo|dance
+^fidel|faith
+^fid|faith
+^mascul|man
+^specul|watch, look
+^sperse|scatter
+^acoust|hearing
+^versy|turn
+^flate|blow
+^celer|fast
+^stimul|spur on
+^lumin|light
+^notar|known, noted
+^audac|bold
+^aud|hear
+^botan|plant
+^nebul|cloud
+^pessim|worst
+^claustro|closed place
+^atmo|vapour, air
+^simul|like
+^redund|overflow
+^plore|cry out
+^electro|electricity
+^amput|cut around
+^aero|air
+^gymn|exercise
+^phage|eat
+^eco|house, environment
+^derm|skin
+^merse|dip
+^mers|dip
+^ambigu|having two meanings
+^jure|swear
+^cognit|know
+^nihil|nothing
+^flict|strike
+^monit|warn
+^cultiv|farm, grow
+^articul|joint
+^noct|night
+^lign|line
+^hetero|different
+^numer|number
+^monet|money
+^naut|sailor
+^naval|ship
+^lepsy|seizure
+^greg|group, flock
+^mit|send
+^miss|send
+^miser|unhappy
+^port|carry
+^scribe|write
+^script|write
+^scrib|write
+^duce|lead
+^duct|lead
+^duc|lead
+^tract|pull
+^press|press
+^pose|put
+^posit|put
+^form|shape
+^graph|write
+^gram|write
+^fuse|pour
+^fus|pour
+^fort|strong
+^fin|end
+^cred|believe
+^curr|run
+^cur|run, or care
+^cord|heart
+^cardio|heart
+^dent|tooth
+^doc|teach
+^dorm|sleep
+^dur|last, hard
+^ego|self
+^fam|well known
+^grav|heavy
+^man|hand
+^manu|hand
+^mar|sea
+^mater|mother
+^pater|father
+^med|middle, or heal
+^ment|mind
+^min|small
+^mort|death
+^nat|born
+^nov|new
+^oct|eight
+^omni|all
+^pel|drive
+^puls|drive
+^quir|seek
+^quire|seek
+^quest|seek
+^quis|seek
+^rog|ask
+^sect|cut
+^serve|keep
+^serv|serve, keep
+^sign|mark
+^soph|wise
+^tend|stretch
+^tens|stretch
+^test|witness
+^theo|god
+^tort|twist
+^tribut|give
+^vac|empty
+^val|worth, strong
+^verb|word
+^vor|eat
+^zo|animal
+^graft|join
+^lingu|language, tongue
+^gest|carry
+^mis|send
+^medic|heal
+^astro|star
+^bio|life
+^psycho|mind
+^psych|mind
+^micro|small
+^cycl|circle
+^hum|ground, human
+^dyn|power
+^dynam|power
+^graphy|writing
+^techn|skill
+^techno|skill
+^histor|story of the past

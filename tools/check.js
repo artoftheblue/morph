@@ -20,13 +20,19 @@ function rebuild(pieces) {
   return (table[0][n - 1] || []).map((p) => p.t);
 }
 
-const report = { words: 0, wordsLost: 0, forms: 0, formsLost: 0, unread: 0, swapped: 0 };
+const report = { cuts: 0, cutsLost: 0, uneven: 0, words: 0, wordsLost: 0, forms: 0, formsLost: 0, unread: 0, swapped: 0 };
 const lost = [];
 for (let i = +shard; i < Morph.size; i += +shards) {
   const e = Morph.entry(i);
   const p = Morph.read(e.t).find((x) => x.k === 'word' && x.t === e.t);
   if (!p) { report.unread++; lost.push('unread ' + e.t); continue; }
   if (p.parts.length > 1) {
+    if (Morph.segments(p).map((s) => s.text).join('') !== e.t) { report.uneven++; lost.push('uneven ' + e.t); }
+    for (let k = 1; k < p.parts.length; k++) {
+      report.cuts++;
+      const [a, b] = Morph.cut(p, k), back = Morph.merge(a, b);
+      if (!back || back.t !== e.t) { report.cutsLost++; lost.push(`cut ${e.t} ${k}: ${a.t} + ${b.t} -> ${back && back.t}`); }
+    }
     report.words++;
     const got = rebuild(Morph.split(p));
     if (!got.includes(e.t)) { report.wordsLost++; lost.push(`${e.t} [${p.parts}] -> ${got}`); }
