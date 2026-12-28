@@ -4,7 +4,7 @@ const COLOURS = {
 };
 const FONT = 'Arial, "Liberation Sans", Helvetica, sans-serif';
 const TOUCH = matchMedia('(pointer: coarse)').matches;
-const HELP = ['Drag chips together to combine them', `Double ${TOUCH ? 'tap' : 'click'} to break a chip apart`, `${TOUCH ? 'Hold' : 'Right click'} to edit a chip`];
+const HELP = ['Drag chips together to combine them', `Double ${TOUCH ? 'tap' : 'click'} a seam to split a word there`, `${TOUCH ? 'Hold' : 'Right click'} a chip to see what it means`];
 const SAVE_KEY = 'morpholizer-board';
 const TAP_MS = 350, HOLD_MS = 500, IMMUNE_MS = 500, SLOP = 7;
 
@@ -13,7 +13,7 @@ const typed = el('typed'), maker = el('maker'), menu = el('menu'), status = el('
 
 let chips = [], sparks = [], shelf = [], readings = [];
 let U = 32, panel = { x: 0, y: 0, w: 0, h: 0 }, lift = 0;
-let ready = false, menuChip = null, hover = null, lastTap = null, family = 0, idle = 0, saveTimer = 0;
+let ready = false, menuChip = null, hover = null, seam = 0, lastTap = null, family = 0, idle = 0, saveTimer = 0;
 const drags = new Map(), touching = new Set();
 let ids = 0, jam = 0;
 
@@ -47,6 +47,7 @@ function playSound(name, volume = 1) {
 const ctx2d = () => drawingContext;
 const clamp = (v, lo, hi) => hi < lo ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v));
 const colourOf = (p) => COLOURS[p.k === 'word' ? p.pos : p.k];
+const partColour = (role) => COLOURS[role] || COLOURS.root;
 const rounded = (p) => p.k === 'word' || p.k === 'unknown';
 function shade(hex, by) {
   const n = parseInt(hex.slice(1), 16);
@@ -58,10 +59,25 @@ function measure(p, size, limit) {
   const g = ctx2d();
   g.save();
   g.font = `${size}px ${FONT}`;
-  let w = g.measureText(p.t).width + size * 1.6, s = size;
+  const segs = p.parts.length > 1 ? Morph.segments(p) : null;
+  let w, s = size, parts = null;
+  if (segs) {
+    w = 0;
+    parts = segs.map((q, i) => {
+      const left = i ? 0.2 : 0.8, right = i < segs.length - 1 ? 0.2 : 0.8;
+      const wide = q.text ? g.measureText(q.text).width + (left + right) * size : size * 0.75;
+      const x = w;
+      w += wide;
+      return { x, w: wide, left: left * size, text: q.text, role: q.role };
+    });
+  } else w = g.measureText(p.t).width + size * 1.6;
   g.restore();
-  if (w > limit) { s = size * limit / w; w = limit; }
-  return { w: Math.max(w, s * 1.95), h: s * 1.95, s };
+  if (w > limit) {
+    const k = limit / w;
+    s = size * k; w = limit;
+    if (parts) for (const q of parts) { q.x *= k; q.w *= k; q.left *= k; }
+  }
+  return { w: Math.max(w, s * 1.95), h: s * 1.95, s, parts };
 }
 
 function makeChip(p, x, y) {
@@ -71,11 +87,11 @@ function makeChip(p, x, y) {
   wake();
   return c;
 }
-const sizeChip = (c) => { const m = measure(c.p, U, width - 24); c.w = m.w; c.h = m.h; c.s = m.s; };
+const sizeChip = (c) => { const m = measure(c.p, U, width - 24); c.w = m.w; c.h = m.h; c.s = m.s; c.parts = m.parts; };
 const removeChip = (c) => {
   chips = chips.filter((o) => o !== c);
   if (menuChip === c) closeMenu();
-  if (hover === c) hover = null;
+  if (hover === c) { hover = null; seam = 0; }
 };
 
 function layout() {
@@ -132,7 +148,7 @@ function setup() {
   pixelDensity(Math.min(window.devicePixelRatio || 1, 2));
   bindPointer(c.elt);
   layout();
-  fetch('words.txt').then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((t) => {
+  download('words.txt', 'text').then((t) => {
     Morph.load(t);
     ready = true;
     status.hidden = true;
@@ -148,7 +164,7 @@ function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
   layout();
   for (const c of chips) { c.x *= fx; c.y *= fy; sizeChip(c); }
-  closeMenu();
+  placeMenu();
   wake();
 }
 
@@ -196,6 +212,7 @@ function drawChip(c, x, y, w, h, s, scale) {
   g.scale(k, k);
   g.translate(-w / 2, -h / 2);
   const box = (dy, hh) => { g.beginPath(); g.roundRect(0, dy, w, hh, r); };
+  if (c.parts) { drawParts(g, c, w, h, s, depth, box); g.restore(); return; }
   box(depth, h - depth);
   g.fillStyle = shade(base, -0.38);
   g.fill();
@@ -207,19 +224,73 @@ function drawChip(c, x, y, w, h, s, scale) {
   g.fill();
   g.lineWidth = Math.max(1, s * 0.04);
   g.strokeStyle = shade(base, -0.22);
-  if (p.k === 'stem') g.setLineDash([s * 0.2, s * 0.14]);
   g.stroke();
-  g.setLineDash([]);
+  inkFor(g, s);
+  g.textAlign = 'center';
+  g.fillText(p.t, w / 2, (h - depth) / 2 + s * 0.04);
+  g.restore();
+}
+
+function inkFor(g, s) {
   g.fillStyle = '#fff';
   g.font = `${s}px ${FONT}`;
-  g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.shadowColor = 'rgba(0,0,0,.45)';
   g.shadowBlur = s * 0.1;
   g.shadowOffsetY = s * 0.05 * pixelDensity();
-  g.fillText(p.t, w / 2, (h - depth) / 2 + s * 0.04);
-  g.restore();
 }
+
+function drawParts(g, c, w, h, s, depth, box) {
+  const p = c.p, face = h - depth, open = c.open || 0;
+  const rim = p.k === 'word' ? shade(colourOf(p), -0.3) : '#6d6f86';
+  g.save();
+  box(depth, face);
+  g.fillStyle = rim;
+  g.fill();
+  box(0, face);
+  g.clip();
+  for (const q of c.parts) {
+    const base = partColour(q.role);
+    const fill = g.createLinearGradient(0, 0, 0, face);
+    fill.addColorStop(0, shade(base, 0.08));
+    fill.addColorStop(1, shade(base, -0.1));
+    g.fillStyle = fill;
+    g.fillRect(q.x, 0, q.w + 1, face);
+  }
+  g.lineWidth = Math.max(1, s * 0.045);
+  for (const q of c.parts.slice(1)) {
+    g.strokeStyle = 'rgba(30,30,50,.34)';
+    g.beginPath(); g.moveTo(q.x, 0); g.lineTo(q.x, face); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.4)';
+    g.beginPath(); g.moveTo(q.x + g.lineWidth, 0); g.lineTo(q.x + g.lineWidth, face); g.stroke();
+  }
+  g.restore();
+  box(0, face);
+  g.lineWidth = Math.max(1, s * 0.04);
+  g.strokeStyle = rim;
+  if (p.k === 'stem') g.setLineDash([s * 0.2, s * 0.14]);
+  g.stroke();
+  g.setLineDash([]);
+  g.save();
+  inkFor(g, s);
+  g.textAlign = 'left';
+  for (const q of c.parts) if (q.text) g.fillText(q.text, q.x + q.left, face / 2 + s * 0.04);
+  g.restore();
+  if (open > 0.02 && c.parts[c.seam]) {
+    const wide = s * 0.16 * open;
+    g.fillStyle = '#fff';
+    g.fillRect(c.parts[c.seam].x - wide / 2, -2, wide, h + 4);
+  }
+}
+
+function seamAt(c, x, reach) {
+  if (!c || !c.parts) return 0;
+  const at = x - (c.x - c.w / 2);
+  let best = 0, near = reach;
+  c.parts.forEach((q, i) => { const d = Math.abs(q.x - at); if (i && d <= near) { near = d; best = i; } });
+  return best;
+}
+const seamReach = (c, touch) => touch ? 17 : Math.max(7, c.s * 0.32);
 
 function drawPanel() {
   const g = ctx2d();
@@ -262,6 +333,9 @@ function step(dt) {
   const damp = Math.exp(-1.7 * dt);
   for (const c of chips) {
     c.pop = Math.min(1, c.pop + dt * 5);
+    const target = hover === c && seam && !c.held ? 1 : 0;
+    if (target) c.seam = seam;
+    c.open = (c.open || 0) + (target - (c.open || 0)) * Math.min(1, dt * 16);
     if (c.held) continue;
     c.x += c.vx * dt; c.y += c.vy * dt;
     c.vx *= damp; c.vy *= damp;
@@ -341,8 +415,26 @@ function tryFuse(a, b) {
   return true;
 }
 
-function splitChip(c) {
-  const parts = Morph.split(c.p);
+function cutChip(c, at) {
+  const x = c.x - c.w / 2 + c.parts[at].x;
+  const pieces = Morph.cut(c.p, at);
+  if (pieces.length > 2) { scatter(c, pieces); return; }
+  const fam = ++family, gap = U * 0.25;
+  removeChip(c);
+  const [l, r] = pieces.map((p) => makeChip(p, c.x, c.y));
+  l.x = x - gap - l.w / 2;
+  r.x = x + gap + r.w / 2;
+  if (l.x < l.w / 2 + 4) { const d = l.w / 2 + 4 - l.x; l.x += d; r.x += d; }
+  if (r.x > width - r.w / 2 - 4) { const d = r.x - (width - r.w / 2 - 4); l.x -= d; r.x -= d; }
+  l.vx = -U * 3.2; r.vx = U * 3.2;
+  for (const m of [l, r]) { m.fam = fam; m.pop = 0.6; contain(m); }
+  playSound('split');
+  saveBoard();
+}
+
+const splitChip = (c) => scatter(c, Morph.split(c.p));
+
+function scatter(c, parts) {
   if (!parts.length) return;
   const fam = ++family, gap = U * 0.3;
   removeChip(c);
@@ -396,15 +488,18 @@ function bindPointer(node) {
     if (d.chip && d.chip.held) return;
     e.preventDefault();
     try { node.setPointerCapture(e.pointerId); } catch (_) {}
-    if (d.chip && e.pointerType !== 'mouse') d.hold = setTimeout(() => { if (!d.moved && chips.includes(d.chip)) { drags.delete(e.pointerId); lastTap = null; openMenu(d.chip); } }, HOLD_MS);
+    if (e.pointerType !== 'mouse') d.hold = setTimeout(() => { if (!d.moved && (d.source || chips.includes(d.chip))) { drags.delete(e.pointerId); lastTap = null; openMenu(d.chip || d.source); } }, HOLD_MS);
     drags.set(e.pointerId, d);
   });
   node.addEventListener('pointermove', (e) => {
     const x = e.clientX, y = e.clientY, d = drags.get(e.pointerId);
     if (!d) {
       if (e.pointerType === 'mouse') {
+        const was = hover, wasSeam = seam;
         hover = inPanel(x, y) ? null : boardAt(x, y);
-        node.style.cursor = hover || (inPanel(x, y) && shelfAt(x, y)) ? 'grab' : '';
+        seam = hover ? seamAt(hover, x, seamReach(hover, false)) : 0;
+        node.style.cursor = seam ? 'col-resize' : hover || (inPanel(x, y) && shelfAt(x, y)) ? 'grab' : '';
+        if (was !== hover || wasSeam !== seam) wake();
       }
       return;
     }
@@ -432,7 +527,7 @@ function bindPointer(node) {
     node.style.cursor = '';
     if (d.moved) { dropChip(d.chip); lastTap = null; } else if (d.chip && e.type === 'pointerup') {
       const t = performance.now();
-      if (lastTap && lastTap.chip === d.chip && t - lastTap.t < TAP_MS) { lastTap = null; if (chips.includes(d.chip)) splitChip(d.chip); } else lastTap = { chip: d.chip, t };
+      if (lastTap && lastTap.chip === d.chip && t - lastTap.t < TAP_MS) { lastTap = null; if (chips.includes(d.chip)) { const at = seamAt(d.chip, e.clientX, seamReach(d.chip, e.pointerType !== 'mouse')); if (at) cutChip(d.chip, at); else splitChip(d.chip); } } else lastTap = { chip: d.chip, t };
     }
     wake();
   };
@@ -440,27 +535,31 @@ function bindPointer(node) {
   node.addEventListener('pointercancel', finish);
   node.addEventListener('contextmenu', (e) => {
     e.preventDefault();
-    if (!ready || menuChip || inPanel(e.clientX, e.clientY)) return;
-    const c = boardAt(e.clientX, e.clientY);
+    if (!ready || menuChip) return;
+    const c = inPanel(e.clientX, e.clientY) ? shelfAt(e.clientX, e.clientY) : boardAt(e.clientX, e.clientY);
     if (c) openMenu(c);
   });
 }
 
 function openMenu(c) {
-  menu.textContent = '';
-  const add = (label, run, cls) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = label;
-    if (cls) b.className = cls;
-    b.onclick = () => { closeMenu(); run(); };
-    menu.append(b);
-  };
-  for (const p of Morph.others(c.p).slice(0, 6)) add(p.t, () => { c.p = p; sizeChip(c); contain(c); c.pop = 0; saveBoard(); wake(); });
-  if (c.p.parts.length > 1) add('Split', () => splitChip(c));
-  add('Delete', () => deleteChip(c), 'delete');
   menuChip = c;
+  c.vx = c.vy = 0;
+  const own = chips.includes(c), actions = [];
+  if (own) {
+    for (const p of Morph.others(c.p).slice(0, 4)) actions.push([p.t, () => { closeMenu(); c.p = p; sizeChip(c); contain(c); c.pop = 0; saveBoard(); wake(); }]);
+    if (c.p.parts.length > 1) actions.push(['Split', () => { closeMenu(); splitChip(c); }]);
+    actions.push(['Delete', () => deleteChip(c), 'delete']);
+  }
+  Card.show(menu, c.p, actions, (word) => {
+    const p = Morph.read(word)[0];
+    const n = makeChip(p, clamp(c.x, 60, width - 60), c.y - U * 2.4 - lift);
+    n.vx = (Math.random() - 0.5) * U * 12; n.vy = -U * 5;
+    contain(n);
+    playSound('put');
+    saveBoard();
+  }, placeMenu);
   menu.hidden = false;
+  menu.scrollTop = 0;
   placeMenu();
   playSound('menu');
   wake();
@@ -468,10 +567,14 @@ function openMenu(c) {
 function placeMenu() {
   if (!menuChip) return;
   const w = menu.offsetWidth, h = menu.offsetHeight, c = menuChip;
-  let y = c.y + c.h / 2 + 6;
-  if (y + h > height - 6) y = c.y - c.h / 2 - 6 - h;
-  menu.style.left = clamp(c.x - w / 2, 6, width - w - 6) + 'px';
-  menu.style.top = clamp(y, 6, height - h - 6) + 'px';
+  if (width < 640) { menu.style.left = (width - w) / 2 + 'px'; menu.style.top = height - lift - h - 8 + 'px'; return; }
+  const top = c.y - (chips.includes(c) ? 0 : lift);
+  let x = c.x + c.w / 2 + 12;
+  if (x + w > width - 8) x = c.x - c.w / 2 - 12 - w;
+  let y = top - h / 3;
+  if (x < 8) { x = c.x - w / 2; y = top - c.h / 2 - 12 - h; if (y < 8) y = top + c.h / 2 + 12; }
+  menu.style.left = clamp(x, 8, width - w - 8) + 'px';
+  menu.style.top = clamp(y, 8, height - h - 8) + 'px';
 }
 function closeMenu() { menuChip = null; menu.hidden = true; }
 
@@ -514,7 +617,7 @@ el('clear').addEventListener('click', () => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { closeMenu(); wake(); }
-  if ((e.key === 'Delete' || e.key === 'Backspace') && document.activeElement !== typed && (menuChip || hover)) { e.preventDefault(); deleteChip(menuChip || hover); }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && document.activeElement !== typed && (chips.includes(menuChip) || hover)) { e.preventDefault(); deleteChip(chips.includes(menuChip) ? menuChip : hover); }
 });
 if (window.visualViewport) {
   const follow = () => {

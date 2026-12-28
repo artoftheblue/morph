@@ -13,10 +13,11 @@
     <input id="typed" type="text" placeholder="Type a word" aria-label="Type a word" maxlength="48" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
     <button id="clear" type="button">Clear board</button>
   </form>
-  <div id="menu" hidden></div>
+  <div id="menu" role="dialog" aria-label="Word information" hidden></div>
   <div id="status" role="status">Loading words…</div>
   <script src="lib/p5.min.js"></script>
   <script src="engine.js"></script>
+  <script src="card.js"></script>
   <script src="sketch.js"></script>
 </body>
 </html>
