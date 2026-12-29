@@ -1,15 +1,18 @@
 const Morph = (() => {
   const FORMS = {
-    pl: { label: 'plural -s', from: 'n', pos: 'n', typed: ['s', 'es', 'plural', 'pluralize', 'pluralise'] },
-    s3: { label: 'he/she -s', from: 'v', pos: 'v', typed: ['s', 'es', 'he/she'] },
+    pl: { label: '-s', from: 'n', pos: 'n', typed: ['s', 'es', 'plural', 'pluralize', 'pluralise', 'he/she'] },
+    s3: { label: '-s', from: 'v', pos: 'v', typed: [] },
     ing: { label: '-ing', from: 'v', pos: 'v', typed: ['ing'] },
-    ed: { label: 'past -ed', from: 'v', pos: 'v', typed: ['ed', 'd', 'past'] },
-    en: { label: 'participle -en', from: 'v', pos: 'v', typed: ['en', 'ed', 'participle'] },
-    er: { label: 'more -er', from: 'ar', pos: '', typed: ['er', 'more', 'comparative'] },
-    est: { label: 'most -est', from: 'ar', pos: '', typed: ['est', 'most', 'superlative'] },
+    ed: { label: '-ed', from: 'v', pos: 'v', typed: ['ed', 'd', 'past'] },
+    en: { label: '-en', from: 'v', pos: 'v', typed: ['en', 'ed', 'participle'] },
+    er: { label: '-er', from: 'ar', pos: '', typed: ['er', 'more', 'comparative'] },
+    est: { label: '-est', from: 'ar', pos: '', typed: ['est', 'most', 'superlative'] },
     "'s": { label: "'s", from: 'n', pos: 'n', typed: ["'s", "'", 'possessive'] },
   };
   const FALLBACK = { '-er': 'er', '-en': 'en' };
+  const TWIN = { pl: 's3', s3: 'pl' };
+  const WHOLE_SUFFIX = new Map([['ification', ['ific', 'at', 'ion']], ['fication', ['fic', 'at', 'ion']]]);
+  const ALLOMORPH = { '-ify': ['ifi', 'ific'], '-fy': ['fi', 'fic'], '-able': ['abil'], '-ible': ['ibil'] };
   const VERB = ['s3', 'ing', 'ed', 'en'];
 
   const VOWEL = /[aeiou]/;
@@ -34,12 +37,12 @@ const Morph = (() => {
     est: (w) => addVowel(w, 'est'),
   };
 
-  let words, at, lines, exact, lower, recipes, preferred, irregular, stems, affixes, roots, bases;
+  let words, at, lines, exact, lower, recipes, preferred, irregular, stems, affixes, roots, bases, keys, uses;
   const cache = new Map();
 
   const isAffix = (id) => id[0] === '-' || id[id.length - 1] === '-';
   const isForm = (id) => id[0] === '+';
-  const bare = (id) => id[0] === '^' ? id.slice(1) : id;
+  const bare = (id) => id[0] === '^' || id[0] === '?' ? id.slice(1) : id === '-ation' ? '-at- -ion' : id;
   const keyOf = (parts) => parts.map(bare).join(' ');
 
   function readForms(code, word) {
@@ -120,6 +123,8 @@ const Morph = (() => {
     lower = new Map();
     recipes = new Map();
     irregular = new Map();
+    keys = [];
+    uses = new Map();
     flats.clear();
     cache.clear();
     preferred = new Set(extra[0].split('\n').slice(1));
@@ -165,7 +170,14 @@ const Morph = (() => {
         for (const p of parts) if (p[0] === '^') roots.add(p.slice(1));
         const key = keyOf(parts);
         const have = recipes.get(key);
-        if (have === undefined) recipes.set(key, i);
+        if (have === undefined) {
+          recipes.set(key, i);
+          const k = keys.push(key) - 1;
+          for (const p of parts) for (const x of p === '-ation' ? ['-at-', '-ion'] : [p[0] === '^' ? p.slice(1) : p]) {
+            const list = uses.get(x);
+            if (!list) uses.set(x, [k]); else if (list[list.length - 1] !== k) list.push(k);
+          }
+        }
         else if (typeof have === 'number') { if (have !== i) recipes.set(key, preferred.has(w) ? [i, have] : [have, i]); }
         else if (!have.includes(i)) preferred.has(w) ? have.unshift(i) : have.push(i);
       });
@@ -205,6 +217,7 @@ const Morph = (() => {
     if (isForm(id)) p = formPiece(id.slice(1));
     else if (isAffix(id)) p = affixPiece(id);
     else if (id[0] === '^') p = { k: 'root', t: id.slice(1), parts: [id] };
+    else if (id[0] === '?') p = { k: 'unknown', t: id.slice(1), parts: [id] };
     else {
       const i = exact.get(id);
       p = i === undefined ? { k: 'root', t: id, parts: ['^' + id] } : wordPiece(i, [id]);
@@ -251,23 +264,48 @@ const Morph = (() => {
     return found;
   }
 
-  function attach(word, f) {
-    const parts = word.parts.concat('+' + f.form);
-    const lexeme = lookup(word, f).map((i) => wordPiece(i, parts));
-    const plural = word.form === 'pl';
-    const usable = word.k === 'word' && (!word.form || exact.has(word.t));
-    const formed = plural && f.form !== "'s" ? [] : usable || plural
-      ? inflect(word.t, f.form, plural).map((o) => formedPiece(word.t, f.form, o.t, o.pos, parts)) : [];
-    const options = formed.concat(lexeme);
-    if (!options.length) return null;
-    return inherit(pick(options, word, f), word, f);
+  function lookalikes(p) {
+    if (p.parts.length > 1 || p.k === 'form' || p.k === 'unknown') return [];
+    const id = p.parts[0], core = id.replace(/^[\^-]|-$/g, '');
+    return [isAffix(id) ? '^' + core : null, core + '-', '-' + core].filter((x) => x && x !== id && uses.has(bare(x))).map((x) => [x]);
+  }
+  function stretchJoin(a, b) {
+    const found = [];
+    const forA = lookalikes(a), forB = lookalikes(b);
+    for (const [xs, ys] of [[forA, variantsOf(b)], [variantsOf(a), forB], [forA, forB]]) for (const x of xs) for (const y of ys) {
+      const parts = x.concat(y), hit = recipes.get(keyOf(parts));
+      if (hit !== undefined) for (const i of typeof hit === 'number' ? [hit] : hit) {
+        const own = [flat(entry(i).t), ...entry(i).alts.map((o) => expand(o, [entry(i).t]))].find((o) => keyOf(o) === keyOf(parts)) || parts;
+        if (!found.some((q) => q.t === entry(i).t)) found.push(wordPiece(i, own));
+      }
+    }
+    return found.length ? inherit(pick(found, a, b), a, b) : null;
   }
 
-  function join(a, b) {
+  function attach(word, f) {
+    const plural = word.form === 'pl';
+    const usable = word.k === 'word' && (!word.form || exact.has(word.t));
+    const own = f.form, twin = TWIN[own];
+    const forms = !twin ? [own] : f.origin ? [own, twin] : word.pos === 'v' ? ['s3', 'pl'] : ['pl', 's3'];
+    const suffix = Object.keys(FALLBACK).find((x) => FALLBACK[x] === own);
+    const derive = () => suffix && word.k !== 'stem' ? join(word, affixPiece(suffix), true) : null;
+    if (suffix && !f.origin && word.k === 'word' && !FORMS[own].from.includes(word.pos)) { const made = derive(); if (made) return made; }
+    const options = [];
+    for (const form of forms) {
+      const parts = word.parts.concat('+' + form);
+      const formed = plural && form !== "'s" ? [] : usable || plural
+        ? inflect(word.t, form, plural).map((o) => formedPiece(word.t, form, o.t, o.pos, parts)) : [];
+      for (const o of formed.concat(lookup(word, formPiece(form)).map((i) => wordPiece(i, parts)))) if (!options.some((x) => x.t === o.t)) options.push(o);
+    }
+    if (options.length) return inherit(pick(options, word, f), word, f);
+    return derive();
+  }
+
+  function join(a, b, strict) {
     const parts = a.parts.concat(b.parts);
     const found = lookup(a, b).map((i) => wordPiece(i, parts));
     if (found.length) return inherit(pick(found, a, b), a, b);
-    if (b.k === 'suffix' && FALLBACK[b.t] && a.k === 'word') {
+    if (!strict && b.k === 'suffix' && FALLBACK[b.t] && a.k === 'word') {
       const formed = attach(a, formPiece(FALLBACK[b.t]));
       if (formed) return formed;
     }
@@ -278,11 +316,98 @@ const Morph = (() => {
     return null;
   }
 
+  const opens = (id) => { const r = role(id); return r === 'suffix' || r === 'form'; };
+  const stemPiece = (parts, slices) => ({
+    k: 'stem', parts, slices,
+    t: (opens(parts[0]) || role(parts[0]) === 'infix' ? '-' : '') + slices.join('').replace(/^-|-$/g, '') + (['prefix', 'infix'].includes(role(parts[parts.length - 1])) ? '-' : ''),
+  });
+  function slicesOf(p) {
+    if (p.slices) return p.slices.slice();
+    const segs = segments(p), n = p.parts.length, front = n > 1 && segs[0].part === n - 1;
+    return segs.slice().sort((x, y) => x.part - y.part).map((q) => q.role === 'form' && (n < 2 || front) ? ENDINGS[q.id.slice(1)][0] : q.role === 'root' || q.role === 'unknown' || q.role === 'form' ? q.text : q.text.replace(/^-|-$/g, ''));
+  }
   function stem(a, b) {
     const parts = a.parts.concat(b.parts);
     if (!stems.has(keyOf(parts))) return null;
-    const slices = [...segments(a), ...segments(b)].map((s) => isForm(s.id) ? ENDINGS[s.id.slice(1)][0] : s.role === 'root' ? s.text : s.text.replace(/^-|-$/g, ''));
-    return inherit({ k: 'stem', t: slices.join(''), parts, slices }, a, b);
+    const left = slicesOf(a);
+    if (b.parts[0] === '-at-') left.push(left.pop().replace(/fy$/, 'fic'));
+    return inherit(stemPiece(parts, left.concat(slicesOf(b))), a, b);
+  }
+
+  function soften(left, right, id) {
+    const text = left.join('');
+    if (id === '-at-' && /fy$/.test(text)) return [text.replace(/y$/, 'ic'), right];
+    if (isForm(id) && RULE[id.slice(1)]) {
+      const form = id.slice(1), whole = RULE[form](text), end = form === 'pl' || form === 's3' ? (whole === text + 's' ? 's' : 'es') : form === 'en' ? 'ed' : form;
+      return [whole.slice(0, -end.length), end];
+    }
+    if (/^[aeiou]/.test(right)) {
+      if (/[^aeiou]y$/.test(text)) return [text.slice(0, -1) + (right[0] === 'i' ? '' : 'i'), right];
+      if (/[^eoy]e$/.test(text)) return [text.slice(0, -1), right];
+      if (doubles(text) && /^(er|ery|or|able|y|ie|ish|en|age)$/.test(right)) return [text + text[text.length - 1], right];
+    } else if (/^[a-z]/.test(right) && /[^aeiou]y$/.test(text) && text.length > 3) return [text.slice(0, -1) + 'i', right];
+    return [text, right];
+  }
+  function weld(a, b) {
+    const starts = (p) => opens(p.parts[0]), ends = (p) => role(p.parts[p.parts.length - 1]) === 'prefix';
+    if (starts(a) && !starts(b) || !starts(b) && ends(b) && !ends(a)) [a, b] = [b, a];
+    const parts = a.parts.concat(b.parts), left = slicesOf(a), right = slicesOf(b);
+    if (starts(b) && !ends(a)) {
+      const [text, first] = soften(left, right[0], b.parts[0]), last = left.length - 1, before = left.slice(0, last).join('').length;
+      if (text.length > before) { left[last] = text.slice(before); right[0] = first; }
+    }
+    return inherit(stemPiece(parts, left.concat(right)), a, b);
+  }
+
+  function leads(parts) {
+    finish();
+    const key = keyOf(parts), atoms = key.split(' ');
+    const lists = atoms.map((x) => uses.get(x));
+    if (lists.some((l) => !l)) return false;
+    const inside = ' ' + key + ' ';
+    return lists.reduce((a, b) => b.length < a.length ? b : a).some((n) => (' ' + keys[n] + ' ').includes(inside));
+  }
+
+  function partners(p, longer) {
+    finish();
+    const found = new Map();
+    const add = (side, rest, n) => {
+      const hit = recipes.get(keys[n]), key = side + rest, have = found.get(key) || { side, rest, hits: [] };
+      for (const i of typeof hit === 'number' ? [hit] : hit) have.hits.push([i, n]);
+      found.set(key, have);
+    };
+    for (const own of new Set([...variantsOf(p), ...lookalikes(p)].map(keyOf))) {
+      const lists = own.split(' ').map((x) => uses.get(x));
+      if (lists.some((l) => !l)) continue;
+      for (const n of lists.reduce((a, b) => b.length < a.length ? b : a)) {
+        const key = keys[n];
+        if (key.length <= own.length) continue;
+        if (key.startsWith(own + ' ')) add('>', key.slice(own.length + 1), n);
+        if (key.endsWith(' ' + own)) add('<', key.slice(0, -own.length - 1), n);
+        if (!longer) continue;
+        const from = (' ' + key + ' ').indexOf(' ' + own + ' ');
+        if (from <= 0 || from + own.length >= key.length) continue;
+        add(']', key.slice(from + own.length + 1).split(' ', 1)[0], n);
+        add('[', key.slice(0, from - 1).split(' ').pop(), n);
+      }
+    }
+    return [...found.values()];
+  }
+  function partner(side, rest, i, n) {
+    const key = keys[n], w = entry(i).t, size = (list) => list.join(' ').split(' ').length;
+    const parts = [flat(w), ...entry(i).alts.map((a) => expand(a, [w]))].find((x) => keyOf(x) === key);
+    const total = size([key]), wanted = size([rest]);
+    if (parts && (side === '>' || side === '<')) {
+      const edge = side === '>' ? total - wanted : wanted;
+      for (let k = 1, from = 0; k < parts.length; k++) {
+        from += size([bare(parts[k - 1])]);
+        if (from !== edge) continue;
+        const own = side === '>' ? parts.slice(k) : parts.slice(0, k);
+        return own.length === 1 ? piece(own[0]) : cut({ k: 'word', t: w, parts }, k)[side === '>' ? 1 : 0];
+      }
+    }
+    if (rest.includes(' ')) return null;
+    return piece(parts && parts.includes('^' + rest) ? '^' + rest : rest);
   }
 
   function composed(parts) {
@@ -323,12 +448,12 @@ const Morph = (() => {
     pl: ['s', 'es', 'i', 'a', 'ae', 'e', 'en', 'im'], s3: ['s', 'es'], ing: ['ing'], ed: ['ed', 'd', 't'], en: ['en', 'n', 'ne', 'ed', 'd', 't'],
     er: ['er', 'r'], est: ['est', 'st'], "'s": ["'s", "'"],
   };
-  const role = (id) => isForm(id) ? 'form' : id[0] === '-' ? (id.length > 1 && id[id.length - 1] === '-' ? 'infix' : 'suffix') : id[id.length - 1] === '-' ? 'prefix' : 'root';
+  const role = (id) => isForm(id) ? 'form' : id[0] === '?' ? 'unknown' : id[0] === '-' ? (id.length > 1 && id[id.length - 1] === '-' ? 'infix' : 'suffix') : id[id.length - 1] === '-' ? 'prefix' : 'root';
   const plain = (s) => s.toLowerCase().replace(/[\s-]/g, '');
 
   function align(text, parts, fused) {
     const n = parts.length, L = text.length;
-    const want = parts.map((x) => plain(bare(x)));
+    const want = parts.map((x) => [plain(bare(x)), ...(ALLOMORPH[x] || [])]);
     const cost = (i, from, to) => {
       const slice = plain(text.slice(from, to));
       if (isForm(parts[i])) {
@@ -338,7 +463,7 @@ const Morph = (() => {
         return ends.includes(slice) ? 0 : 0.5 + Math.min(...ends.map((e) => distance(slice, e)));
       }
       if (from === to) return 6;
-      return distance(slice, want[i]) * (isAffix(parts[i]) ? 1.3 : 1) + (from && text[from] === '-' ? 0.1 : 0);
+      return Math.min(...want[i].map((w) => distance(slice, w))) * (isAffix(parts[i]) ? 1.3 : 1) + (from && text[from] === '-' ? 0.1 : 0);
     };
     let row = new Array(L + 1).fill(Infinity);
     row[0] = 0;
@@ -401,32 +526,51 @@ const Morph = (() => {
         if (q.t !== hint.origin) Object.assign(q, hint);
         return q;
       }
-      const slices = parts.map((_, i) => text.get(from + i) || '');
-      const open = role(parts[0]) === 'suffix' || role(parts[0]) === 'form', close = role(parts[parts.length - 1]) === 'prefix';
-      return { k: 'stem', t: (open ? '-' : '') + slices.join('').replace(/^-|-$/g, '') + (close ? '-' : ''), parts, slices, ...hint };
+      return { ...stemPiece(parts, parts.map((_, i) => text.get(from + i) || '')), ...hint };
     };
     if (!front) return [side(0, at), side(at, n)];
     if (at === 1) return [side(n - 1, n), side(0, n - 1)];
     return [side(n - 1, n), side(0, at - 1), side(at - 1, n - 1)];
   }
 
-  function merge(a, b) {
-    finish();
+  function real(a, b) {
     if (a.k === 'unknown' || b.k === 'unknown') return null;
     if (a.k === 'form' && b.k === 'form') return null;
     if (b.k === 'form') return attach(a, b) || stem(a, b);
     if (a.k === 'form') return attach(b, a) || stem(b, a);
-    return join(a, b) || join(b, a) || stem(a, b) || stem(b, a);
+    return join(a, b) || join(b, a) || stem(a, b) || stem(b, a) || stretchJoin(a, b) || stretchJoin(b, a);
+  }
+  function merge(a, b, loose) {
+    finish();
+    return real(a, b) || (loose ? weld(a, b) : null);
+  }
+
+  function renew(p) {
+    finish();
+    if (p.k === 'form') return formPiece(p.form);
+    if (p.k === 'unknown') return { k: 'unknown', t: p.t, parts: ['?' + p.t] };
+    if (p.k === 'stem') return p;
+    if (p.k !== 'word') return piece(p.parts[0]);
+    if (p.parts.length === 1 && p.parts[0] === p.t && exact.has(p.t) || composed(p.parts).some((q) => q.t === p.t)) return p;
+    return wordsFor(p.t)[0] || p;
   }
 
   const split = (p) => p.parts.length < 2 ? [] : p.parts.map((id) => p.k === 'stem' ? piece(id, p.origin, p.whole) : piece(id, p.t, p.parts.length));
+
+  function starting(w, max) {
+    let lo = 0, hi = lines.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (lines[mid] < w) lo = mid + 1; else hi = mid; }
+    const out = [];
+    for (; lo < lines.length && out.length < max && lines[lo].startsWith(w); lo++) out.push(lines[lo].slice(0, lines[lo].indexOf('\t')));
+    return out;
+  }
 
   function others(p) {
     finish();
     if (p.k !== 'word') return [];
     const out = [];
     const add = (q) => { if (q.t !== p.t && !out.some((o) => o.t === q.t)) out.push(q); };
-    if (p.form) inflect(p.base, p.form).forEach((o) => add(formedPiece(p.base, p.form, o.t, o.pos, p.parts)));
+    if (p.form) for (const f of [p.form, TWIN[p.form]]) if (f) inflect(p.base, f).forEach((o) => add(formedPiece(p.base, f, o.t, o.pos, p.parts.slice(0, -1).concat('+' + f))));
     const hit = p.parts.length > 1 ? recipes.get(keyOf(p.parts)) : undefined;
     if (hit !== undefined) for (const i of typeof hit === 'number' ? [hit] : hit) add(wordPiece(i, p.parts));
     return out;
@@ -520,11 +664,12 @@ const Morph = (() => {
     if (!end && affixes.has('-' + core)) out.push(affixPiece('-' + core));
     if (start && end && affixes.has(w)) out.push(affixPiece(w));
     if (!start && !end && roots.has(core)) out.push({ k: 'root', t: core, parts: ['^' + core] });
-    return out.length ? out.slice(0, 8) : [{ k: 'unknown', t: w, parts: [w] }];
+    if (!end && WHOLE_SUFFIX.has(core)) out.push(stemPiece([core[0] === 'i' ? '-ify' : '-fy', '-at-', '-ion'], WHOLE_SUFFIX.get(core)));
+    return out.length ? out.slice(0, 8) : [{ k: 'unknown', t: w, parts: ['?' + w] }];
   }
 
   return {
-    FORMS, RULE, VERB, load, index, read, merge, split, cut, segments, role, others, piece, inflect, flat, keyOf, formPiece, wordsFor, isForm, isAffix,
+    FORMS, RULE, VERB, load, index, read, merge, split, cut, segments, role, others, piece, starting, partners, partner, leads, renew, compose: composed, inflect, flat, keyOf, formPiece, wordsFor, isForm, isAffix,
     get size() { return words; },
     word: (i) => lines[i].slice(0, lines[i].indexOf('\t')),
     entry, stems: () => stems, recipes: () => { finish(); return recipes; },

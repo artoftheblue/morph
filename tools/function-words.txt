@@ -1,0 +1,8 @@
+article|a an the
+number|one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion zero
+determiner|this that these those some any each every no all both either neither several enough another other such what which my your our their its whose
+preposition|to of in for with about at from by into before after on off over under between behind through during without within against among around below beside beyond towards toward upon until till since except despite across along above near onto via per
+conjunction|and or but if because although though unless while whereas as nor so when where whether
+pronoun|I you he she it we they me him her us them his hers ours yours theirs mine who whom something anything nothing everything someone anyone everyone nobody somebody anybody everybody myself yourself himself herself itself ourselves themselves none
+interjection|oh hey yes yeah uh hello hi wow ah goodbye
+adverb|why how there here then not too very never always often again

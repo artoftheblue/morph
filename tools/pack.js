@@ -89,6 +89,8 @@ for (const [w] of rows) {
   const parts = Morph.flat(w);
   const n = parts.length;
   if (n < 3) continue;
+  const link = parts.indexOf('-at-');
+  if (link > 0) for (const slice of [parts.slice(0, link + 1), parts.slice(link), parts.slice(link - 1), parts.slice(link - 1, link + 1)]) if (slice.length < n && !isWord(slice)) stems.add(Morph.keyOf(slice));
   const cost = [];
   for (let i = 0; i < n; i++) { cost.push([]); cost[i][i] = [0, null]; }
   for (let len = 2; len <= n; len++) for (let i = 0; i + len <= n; i++) {

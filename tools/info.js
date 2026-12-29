@@ -134,16 +134,16 @@ function finish() {
     }
   }
   const keys = [...all.keys()].filter((k) => Object.keys(all.get(k)).length).sort();
+  const old = path.join(out, 'index.json');
+  const firsts = fs.existsSync(old) ? JSON.parse(fs.readFileSync(old, 'utf8')) : keys.filter((_, i) => i % PER_FILE === 0);
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out);
-  const firsts = [];
   let raw = 0, gz = 0, big = 0;
-  for (let i = 0; i < keys.length; i += PER_FILE) {
+  for (let i = 0, n = 0; n < firsts.length; n++) {
     const part = {};
-    for (const k of keys.slice(i, i + PER_FILE)) part[k] = all.get(k);
+    for (; i < keys.length && !(keys[i] >= firsts[n + 1]); i++) part[keys[i]] = all.get(keys[i]);
     const text = JSON.stringify(part);
-    fs.writeFileSync(path.join(out, firsts.length + '.json'), text);
-    firsts.push(keys[i]);
+    fs.writeFileSync(path.join(out, n + '.json'), text);
     const z = zlib.gzipSync(text).length;
     raw += text.length; gz += z; big = Math.max(big, z);
   }

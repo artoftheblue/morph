@@ -1,5 +1,6 @@
 import collections
 import gc
+import os
 import json
 import re
 import sys
@@ -19,6 +20,7 @@ WEAK = {'archaic', 'obsolete', 'nonstandard', 'dialectal', 'alternative', 'dated
         'African-American-Vernacular', 'Southern-US', 'Early-Modern', 'suppletive', 'in-compounds', 'jocular'}
 SKIP_FORM = {'archaic', 'dialectal', 'colloquial', 'obsolete', 'misspelling', 'nonstandard', 'pronunciation-spelling', 'eye-dialect', 'error-unknown-tag'}
 POS = {'noun': 'n', 'name': 'n', 'verb': 'v', 'adj': 'a', 'adv': 'r'}
+TAGS = {'NN': 'n', 'VB': 'v', 'JJ': 'a', 'RB': 'r', 'minor': 'x'}
 FULL = {'af', 'affix', 'surf', 'surface analysis', 'af+', 'compound', 'com', 'com+', 'compound+', 'univ', 'univerbation'}
 FADED = {'archaic', 'obsolete', 'dialectal', 'nonce-word', 'rare'}
 CLOSED = {
@@ -64,6 +66,12 @@ SUFFIX_FORMS = {
     'ize': 'ise', 'ise': 'ize', 'cy': 'ancy ency acy',
 }
 GRAMMATICAL = {'-ing': '+ing', '-ed': '+ed', '-est': '+est'}
+MAKING = {'-ification', '-fication', '-ication', '-cation'}
+DOUBLED = {
+    ('-ate', '-ation'): (1, ['-ion']), ('-ate', '-ator'): (1, ['-or']), ('-able', '-ability'): (1, ['-ity']), ('-ible', '-ibility'): (1, ['-ity']),
+    ('-ic', '-icity'): (1, ['-ity']), ('-ism', '-istic'): (0, ['-ist', '-ic']), ('-ent', '-ence'): (0, ['-ence']), ('-ent', '-ency'): (0, ['-ency']),
+    ('-ant', '-ance'): (0, ['-ance']), ('-ant', '-ancy'): (0, ['-ancy']),
+}
 
 
 def norm(s):
@@ -290,7 +298,7 @@ def read_morpholex():
             continue
         items = []
         neo = re.search('[aeo]log', w.lower())
-        for pre, root, suf in re.findall(r'<([^<>(){}]+)<|\(([^)]+)\)|>([^<>(){}]+)>', segm):
+        for pre, root, suf in re.findall(r'<([^<>(){}]+)<|\(([^()<>{}]+)\)|>([^<>(){}]+)>', segm):
             items.append(pre + '-' if pre else ('^^' if root == 'log' and neo else '^') + root if root else '-' + suf)
         if not items:
             continue
@@ -308,6 +316,18 @@ def ordered(pairs):
     return out
 
 
+def read_function():
+    out = {}
+    for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'function-words.txt'), encoding='utf-8'):
+        kind, words = line.strip().split('|')
+        for w in words.split():
+            out[w] = kind
+    return out
+
+
+FUNCTION = read_function()
+
+
 def main():
     freq = read_frequency()
     lex, dead, form_of, affixes = read_wiktionary()
@@ -321,6 +341,8 @@ def main():
         e = lex.setdefault(w, Lex())
         e.pos = e.pos or [(False, 'x')]
         e.segs = [seg]
+    for w in FUNCTION:
+        lex.setdefault(w, Lex())
     mrows, mfree = read_morpholex()
     by_lower = collections.defaultdict(list)
     for w in lex:
@@ -359,6 +381,8 @@ def main():
         r = x.lstrip('^')
         if x[:2] == '^^':
             return x[1:]
+        if r == 'un':
+            return '^un' if x[0] == '^' else 'un-'
         if x[0] == '^':
             options = [o for o in by_lower.get(r.lower(), []) if inside[:1].isupper() or not o[:1].isupper()]
             if r not in lex and options:
@@ -366,7 +390,7 @@ def main():
             if r in lex:
                 stem = os_prefix(inside.lower(), r.lower())
                 if stem < len(r) - 1:
-                    for o in variants.get(r, ()):
+                    for o in sorted(variants.get(r, ())):
                         if os_prefix(inside.lower(), o.lower()) > stem:
                             return o
                 if r.lower() in mfree or freq.get(r.lower(), 0) >= 400:
@@ -490,9 +514,41 @@ def main():
                     alts = [a for a in alts if a != choose(y, seen + (w,))]
                     pick = [y, '+' + k]
                     break
-        final[w] = (pick, [a for a in alts if a != pick])
+        pick = tidy(w, pick, seen)
+        alts = [tidy(w, a, seen) for a in alts]
+        final[w] = (pick, [a for i, a in enumerate(alts) if a and a != pick and a not in alts[:i]])
         source[origin] += 1
         return pick
+
+    def tidy(w, items, seen):
+        if items and items[-1] in lex and items[-1].endswith('fication'):
+            return items
+        for end in ('ification', 'fication'):
+            if not w.endswith(end) or items and items[-1] not in MAKING | {'-ion', '-ation'} and w not in items:
+                continue
+            verb = w[:-len(end)] + end[:-7] + 'y'
+            if verb in lex and verb not in seen:
+                return [verb, '-at-', '-ion']
+            base = list(items or [])
+            while base and base[-1] in MAKING | {'-ion', '-ation', '-ify', '-fy', '-ic', '-ate'}:
+                base.pop()
+            return base + ['-ify' if end[0] == 'i' else '-fy', '-at-', '-ion'] if base and w not in base else items
+        if not items:
+            return items
+        if items[-1] == '-ication':
+            return items[:-1] + ['-ation']
+        out = []
+        for x in items:
+            if out and out[-1] in ('-ify', '-fy') and x in ('-ion', '-ation'):
+                out += ['-at-', '-ion']
+            else:
+                out.append(x)
+        if len(out) == 2 and out[0] in lex and out[0] not in seen:
+            base = flat(out[0], seen + (w,))
+            keep, tail = DOUBLED.get((base[-1], out[1]), (1, None))
+            if tail:
+                return ([out[0]] if keep else base[:-1]) + tail
+        return out
 
     def adverb(w, seen):
         base = w[:-2]
@@ -521,7 +577,7 @@ def main():
                 continue
             best = None
             for i, x in enumerate(seg):
-                options = variants.get(x, ()) if x in lex else spelling.get(x, ())
+                options = sorted(variants.get(x, ())) if x in lex else spelling.get(x, ())
                 for o in options:
                     if o == w or o in seen:
                         continue
@@ -586,6 +642,12 @@ def main():
                     pos.insert(0, first)
                 elif first:
                     form_first = True
+            if m and not form_first:
+                usual = [TAGS.get(t) for t in m[0]]
+                pos.sort(key=lambda c: usual.index(c) if c in usual else len(usual))
+            if w in FUNCTION:
+                own = 'r' if FUNCTION[w] == 'adverb' else 'x'
+                pos = [own] + [c for c in pos if c != own]
             forms = {c: {k: ordered(v) for k, v in t.items()} for c, t in e.forms.items() if t}
             for c, t in forms.items():
                 for k, v in t.items():
