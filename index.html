@@ -9,15 +9,27 @@
 </head>
 <body>
   <main id="stage"></main>
+  <div id="tools">
+    <button id="farther" type="button" aria-label="Zoom out">−</button>
+    <button id="nearer" type="button" aria-label="Zoom in">+</button>
+    <button id="all" type="button">Show all</button>
+    <button id="join" type="button" role="switch" aria-checked="false">Join anything</button>
+    <button id="clear" type="button">Clear<span> board</span></button>
+  </div>
   <form id="maker" autocomplete="off">
-    <input id="typed" type="text" placeholder="Type a word" aria-label="Type a word" maxlength="48" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
-    <button id="clear" type="button">Clear board</button>
+    <div id="tabs" role="tablist"></div>
+    <div id="list"><div id="room"></div></div>
+    <div id="field">
+      <input id="typed" type="text" placeholder="Search or type a word" aria-label="Search or type a word" maxlength="48" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <button id="again" type="button" hidden>Shuffle</button>
+    </div>
   </form>
   <div id="menu" role="dialog" aria-label="Word information" hidden></div>
   <div id="status" role="status">Loading words…</div>
   <script src="lib/p5.min.js"></script>
   <script src="engine.js"></script>
   <script src="card.js"></script>
+  <script src="suggest.js"></script>
   <script src="sketch.js"></script>
 </body>
 </html>

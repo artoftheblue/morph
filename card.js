@@ -3,7 +3,7 @@ const download = (url, kind, tries = 4, wait = 600) => fetch(url)
   .catch((e) => { if (tries < 2) throw e; return new Promise((go) => setTimeout(go, wait)).then(() => download(url, kind, tries - 1, wait * 2)); });
 
 const Card = (() => {
-  const ROLE = { prefix: 'prefix', suffix: 'suffix', infix: 'link', root: 'root', form: 'ending' };
+  const ROLE = { prefix: 'prefix', suffix: 'suffix', infix: 'link', root: 'root', form: 'ending', unknown: 'unknown' };
   const FORM = {
     pl: ['plural', 'More than one.', 'cat → cats, child → children'],
     s3: ['he/she form', 'What he, she or it does.', 'go → goes, try → tries'],
@@ -55,7 +55,7 @@ const Card = (() => {
     for (const s of segs) {
       const id = p.parts[s.part], info = infos.get(id);
       const row = make('div', 'part');
-      const tag = make('span', 'tag', Morph.isForm(id) ? Morph.FORMS[id.slice(1)].label : id.replace('^', ''));
+      const tag = make('span', 'tag', Morph.isForm(id) ? Morph.FORMS[id.slice(1)].label : id.replace(/^[\^?]/, ''));
       tag.style.background = COLOURS[s.role];
       const meaning = Morph.isForm(id) ? FORM[id.slice(1)][0] : info && info.m ? info.m : '';
       row.append(tag, make('span', 'role', ROLE[s.role]), make('span', 'meaning', meaning));
@@ -123,7 +123,7 @@ const Card = (() => {
       if (info && p.k === 'word' && !p.form) body.append(soundLine(info));
       if (p.k === 'word' && p.form) body.append(make('p', 'note', `${OF[p.form]} ${p.base}`));
       if (p.parts.length > 1) body.append(partRows(p, infos));
-      if (p.k === 'form') { body.append(make('p', 'note', FORM[p.form][1]), make('q', '', FORM[p.form][2])); }
+      if (p.k === 'form') for (const f of p.t === '-s' && !p.origin ? ['pl', 's3'] : [p.form]) body.append(make('h3', '', FORM[f][0]), make('p', '', FORM[f][1]), make('q', '', FORM[f][2]));
       else if (p.k === 'unknown') body.append(make('p', 'note', 'Not in the word list.'));
       else if (state) body.append(make('p', 'note', state));
       if (info && info.m && p.parts.length === 1) body.append(make('p', 'note', info.m));
