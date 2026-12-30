@@ -10,6 +10,8 @@ SKIP = {'form-of', 'obsolete', 'misspelling', 'nonstandard', 'pronunciation-spel
 MARK = {'archaic', 'dated', 'rare', 'dialectal', 'historical', 'informal', 'slang', 'colloquial', 'vulgar', 'offensive',
         'derogatory', 'formal', 'literary', 'humorous', 'US', 'UK', 'Australia', 'Scotland', 'figuratively', 'plural-only'}
 
+PHRASES = {w for w in (orjson.loads(l)[0] for l in open(sys.argv[4], 'rb')) if ' ' in w} if len(sys.argv) > 4 else set()
+
 
 def ipa(sounds):
     out = {}
@@ -37,7 +39,7 @@ def work(block):
         if not line:
             continue
         e = orjson.loads(line)
-        if e.get('lang_code') != 'en' or ' ' in e['word'].strip():
+        if e.get('lang_code') != 'en' or ' ' in e['word'].strip() and e['word'] not in PHRASES:
             continue
         senses = []
         for s in e.get('senses', []):

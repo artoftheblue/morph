@@ -23,9 +23,7 @@ col-|together
 cor-|together
 co-|together
 sub-|under
-suc-|under
 suf-|under
-sug-|under
 sup-|under
 sus-|under
 sur-|over, or under
@@ -39,7 +37,6 @@ fore-|before, or front
 mid-|middle
 mis-|wrongly
 mal-|bad
-bene-|good
 anti-|against
 contra-|against
 counter-|against, or in return
@@ -75,20 +72,6 @@ kilo-|thousand
 centi-|hundredth
 milli-|thousandth
 tele-|far away
-photo-|light
-bio-|life
-geo-|earth
-hydro-|water
-thermo-|heat
-electro-|electricity
-psycho-|mind
-neuro-|nerves
-cardio-|heart
-astro-|stars
-aero-|air
-eco-|environment
-socio-|society
-techno-|technology
 pseudo-|false
 neo-|new
 post-|after
@@ -97,7 +80,6 @@ ultra-|beyond, or extremely
 infra-|below
 extra-|outside, or beyond
 ab-|away from
-abs-|away from
 ad-|to, or towards
 ac-|to, or towards
 af-|to, or towards
@@ -111,30 +93,20 @@ at-|to, or towards
 a-|on, in, to, or without
 be-|make, or all over
 ob-|against, or in the way
-oc-|against, or towards
-of-|against, or towards
 op-|against
 syn-|together
 sym-|together
-syl-|together
-self-|yourself, or by itself
-ex-|out, or former
-grand-|one generation further away
 step-|related by remarriage
-half-|half
 with-|away, or against
 se-|apart
 arch-|chief
 vice-|deputy
 proto-|first
-crypto-|hidden
 homo-|same
 hetero-|different
 iso-|equal
-ortho-|straight, or correct
 -able|can be done
 -ible|can be done
--ble|can be done
 -al|connected with
 -ial|connected with
 -ual|connected with
@@ -179,7 +151,6 @@ ortho-|straight, or correct
 -sion|an action, or its result
 -ation|an action, or its result
 -ition|an action, or its result
--ication|an action, or its result
 -isation|making something so
 -ization|making something so
 -ment|an action, or its result
@@ -244,7 +215,6 @@ ortho-|straight, or correct
 -ette|small, or female
 -ie|small, or friendly
 -et|small
--ette|small, or female
 -kin|small
 -self|the same person or thing
 -selves|the same people or things
@@ -268,14 +238,10 @@ ortho-|straight, or correct
 -'d|had, or would
 -'m|am
 ^fect|do, make
-^fact|do, make
-^fic|do, make
 ^gener|kind, birth
 ^terr|frighten, or earth
 ^cept|take
 ^ceive|take
-^capt|take
-^cip|take
 ^ject|throw
 ^pict|paint
 ^picto|picture
@@ -284,8 +250,6 @@ ortho-|straight, or correct
 ^pract|do
 ^sci|know
 ^vive|live
-^viv|live
-^vit|life
 ^preci|value
 ^loc|place
 ^electr|electricity
@@ -297,20 +261,13 @@ ortho-|straight, or correct
 ^ordin|order
 ^majest|greatness
 ^pend|hang
-^pens|hang, or weigh
 ^sui|yourself
 ^milit|soldier
 ^horr|shake with fear
 ^cognize|know
-^cogn|know
 ^cess|go
-^ced|go
-^cede|go
 ^vis|see
-^vid|see
-^vide|see
 ^volve|turn
-^volu|turn
 ^crimin|crime
 ^gress|step
 ^intellig|understand
@@ -332,15 +289,12 @@ ortho-|straight, or correct
 ^rupt|break
 ^relig|sacred bond
 ^tain|hold
-^ten|hold
 ^dict|say
 ^therap|treat, heal
 ^sono|sound
 ^separ|divide
 ^popul|people
 ^stitute|set up
-^stit|set up
-^cid|fall, or cut
 ^incid|happen
 ^incide|happen
 ^sacro|holy
@@ -348,9 +302,7 @@ ortho-|straight, or correct
 ^path|feeling, suffering
 ^simil|like
 ^solut|loosen
-^solve|loosen
 ^spect|look
-^spec|look
 ^neg|say no
 ^capit|head
 ^feder|agreement, union
@@ -364,12 +316,9 @@ ortho-|straight, or correct
 ^ultim|last
 ^sume|take
 ^clude|shut
-^clus|shut
-^suspici|mistrust
 ^oper|work
 ^vacu|empty
 ^corpor|body
-^corp|body
 ^qualit|kind
 ^mand|order
 ^contra|against
@@ -401,8 +350,6 @@ ortho-|straight, or correct
 ^perman|stay
 ^pacif|peace
 ^voc|voice, call
-^vok|call
-^voke|call
 ^lect|read, or choose
 ^mechan|machine
 ^fere|carry, or strike
@@ -415,8 +362,6 @@ ortho-|straight, or correct
 ^toxico|poison
 ^altern|other
 ^senti|feel
-^sent|feel
-^sens|feel
 ^ped|foot, or child
 ^podo|foot
 ^liqu|flow
@@ -424,9 +369,7 @@ ortho-|straight, or correct
 ^formul|form, rule
 ^migr|move
 ^trude|push
-^trus|push
 ^vert|turn
-^vers|turn
 ^negoti|business
 ^gnose|know
 ^innoc|harmless
@@ -447,7 +390,6 @@ ortho-|straight, or correct
 ^harmon|fitting together
 ^hibit|hold
 ^flect|bend
-^flex|bend
 ^femin|woman
 ^suffici|enough
 ^authent|real
@@ -477,11 +419,7 @@ ortho-|straight, or correct
 ^phon|sound
 ^regi|king, rule
 ^vincible|able to be beaten
-^vinc|conquer
-^vict|conquer
 ^mote|move
-^mot|move
-^mob|move
 ^plement|fill
 ^ple|fill
 ^thermo|heat
@@ -492,27 +430,19 @@ ortho-|straight, or correct
 ^semble|together, like
 ^juven|young
 ^contag|touch
-^tact|touch
-^tang|touch
 ^pred|prey
 ^tard|slow
 ^pone|put
-^pos|put
-^pon|put
 ^demic|people
 ^dem|people
 ^demo|people
 ^nutri|feed
 ^fratern|brother
-^matern|mother
-^patern|father
 ^stell|star
 ^vene|come
 ^ven|come
-^vent|come
 ^imit|copy
 ^secute|follow
-^sequ|follow
 ^phobe|fear
 ^phob|fear
 ^deleg|send with power
@@ -530,7 +460,6 @@ ortho-|straight, or correct
 ^ov|egg
 ^anomal|unusual
 ^loqu|speak
-^loc|place
 ^junct|join
 ^immin|about to happen
 ^sanit|health
@@ -568,7 +497,6 @@ ortho-|straight, or correct
 ^lumin|light
 ^notar|known, noted
 ^audac|bold
-^aud|hear
 ^botan|plant
 ^nebul|cloud
 ^pessim|worst
@@ -585,7 +513,6 @@ ortho-|straight, or correct
 ^eco|house, environment
 ^derm|skin
 ^merse|dip
-^mers|dip
 ^ambigu|having two meanings
 ^jure|swear
 ^cognit|know
@@ -600,93 +527,493 @@ ortho-|straight, or correct
 ^numer|number
 ^monet|money
 ^naut|sailor
-^naval|ship
 ^lepsy|seizure
 ^greg|group, flock
-^mit|send
-^miss|send
-^miser|unhappy
-^port|carry
-^scribe|write
-^script|write
-^scrib|write
-^duce|lead
 ^duct|lead
-^duc|lead
-^tract|pull
-^press|press
-^pose|put
-^posit|put
-^form|shape
-^graph|write
 ^gram|write
-^fuse|pour
-^fus|pour
-^fort|strong
-^fin|end
-^cred|believe
-^curr|run
-^cur|run, or care
-^cord|heart
 ^cardio|heart
 ^dent|tooth
-^doc|teach
-^dorm|sleep
-^dur|last, hard
 ^ego|self
-^fam|well known
-^grav|heavy
-^man|hand
-^manu|hand
 ^mar|sea
-^mater|mother
-^pater|father
-^med|middle, or heal
-^ment|mind
-^min|small
-^mort|death
-^nat|born
-^nov|new
 ^oct|eight
 ^omni|all
 ^pel|drive
-^puls|drive
-^quir|seek
-^quire|seek
-^quest|seek
-^quis|seek
-^rog|ask
-^sect|cut
-^serve|keep
-^serv|serve, keep
-^sign|mark
 ^soph|wise
 ^tend|stretch
-^tens|stretch
-^test|witness
 ^theo|god
-^tort|twist
-^tribut|give
-^vac|empty
-^val|worth, strong
-^verb|word
-^vor|eat
 ^zo|animal
-^graft|join
 ^lingu|language, tongue
 ^gest|carry
 ^mis|send
-^medic|heal
 ^astro|star
 ^bio|life
 ^psycho|mind
 ^psych|mind
-^micro|small
 ^cycl|circle
-^hum|ground, human
-^dyn|power
-^dynam|power
-^graphy|writing
 ^techn|skill
 ^techno|skill
-^histor|story of the past
+-ia|names a place, a condition or a group
+-man|a person who does or comes from
+-woman|a woman who does or comes from
+-on|a particle, a unit or a thing
+-sis|an action, process or condition
+-osis|a process or a disease
+-oma|a swelling or tumour
+-itude|a state or quality
+-it|makes a noun or a verb from a Latin root
+-in|a substance, or a name ending
+-ice|a quality or an act
+-id|having a quality, or a thing of a kind
+-ey|full of or like, or a pet name
+-le|a repeated or small action, or a tool
+-ware|goods of one kind
+-n|belonging to a place or a person
+-o|a casual or name ending
+-i|from a country, or a plural
+-son|son of
+-in-law|related by marriage
+-aire|a person who has or does
+-mate|a person who shares something
+-our|a quality or state
+-ile|able to, or to do with
+-ade|an action, or a drink
+-ally|in this way
+-ass|makes an adjective stronger, in slang
+-side|beside, or the side of
+-craft|a skill, or a vehicle
+-istan|the land of
+-stan|the land of
+-kind|a whole group of beings
+-ella|a small or female one
+-ina|a small or female one
+-ard|a person who does something too much
+-atic|to do with
+-ier|a person who works with
+-borne|carried by
+-ule|a small one
+-head|a person, often an unkind word
+-ock|a small one
+-istic|like, or to do with
+-istics|the study or practice of
+-atory|to do with, or a place for
+-ac|to do with, or a person who has
+-iac|a person who has a condition
+-land|the country or area of
+-otic|to do with a process or disease
+-icity|the quality of being
+-ability|being able to
+-ibility|being able to
+-shire|a county
+-ville|a town
+-mobile|a vehicle
+-wear|clothes
+-ome|a whole set or body
+-ivore|an eater of
+-one|a chemical of this kind
+-ane|a chemical of this kind
+-ator|a person or thing that does
+-care|looking after
+-burger|a burger with
+-by|a village, in place names
+-ton|a town, in place names
+-off|away, or finished
+-mas|a festival
+-cha|you, in casual speech
+-end|a thing that must be done
+-ot|a person from or of
+-ites|a group or a mineral
+-s-|joins two words
+-o-|joins two parts
+-i-|joins two parts
+-a-|joins two parts
+meta-|beyond, about itself, or change
+di-|two, or apart
+by-|beside, or less important
+penta-|five
+pent-|five
+ana-|up, back or again
+apo-|away from
+octo-|eight
+eu-|good, or well
+dys-|bad, or difficult
+retro-|backwards, or in the past
+for-|away, against, or completely
+on-|on, or starting
+du-|two
+^neuro|nerves
+^neur|nerves
+^aer|air
+^crypto|hidden
+^ortho|straight, or correct
+^arachno|spiders
+^dactyl|a finger or toe
+^amphib|both kinds of life, on land and in water
+^gen|birth, or making
+^necess|must be
+^veget|plants
+^rever|respect
+^journ|a day
+^pregn|with child
+^apolog|saying sorry
+^verse|turned
+^vey|to see
+^lysis|breaking up, or loosening
+^fasc|a bundle
+^volcan|the god of fire
+^flor|a flower
+^logue|talk
+^allerg|a bad reaction
+^thetic|put, or placed
+^illion|a very large number
+^orchestr|a group of musicians
+^caval|a horse
+^cracy|rule by
+^foc|the centre point
+^suspic|looking at with doubt
+^gon|a corner or angle
+^crite|to judge, or to act
+^guarant|a promise
+^illus|playing tricks
+^ballist|throwing
+^barbar|a foreigner, or wild
+^monast|living alone
+^propag|to spread
+^funer|burying the dead
+^fragr|a sweet smell
+^sorcer|magic
+^vir|poison, or a virus
+^phenomen|something seen
+^prud|wise, or careful
+^nom|a law, or a way of managing
+^magister|a master
+^scape|a view
+^pover|poor
+^adulter|to spoil
+^holo|whole
+^here|to stick
+^anatom|cutting up
+^melanchol|sadness
+^promin|sticking out
+^tyran|a cruel ruler
+^hyster|the womb
+^silic|flint
+^exorc|driving out with an oath
+^aes|to feel
+^arch|a ruler, or first
+^jubil|shouting for joy
+^oblivi|forgetting
+^prodig|a wonder, or a waste
+^delir|out of your mind
+^nostalg|longing for home
+^aristo|the best
+^infern|hell
+^noia|the mind
+^tom|a cut
+^tomy|cutting into
+^chlor|green, or chlorine
+^chloro|green, or chlorine
+^feroc|wild, or fierce
+^coloss|a giant statue
+^meteo|high in the air
+^bol|to throw
+^nitro|the gas nitrogen
+^nitr|the gas nitrogen
+^sulph|the yellow element sulphur
+^sulf|the yellow element sulphur
+^penit|sorry for
+^cyan|blue
+^irrit|to annoy
+^summar|the total
+^ethn|a people
+^ethno|a people
+^phile|a lover of
+^phil|love
+^heres|a belief that is not allowed
+^andr|a man
+^andro|a man
+^avi|a bird
+^abdomin|the belly
+^somn|sleep
+^utero|the womb
+^pecc|to do wrong
+^ops|seeing
+^pedo|a child
+^paedo|a child
+^calc|lime, or chalk
+^neutr|neither
+^horo|an hour, or time
+^esthesia|feeling
+^aesthesia|feeling
+^diabol|the devil
+^hiero|holy
+^gynaec|a woman
+^gyneco|a woman
+^gynaeco|a woman
+^tox|poison
+^analog|matching
+^prosth|added on
+^obstin|stubborn
+^decad|falling away
+^resili|jumping back
+^schizo|split
+^irrig|to bring water
+^onym|a name
+^phrenia|the mind
+^crani|the skull
+^cranio|the skull
+^vener|respect
+^narciss|a boy who loved his own face
+^hume|the ground
+^syllab|taken together
+^pede|a foot
+^rheuma|a flow
+^seism|shaking
+^seismo|shaking
+^hepat|the liver
+^hepato|the liver
+^ciner|ashes
+^lith|a stone
+^litho|a stone
+^antagon|a fight against
+^phosphor|bringing light
+^ferv|boiling hot
+^narco|sleep, or drugs
+^gono|seed, or a corner
+^trepid|shaking with fear
+^lubric|slippery
+^util|useful
+^pod|a foot
+^burse|a purse
+^cosmo|the world, or space
+^anthrop|human
+^morpho|shape
+^gastro|the stomach
+^gastr|the stomach
+^dermat|skin
+^dermato|skin
+^osteo|bone
+^oste|bone
+^arthr|a joint
+^arthro|a joint
+^haemo|blood
+^hemo|blood
+^haemat|blood
+^hemat|blood
+^hemato|blood
+^haemato|blood
+^leuko|white
+^leuco|white
+^erythro|red
+^melan|black
+^melano|black
+^xeno|foreign, or strange
+^necro|dead
+^pyro|fire
+^cryo|very cold
+^helio|the sun
+^seleno|the moon
+^zoo|animals
+^phyto|plants
+^dendro|trees
+^myco|a fungus
+^entomo|insects
+^ornitho|birds
+^ichthyo|fish
+^herpeto|creeping animals
+^dino|terrible
+^saurus|a lizard
+^ptero|a wing
+^pter|a wing
+^brachio|the arm
+^cephalo|the head
+^cephal|the head
+^rhino|the nose
+^rhin|the nose
+^ophthalmo|the eye
+^oto|the ear
+^odont|a tooth
+^cyto|a cell
+^cyte|a cell
+^histo|body tissue
+^myo|muscle
+^nephro|the kidneys
+^nephr|the kidneys
+^pneumo|the lungs, or air
+^broncho|the pipes in the lungs
+^immuno|protection from illness
+^chemo|chemicals
+^magneto|magnets
+^gyro|turning
+^cyclo|a circle
+^spectro|a range of colours or waves
+^acro|high, or the tip
+^acr|high, or the tip
+^agro|fields and farming
+^aqua|water
+^carbo|coal, or carbon
+^ferro|iron
+^petro|rock, or oil
+^paleo|very old
+^palaeo|very old
+^archeo|very old
+^lexico|words
+^logo|words
+^the|a god
+^mytho|old stories
+^biblio|books
+^topo|a place
+^top|a place
+^carto|maps
+^steno|narrow
+^calli|beautiful
+^caco|bad
+^porno|selling the body
+^strato|a layer
+^iono|electrically charged
+^spher|a ball
+^metr|measuring
+^stat|standing still
+^stato|standing still
+^phono|a sound
+^troph|food, or growth
+^trop|turning
+^tropo|turning
+^phag|to eat
+^plasm|something shaped
+^plast|shaped
+^rrhea|a flow
+^rrhoea|a flow
+^algia|pain
+^alg|pain
+^emia|in the blood
+^aemia|in the blood
+^kinesis|movement
+^kinet|movement
+^drome|a running track
+^glyph|a carving
+^agog|leading
+^agogue|a leader
+^fuge|to run away
+^petal|seeking
+^centri|the middle
+^horti|a garden
+^vore|an eater of
+^iatr|a healer
+^insta|at once
+^eroto|love and desire
+^klepto|stealing
+^megalo|very big
+^nympho|a bride
+^mono|one
+^sito|food
+^syn|together
+^vas|a tube
+^vaso|a tube
+^xylo|wood
+^lipo|fat
+^gluco|sugar
+^glyco|sugar
+^lacto|milk
+^oxy|sharp, or oxygen
+^hypno|sleep
+^onco|a tumour
+^geronto|old people
+^iso|equal
+^tacho|speed
+^robo|a robot
+^acu|a needle
+^crypt|hidden
+^chrom|colour
+^chromo|colour
+^organo|living parts
+^spiro|a spiral, or breath
+^thyro|the thyroid gland
+^somato|the body
+^some|a body
+^mechano|machines
+^pharmaco|medicine
+^chondr|cartilage
+^chondro|cartilage
+^branch|gills
+^fluor|the gas fluorine, or a glow
+^fluoro|the gas fluorine, or a glow
+^cran|part of the word cranberry only
+^non|not
+^pre|before
+^col|together
+^super|above, or more than usual
+^mal|bad
+^hyper|too much
+^bi|two
+^tri|three
+^quadri|four
+^poly|many
+^multi|many
+^pan|all
+^mini|small
+^neo|new
+^an|to, or without
+^proto|first
+^homo|same
+^meta|beyond, about itself, or change
+^di|two, or apart
+^penta|five
+^pent|five
+^ana|up, back or again
+^octo|eight
+^dys|bad, or difficult
+^port|to carry
+^scribe|to write
+^script|written
+^pose|to put
+^tract|to pull
+^sect|to cut
+^tort|to twist
+^vent|to come
+^vest|clothing
+^cede|to go, or to give way
+^fuse|to pour
+^cord|the heart
+^miss|to send
+^sent|to feel
+^solve|to loosen
+^tact|to touch
+^cur|to run
+^ply|to fold
+^sign|a mark
+^quest|to ask
+^tribute|to give
+^fine|an end, or a limit
+^test|to be a witness
+^tail|to cut
+^tent|stretched, or held
+^vise|to see
+^vice|to see
+^hale|to breathe
+^crease|to grow
+^scent|to climb
+^liver|free
+^light|to charm
+^bate|to beat
+^feat|to do
+^cute|to follow
+^cite|to call
+^lapse|to slip
+^prove|good, or useful
+^mend|a fault
+^late|carried
+^close|to shut
+^tense|stretched
+^tire|to pull
+^rest|to stop
+^sort|a share
+^suit|to follow
+^sure|safe
+^claim|to shout
+^voke|to call
+^duce|to lead
+^quire|to ask
+^serve|to keep
+^metro|a mother, or a city
+^polis|a city
+^prob|to test

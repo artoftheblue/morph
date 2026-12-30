@@ -72,7 +72,7 @@ function readSimple() {
 const addSynonyms = (s, w, list) => { for (const x of list) if (s.syn.length < 6 && !s.syn.includes(x) && x !== w && freq.get(x) >= 40) s.syn.push(x); };
 
 async function readFull() {
-  for await (const l of readline.createInterface({ input: fs.createReadStream(`${sources}/wiktionary/info.jsonl`), crlfDelay: Infinity })) {
+  for await (const l of readline.createInterface({ input: fs.createReadStream(process.argv[5] || `${sources}/wiktionary/info.jsonl`), crlfDelay: Infinity })) {
     if (!l) continue;
     const [word, pos, senses, sound, syn] = JSON.parse(l);
     const w = word.replace(/’/g, "'");

@@ -64,9 +64,9 @@ const Card = (() => {
     return list;
   }
 
-  function definitions(info) {
+  function definitions(info, first) {
     const out = [];
-    for (const [pos, senses] of info.d || []) {
+    for (const [pos, senses] of (info.d || []).slice().sort((a, b) => (b[0] === first) - (a[0] === first))) {
       out.push(make('h3', '', pos));
       const list = make('ol');
       for (const [gloss, example, marks] of senses) {
@@ -101,7 +101,13 @@ const Card = (() => {
     return line;
   }
 
-  function show(node, p, actions, add, moved) {
+  function jobRow(jobs) {
+    const row = make('div', 'jobs');
+    for (const { p, on, run } of jobs) { const b = button(p.base ? `${OF[p.form]} ${p.base}` : p.form === 'pl' ? 'plural ending' : p.form === 's3' ? 'verb ending' : Suggest.kind(p), run); b.setAttribute('aria-pressed', on); row.append(b); }
+    return row;
+  }
+
+  function show(node, p, actions, add, moved, jobs = []) {
     const mine = ++turn;
     node.textContent = '';
     const body = make('div', 'body');
@@ -115,11 +121,13 @@ const Card = (() => {
       head.append(b);
     }
     body.append(head);
+    if (jobs.length) body.append(jobRow(jobs));
+    const top = body.childNodes.length;
     const base = p.k === 'word' ? lemma(p) : null;
     const key = base ? base.t : p.parts.length === 1 ? p.parts[0] : null;
     const roots = [...new Set((base || p).parts.filter((x) => Morph.role(x) === 'root'))].slice(0, 2);
     const fill = (info, infos, state) => {
-      while (body.childNodes.length > 1) body.lastChild.remove();
+      while (body.childNodes.length > top) body.lastChild.remove();
       if (info && p.k === 'word' && !p.form) body.append(soundLine(info));
       if (p.k === 'word' && p.form) body.append(make('p', 'note', `${OF[p.form]} ${p.base}`));
       if (p.parts.length > 1) body.append(partRows(p, infos));
@@ -127,7 +135,7 @@ const Card = (() => {
       else if (p.k === 'unknown') body.append(make('p', 'note', 'Not in the word list.'));
       else if (state) body.append(make('p', 'note', state));
       if (info && info.m && p.parts.length === 1) body.append(make('p', 'note', info.m));
-      if (info) body.append(...definitions(info));
+      if (info) body.append(...definitions(info, p.k === 'word' && !p.form ? Suggest.kind(p) : ''));
       if (base) body.append(...formTable(base.t));
       if (info && info.y) body.append(make('h3', '', 'similar words'), make('p', '', info.y.join(', ')));
       const family = [];

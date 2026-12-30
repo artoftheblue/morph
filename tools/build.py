@@ -43,7 +43,7 @@ CONTRACTIONS = {
     "+'s": "it he she that there who what where when how here let one",
 }
 IRREGULAR_CONTRACTIONS = {"can't": ['can', "-n't"], "won't": ['will', "-n't"], "shan't": ['shall', "-n't"]}
-WHOLE = set('''study student studio chicken unit union history punish testimony burger candidate legacy ambulance ben don
+WHOLE = set('''condition chad cham study student studio chicken unit union history punish testimony burger candidate legacy ambulance ben don
     peter pete tony clothes station company testify fabulous minister ministry corner number summer winter master sister
     brother father mother daughter butter letter matter better river finger dinner paper power tower flower shower
     pepper bitter clever never ever over under after'''.split())
@@ -52,6 +52,13 @@ FIXED = {
     'neighborhood': ['neighbor', '-hood'], 'neighbourhood': ['neighbour', '-hood'], 'mankind': ['man', 'kind'],
     'grandson': ['grand', 'son'], 'handful': ['hand', '-ful'], 'thanksgiving': ['thanks', 'giving'],
     'drunken': ['drunk', '-en'], 'studious': ['study', '-ous'], 'unity': ['unite', '-ity'], 'nowadays': ['now', 'a', 'days'],
+    'Northern': ['north', '-ern'], 'Southern': ['south', '-ern'], 'Eastern': ['east', '-ern'], 'Western': ['west', '-ern'],
+    'analysis': ['ana-', '^lysis'], 'paralysis': ['para-', '^lysis'], 'dialysis': ['dia-', '^lysis'], 'catalysis': ['cata-', '^lysis'],
+    'pupal': ['pupa', '-al'], 'psychiatry': ['^psych', '^iatr', '-y'], 'psychiatrist': ['^psych', '^iatr', '-ist'], 'psychiatric': ['^psych', '^iatr', '-ic'],
+    'diversion': ['divert', '-ion'], 'metropolis': ['^metro', '^polis'], 'momentum': ['moment', '-um'], 'punishment': ['punish', '-ment'],
+    'appendectomy': ['^append', '-ectomy'],
+    'pneumonoultramicroscopicsilicovolcanoconiosis': ['^pneumono', 'ultra-', 'micro-', '^scop', '-ic', '^silico', 'volcano', '^coni', '-osis'],
+    'fulfillment': ['fulfill', '-ment'], 'fulfilment': ['fulfil', '-ment'],
 }
 SLUR = re.compile(r'(?<!s)nigg(?:er|a(?!rd))|faggot|\bkike|\bchink(?:y|ie)s?\b', re.I)
 PREFIX_FORMS = {
@@ -72,6 +79,106 @@ DOUBLED = {
     ('-ic', '-icity'): (1, ['-ity']), ('-ism', '-istic'): (0, ['-ist', '-ic']), ('-ent', '-ence'): (0, ['-ence']), ('-ent', '-ency'): (0, ['-ency']),
     ('-ant', '-ance'): (0, ['-ance']), ('-ant', '-ancy'): (0, ['-ancy']),
 }
+
+LEADS = set('''a an ab ad anti ante auto bi di tri tetra tetr penta pent hexa hex hepta hept octa octo oct nona deca dec dodeca
+    dodec undec tridec trideca tetradec pentadec hexadec hexadeca heptadec octadec nonadec eicosa icosa mono mon poly multi uni hemi semi demi
+    sesqui micro micr macro macr mega mini nano pico giga centi milli kilo hecto hyper hypo hyp super sub supra infra ultra inter intra intro
+    extra extro exo endo ecto ento meso meta para per peri pre pro proto post re retro tele trans un under over non dis des mis in im il ir en em
+    ec ex e eu dys cis syn sym syl sys con com co col cor contra counter de dia epi apo ana cata cat amphi ambi circum iso homo homeo hetero
+    allo neo pseudo quasi quadri quadr quadra quadru quint quinque equi omni pan panta oligo pluri pauci tris bis nor prim opistho tachy brady
+    pros for fore out up down be with mid vice arch step ob oc of op ad ac af ag al ap ar as at ab abs su suc suf sug sup sus sur dif ef
+    tera peta exa zetta yotta femto atto deci hect juxta ur ker mal eka s ultra perma yester ter mer forth on by se du pur mc mac'''.split())
+TAILS_ONLY = set('''ic al in ist ous ical ally yl oid ism ize ise ate ane ene ine ite ia ly on ium y ity ation ization isation er ase ion ose
+    an ian ean n um ide ol one ode id etic otic atic tic ify fy ad ics ness like less able ible ble ary ery ry ory or ar th le ure ty ive ish
+    ess ette et let ling ence ance ency ancy cy ent ant ule ulus eous ious uous aceous eal ial ual en ee ie o a s istic ability ibility icity
+    ality osity ward wards wise hood ship dom itude tude tion sion ition ative ator atory ole ile ein yne ylene oic ino onium escent some_ ac ule
+    ling e ity ile esque aire eer age eme et us ula ade ata ota ulose oside itan ese ness ingly most proof free ware'''.split())
+AILMENTS = set('itis osis oma emia aemia æmia hæmia uria algia iasis esis sis ectomy omatosis omatous'.split())
+ENDS = ('ically', 'istically', 'ical', 'istic', 'ics', 'ic', 'ism', 'ist', 'ian', 'ia', 'ous', 'al', 'ity', 'er', 'y')
+LATIN = {x: tuple(p + '-' for p in fronts.split()) for x, fronts in (l.split(':') for l in '''port:re de im ex trans sup ap com pur dis
+scribe:de in pre pro sub tran trans as circum
+script:de in pre pro sub tran trans con manu re
+pose:com de dis ex im op pro pur re sup trans inter inde pre
+tract:con de dis ex sub re pro abs at
+duct:con de in ab pro aque
+sect:dis in bi inter tri tran
+tend:con dis ex in pre at por sub
+tort:con dis re ex
+vent:in pre e ad con circum inter
+vest:in di trans re
+verse:a ad con di in ob per re tra trans uni
+cede:con pre re se inter ac ante
+fuse:con dif ef in pro re suf trans
+cord:ac con dis re
+miss:dis re
+sent:as con dis re pre ab
+spire:a con ex in per re tran trans
+solve:ab dis re
+tact:con in
+pend:de ap ex im sus com
+fer:con de dif in of pre re suf trans
+cur:con in oc re
+ply:ap com im re sup multi
+sign:as con de re
+quest:re con in
+tribute:at con dis re
+fine:con de re
+test:con de at pro
+tail:de re en
+tent:con in ex por de
+vise:ad de re super im
+vice:ad de
+hale:ex in
+crease:in de
+scent:a de
+liver:de
+light:de
+bate:de a re
+feat:de
+rupt:ab cor dis e inter
+gest:con di in sug
+cute:ex per pro
+cite:ex in re
+cline:de in re
+lapse:col e re pro
+voice:in
+plore:ex im de
+prove:im
+rogue:pro
+mote:de pro re e
+mend:a com re
+late:re trans e col
+cent:ac re de
+close:dis en in fore
+tense:in pre
+tire:re en at
+rest:ar
+sort:as con re
+suit:pur law
+sure:in as en
+claim:pro de dis ac ex re
+tain:con de main per re sus ob
+cess:ac con ex pro re suc
+voke:con e in pro re
+duce:re pro intro de se ad con in e tra trans
+quire:in re ac en
+serve:de con pre re ob'''.splitlines())}
+PLAIN_ENDS = set('er or ence ance ent ant ism ist ish ous ly ic al ing ed ive ion ary ory ity'.split())
+BOUND = set('flor prob tom path avi merl'.split())
+UNLIKE = set('path gen pod ped mal mar cat pan bar col par tin mer meta moto hippo mega gas nit pal pan sal sin son van win'.split())
+SAME = set('''graph phobia meter metre genesis morph like scope phone blast mania sphere metric type photo man cross chrome style form radio audio
+    video stereo static proof step pause graphic stasis maniac logical free head version ship logic half grade speak all back side wide most
+    work fold woman long angle wear punk burger grand great wise mind pretty taxi cast time mate cyber turbo nether sexual after off self worthy
+    ware craft gate monger smith wright bound fest therapy centric legged robot synapse nuclear cell plasma gene protein virus acid metal carbon
+    crystal magnet magnetic plastic toxic toxin tropic optic lens pole axis zone plane point line body tone tonic drama comedy opera port gen'''.split()) - {'gen'}
+NOT_COMPOUND = set('''hyper ragout tramadol abseil saury macro nother lidocaine granola garbo coolio reptile wanton tattoo dogma office percent legend carpet season prostate mustang shanghai rendezvous bonjour cocktail pickle target massage mandate
+    surface warden hamlet lollipop colocolo impact person parson reason ransom forage bigot garland sergeant pageant peasant bargain curtain
+    ascent assent dissent consent compass surplus fortune portion ration cabin robin candid random tandem pardon beacon falcon button cotton
+    kidney donkey jockey money honey rampage manage average cottage passage message'''.split())
+CONTRARY = {'another': ['an', 'other'], 'maybe': ['may', 'be'], 'instead': ['in', 'stead'], 'cannot': ['can', 'not']}
+TWO_WORDS = 1000
+STALE = {'rare', 'obsolete', 'archaic', 'dated', 'nonce-word', 'historical', 'dialectal', 'misspelling', 'nonstandard', 'alt-of', 'form-of',
+         'slur', 'offensive', 'vulgar', 'derogatory'}
 
 
 def norm(s):
@@ -308,6 +415,40 @@ def read_morpholex():
     return rows, free
 
 
+def read_compounds():
+    apart, sums, sorts, pairs = set(), collections.defaultdict(list), collections.defaultdict(set), {}
+    bare = lambda x: norm(re.sub(r'<[^>]*>', '', x))
+    for line in open(f'{SRC}/wiktionary/compounds.jsonl', encoding='utf-8'):
+        w, p, trees, plain, kinds, _, senses = json.loads(line)
+        w = norm(w)
+        if ' ' in w or '-' in w:
+            apart.add(w.replace('-', ' ').lower())
+        if p == 'noun' and re.fullmatch(r'[a-z]{2,} [a-z]{2,}', w):
+            pairs.setdefault(w, []).extend(senses)
+        for t in trees:
+            if t and t[0] in (':af', ':affix', ':com', ':compound', ':surf', ':univ') and not any(':' in x for x in t[1:]):
+                sums[w].append([bare(x) for x in t[1:]])
+        sums[w] += plain
+        for k in kinds:
+            m = re.match(r'English terms (prefixed|suffixed) with ([^ ]+)', k)
+            if m:
+                sorts[w].add((m[1], norm(m[2])))
+    for line in open(f'{SRC}/wiktionary/filtered.jsonl', encoding='utf-8'):
+        w, _, _, _, forms, senses = json.loads(line)
+        for t in [t for s in senses for t in s[2] if t] + [f for f, tags in forms if 'comparative' not in tags and 'superlative' not in tags]:
+            if ' ' in t or '-' in t:
+                apart.add(norm(t).replace('-', ' ').lower())
+    return apart, sums, sorts, pairs
+
+
+def read_usage():
+    out = {}
+    for line in open(f'{SRC}/brown/pos.tsv', encoding='utf-8'):
+        w, cells = line.rstrip('\n').split('\t')
+        out[w] = {c[0]: int(c[1:]) for c in cells.split()}
+    return out
+
+
 def ordered(pairs):
     out = []
     for weak, f in sorted(pairs, key=lambda x: x[0]):
@@ -328,6 +469,37 @@ def read_function():
 FUNCTION = read_function()
 
 
+def trim_roots(final):
+    need, shown = collections.defaultdict(collections.Counter), collections.defaultdict(set)
+    for w, (seg, alts) in final.items():
+        low = w.lower().replace('-', '')
+        for items in [seg] if seg else []:
+            for x, y in zip(items, items[1:] + ['']):
+                if x[0] != '^':
+                    continue
+                r, after = x[1:].lower(), y.strip('^+-').lower()
+                if r not in low:
+                    shown[x].add(os.path.commonprefix([r, low[max(low.find(r[:2]), 0):]]))
+                    continue
+                if r + after in low or not after or y[0] == '+':
+                    shown[x].add(r)
+                    continue
+                n = next((n for n in range(min(len(r) - 2, len(after)), 0, -1) if r.endswith(after[:n]) and r[:-n] + after in low), 0)
+                shown[x].add(r[:-n] if n else r)
+                if n:
+                    need[x][r[:-n]] += 1
+    trims = {}
+    for x in need:
+        best = os.path.commonprefix(sorted(shown[x]))
+        if len(best) >= 3 and x[1:].lower() not in shown[x] and x[-1] in 'aeiouy' and '^' + best != x:
+            trims[x] = '^' + best
+    print('trimmed roots', len(trims), ' '.join(f'{a}>{b[1:]}' for a, b in list(trims.items())[:120]))
+    for w, (seg, alts) in final.items():
+        fix = lambda items: items and [trims.get(x, x) for x in items]
+        final[w] = (fix(seg), [fix(a) for a in alts])
+    return trims
+
+
 def main():
     freq = read_frequency()
     lex, dead, form_of, affixes = read_wiktionary()
@@ -344,6 +516,8 @@ def main():
     for w in FUNCTION:
         lex.setdefault(w, Lex())
     mrows, mfree = read_morpholex()
+    apart, sums, sorts, pairs = read_compounds()
+    usage = read_usage()
     by_lower = collections.defaultdict(list)
     for w in lex:
         by_lower[w.lower()].append(w)
@@ -381,6 +555,10 @@ def main():
         r = x.lstrip('^')
         if x[:2] == '^^':
             return x[1:]
+        if r == '_here':
+            return '^here'
+        if x[0] == '^' and r in BOUND and inside != r and not inside.startswith('tom') and 'foot' not in inside:
+            return x
         if r == 'un':
             return '^un' if x[0] == '^' else 'un-'
         if x[0] == '^':
@@ -447,8 +625,8 @@ def main():
         m = mlex.get(w)
         alts = []
         pick, origin = None, None
-        if w in FIXED:
-            pick, origin = FIXED[w], 'fixed'
+        if w in FIXED or w in CONTRARY:
+            pick, origin = FIXED.get(w) or CONTRARY[w], 'fixed'
         elif w in WHOLE:
             origin = 'fixed'
         elif m:
@@ -460,7 +638,8 @@ def main():
             same = mono and items[0].lstrip('^').lower() == w.lower()
             infl = inflection(w) if not same else []
             if same:
-                pick, origin = None, 'morpholex single'
+                pick = compound(w, True)
+                origin = 'compound' if pick else 'morpholex single'
                 alts = wikt
             elif infl and len(items) == 2 and items[1] == '-en' and w.endswith('n') and any(k == 'en' for _, k, _ in infl):
                 pick, origin = [next(y for y, k, _ in infl if k == 'en'), '+en'], 'inflected'
@@ -500,7 +679,9 @@ def main():
             if infl and w.endswith(('ed', 'ing')):
                 pick, origin = [infl[0][0], '+' + infl[0][1]], 'inflected'
             else:
-                pick, origin = fallback(w, seen)
+                pick, origin = evidence(w, seen)
+                if not pick:
+                    pick, origin = fallback(w, seen)
         if pick and pick[-1][0] != '+':
             mine = None
             for y, k, _ in inflection(w):
@@ -514,13 +695,192 @@ def main():
                     alts = [a for a in alts if a != choose(y, seen + (w,))]
                     pick = [y, '+' + k]
                     break
+        if pick and '^tom' in pick:
+            pick = next((a for a in alts if a[-1] in ('-ectomy', '-otomy')), pick)
         pick = tidy(w, pick, seen)
         alts = [tidy(w, a, seen) for a in alts]
         final[w] = (pick, [a for i, a in enumerate(alts) if a and a != pick and a not in alts[:i]])
         source[origin] += 1
         return pick
 
+    def compound(w, strict):
+        if not w.isalpha() or not w.islower() or w in NOT_COMPOUND:
+            return None
+        best = None
+        for i in range(3, len(w) - 2):
+            a, b = w[:i], w[i:]
+            if f'{a} {b}' not in apart or a not in lex or b not in lex:
+                continue
+            if a in LEADS:
+                if strict or freq.get(b, 0) < 20:
+                    continue
+                items = [a + '-', b]
+            else:
+                items = [a, b]
+            least = min(freq.get(a, 0), freq.get(b, 0))
+            if least >= (300 if strict else 5) and (not best or least > best[0]):
+                best = (least, items)
+        return best and best[1]
+
+    def spells(items, w):
+        ways = {''}
+        for i, x in enumerate(items):
+            x = {'+ing': 'ing', '+ed': 'ed', '+est': 'est'}.get(x, x.strip('-')).lower()
+            forms = {x}
+            if i < len(items) - 1 and len(x) > 2:
+                forms |= {x[:-1], x + x[-1]} if x[-1] in 'eaoy' else {x + x[-1]}
+                if x[-1] == 'y':
+                    forms.add(x[:-1] + 'i')
+            ways = {a + f for a in ways for f in forms}
+        return w.lower().replace('-', '') in {a.replace('-', '') for a in ways}
+
+    def evidence(w, seen):
+        pick = compound(w, False)
+        if pick and not set(pick) & set(seen):
+            return pick, 'compound'
+        if w.islower() and w.capitalize() in lex or w in NOT_COMPOUND:
+            return None, None
+        for items in sums.get(w, []):
+            items = grammatical([norm(x) for x in items])
+            known = all(x in affixes or x[0] == '+' if x[0] in '-+' or x.endswith('-') else x in lex for x in items)
+            if known and len(items) > 1 and not set(items) & set(seen) and spells(items, w) and items[-1] not in ('-s', '-o') \
+                    and not (w[:1].isupper() and items[-1] in ('-y', '-ie', '-s', '-i', '-ey', '-o', '-e', '-a')):
+                return items, 'etymology'
+        return None, None
+
+    finals = {x[1:] for x in affixes if x[0] == '-' and x[-1] != '-'}
+    stems = collections.Counter(x[:-len(t)] for x in finals for t in ENDS if x.endswith(t) and len(x) > len(t) + 2)
+    stems = {x for x, n in stems.items() if n > 1 or x in finals}
+
+    def root(x):
+        return x if x in lex and x in SAME else '^' + x
+
+    def final_root(x):
+        if root(x)[0] != '^':
+            return [x]
+        for t in ENDS:
+            if x.endswith(t) and x[:-len(t)] in stems and len(x) > len(t) + 2:
+                return [root(x[:-len(t)]), '-' + t]
+        return ['^' + x]
+
+    def order(w, deep=0):
+        pos = []
+        for _, c in sorted(lex[w].pos, key=lambda x: x[0]):
+            if c not in pos:
+                pos.append(c)
+        told = usage.get(w, {})
+        if sum(told.values()) >= 6 and len(pos) > 1:
+            ranks = sorted(pos, key=lambda c: -told.get(c, 0))
+            if told.get(ranks[0], 0) >= 1.25 * told.get(pos[0], 0):
+                return ranks
+        elif len(pos) > 1 and w not in mlex and deep < 3:
+            seg = final.get(w, (None,))[0]
+            if seg and len(seg) > 1 and seg[-1] in lex and seg[-1] != w:
+                head = order(seg[-1], deep + 1)[:1]
+                pos.sort(key=lambda c: c not in head)
+        return pos
+
+    def front(low, x, after):
+        core = x[:-1]
+        if x[0] == '-' or x[-1] != '-' or core in LEADS or len(core) < 3 or core[0].isupper() or not core.isalpha():
+            return x
+        if core in lex and core[-1] != 'o' and core not in UNLIKE and freq.get(core, 0) >= 3000:
+            return core
+        return root(shortened(low, core, after))
+
+    def tail(x):
+        core = x.strip('-')
+        return [x] if core in TAILS_ONLY or core in AILMENTS or x[-1] == '-' else final_root(core)
+
+    def rooted(w, items):
+        low = w.lower()
+        if not items:
+            return items
+        if items[0] == '^tele' and any(x[0] not in '+-' and not x.endswith('-') for x in items[1:]):
+            items = ['tele-'] + items[1:]
+        if any(x[0] != '+' and x[0] != '-' and not x.endswith('-') for x in items):
+            return [front(low, x, items[i + 1] if i + 1 < len(items) else '') for i, x in enumerate(items)]
+        out, found = [], False
+        for i, x in enumerate(items):
+            core = x.strip('-')
+            if x[0] == '+' or (x[0] == '-' and x[-1] == '-') or not core:
+                out.append(x)
+            elif x[0] != '-':
+                out.append(front(low, x, items[i + 1] if i + 1 < len(items) else ''))
+                found = found or out[-1] != x
+            elif core in TAILS_ONLY or core in AILMENTS:
+                out.append(x)
+            else:
+                found = True
+                out += final_root(core)
+        if found:
+            return out
+        for i in range(len(items) - 1, -1, -1):
+            if items[i][0] == '-' and items[i].strip('-') in AILMENTS and not any(x[0] != '-' and x[0] != '+' and i > n for n, x in enumerate(items) if x.strip('-') not in ('a', 'an')):
+                return items[:i] + ['^' + items[i].strip('-')] + items[i + 1:]
+        fronts = [i for i, x in enumerate(items) if x.endswith('-') and x[0] != '-']
+        i = fronts[-1] if fronts else next((i for i, x in enumerate(items) if x[0] == '-' and x[-1] != '-'), None)
+        if i is None:
+            return items
+        core = items[i].strip('-')
+        return items[:i] + [root(shortened(low, core, items[i + 1] if i + 1 < len(items) else ''))] + items[i + 1:]
+
+    def shortened(low, core, after):
+        tail = after.strip('-+')
+        if len(core) > 3 and core[-1] in 'aeiouy' and tail and (core not in low or tail[0] == core[-1] and core + tail not in low):
+            return core[:-1]
+        return core
+
+    def merged(w, items):
+        out = []
+        for x in items:
+            if out and x[0] == '-' and x[-1] != '-' and out[-1][0] == '-' and out[-1][-1] != '-':
+                a, b = out[-1][1:], x[1:]
+                n = next((k for k in range(min(len(a), len(b)), 0, -1) if a.endswith(b[:k])), 0)
+                if n and not (n == 1 and a[-1] == 'e') and '-' + a + b[n:] in affixes and a + b not in w.lower():
+                    out[-1] = '-' + a + b[n:]
+                    continue
+            out.append(x)
+        if len(out) > 1 and out[-2] in lex and out[-1][0] == '-' and out[-1][-1] != '-':
+            a, b = out[-2].lower(), out[-1][1:]
+            n = next((k for k in range(min(len(a), len(b)) - 1, 0, -1) if a.endswith(b[:k]) and w.lower().endswith(a + b[k:])), 0)
+            if n > 1 and '-' + b[n:] in affixes:
+                out[-1] = '-' + b[n:]
+        return out
+
     def tidy(w, items, seen):
+        items = reshaped(w, items, seen)
+        if not items:
+            return items
+        items = [items[0]] + ['-' + x if x in PLAIN_ENDS and w.endswith(x) else x for x in items[1:]]
+        items = [x for i, x in enumerate(items) if not (x == '-ic' and i and items[i - 1][0] == '^' and items[i - 1].endswith(('ic', 'ico')) and 'icic' not in w.lower())]
+        items = [fitting(w, x, items[i - 1] if i else '', i == len(items) - 1) for i, x in enumerate(items)]
+        items = ended(w, merged(w, rooted(w, items)), seen)
+        return [items[0]] + ['^' + x if items[i] in LATIN.get(x, ()) else x for i, x in enumerate(items[1:])]
+
+    def fitting(w, x, before, final_one):
+        if x == '-sis' and before[:1] == '^' and before[-1] == 's':
+            return '-is'
+        if x == '-otic' and before.strip('^-').endswith('o') and before[0] != '-' and w.endswith(before.strip('^-') + 'tic'):
+            return '-tic'
+        if x == '-iac' and before in lex and before.endswith('ia'):
+            return '-ac'
+        if final_one and x == '-ward' and w.endswith('wards'):
+            return '-wards'
+        if final_one and x == '-y' and w.endswith('ie'):
+            return '-ie'
+        return x
+
+    def ended(w, items, seen):
+        last = items[-1]
+        if len(items) < 2 or last not in lex or last in seen or w.endswith(last) or not w.endswith(('s', 'd', 'g', 'n', 't')):
+            return items
+        for key, c in (('pl', 'n'), ('ed', 'v'), ('ing', 'v')):
+            if any(f != last and len(f) > 2 and w.endswith(f) for _, f in lex[last].forms.get(c, {}).get(key, [])):
+                return items + ['+' + key]
+        return items
+
+    def reshaped(w, items, seen):
         if items and items[-1] in lex and items[-1].endswith('fication'):
             return items
         for end in ('ification', 'fication'):
@@ -565,10 +925,23 @@ def main():
     has = lambda x, c: x in lex and any(p == c for _, p in lex[x].pos)
 
     def fallback(w, seen):
+        if w in NOT_COMPOUND:
+            return None, None
         for items in sorted((s for s in net.get(w, []) if similar(s, w) >= 0.8), key=lambda s: -similar(s, w)):
             base = [x for x in items if x in lex]
             if base and not set(base) & set(seen):
                 return items, 'morphynet'
+        for kind, x in [] if w[:1].isupper() else sorted(sorts.get(w, ()), key=lambda k: -len(k[1])):
+            core = x.strip('-')
+            if kind == 'prefixed' and w.startswith(core):
+                rest = w[len(core):].lstrip('-')
+                if len(rest) > 2 and rest in lex and rest not in seen:
+                    return [core + '-', rest], 'category'
+            if kind == 'suffixed' and w.endswith(core) and len(w) > len(core) + 2:
+                stem = w[:-len(core)].rstrip('-')
+                for base in [stem] if stem in lex or core[0] not in 'aeiouy' else (stem + 'e', stem[:-1] + 'y' if stem.endswith('i') else None, stem[:-1] if stem[-1:] == stem[-2:-1] else None, stem + 'y', stem + 'a'):
+                    if base and len(base) > 3 and base != w and base in lex and base not in seen and freq.get(base.lower(), 0) >= (5 if base == stem else 300):
+                        return grammatical([base, '-' + core]), 'category'
         for t in list(dict.fromkeys(lex[w].alt_of + sorted(variants.get(w, ())))):
             if t not in lex or t in seen or t == w:
                 continue
@@ -586,7 +959,13 @@ def main():
                     if r > similar(seg, w) and (not best or r > best[0]):
                         best = (r, s)
             s = best[1] if best else seg
-            if plausible(s, w) and similar(s, w) >= 0.8:
+            end = s[-1][1:] if s[-1][0] == '-' else ''
+            if not w.endswith(end) and end not in w[-len(end) - 1:]:
+                swap = next((x for x in SUFFIX_FORMS.get(end, '').split() if w.endswith(x)), None)
+                if not swap:
+                    continue
+                s = s[:-1] + ['-' + swap]
+            if plausible(s, w) and similar(s, w) >= 0.8 and len(w) > 4 and sum(len(x.strip('-+^')) for x in s) <= len(w) + 2:
                 return s, 'variant'
         if w[:1].isupper():
             return None, None
@@ -621,14 +1000,30 @@ def main():
     for w in list(lex):
         choose(w)
 
-    order = 'nvarx'
+    trims = trim_roots(final)
+    with open(OUT + '.alias', 'w', encoding='utf-8') as out:
+        for x in sorted(finals):
+            parts = tail('-' + x)
+            if parts != ['-' + x] and all(len(p.strip('^-')) > 0 for p in parts):
+                out.write('-' + x + '\t' + ' '.join(trims.get(p, p) for p in parts) + '\n')
+
+    phrases = {}
+    for w, senses in pairs.items():
+        a, b = w.split()
+        if w in lex or min(freq.get(a, 0), freq.get(b, 0)) < TWO_WORDS or a not in lex or b not in lex or freq.get(a + b, 0) >= 50 and a + b in lex:
+            continue
+        live = [set(t) for t, _ in senses if not set(t) & STALE]
+        if not live or SLUR.search(w):
+            continue
+        many = [f for _, f in sorted(lex[b].forms.get('n', {}).get('pl', []), key=lambda x: x[0])][:1]
+        phrases[w] = [w, ['n'], {'n': {'pl': [f'{a} {f}' for f in many]} if many and not all('uncountable' in t for t in live) else {}}, [a, b], [], 12, False]
     with open(OUT, 'w', encoding='utf-8') as out:
-        for w in sorted(lex):
+        for w in sorted([*lex, *phrases]):
+            if w in phrases:
+                out.write(json.dumps(phrases[w], ensure_ascii=False) + '\n')
+                continue
             e = lex[w]
-            pos = []
-            for _, c in sorted(e.pos, key=lambda x: x[0]):
-                if c not in pos:
-                    pos.append(c)
+            pos = order(w)
             m = mlex.get(w)
             form_first = False
             seg, alts = final[w]
@@ -642,9 +1037,18 @@ def main():
                     pos.insert(0, first)
                 elif first:
                     form_first = True
+            told = usage.get(w, {})
+            if not form_first and seg and w in forms_of and sum(told.values()) >= 4:
+                c = max(told, key=told.get)
+                form_first = c not in pos and any(k == c for _, _, k in forms_of[w])
             if m and not form_first:
                 usual = [TAGS.get(t) for t in m[0]]
                 pos.sort(key=lambda c: usual.index(c) if c in usual else len(usual))
+            told = usage.get(w, {})
+            if sum(told.values()) >= 6 and len(pos) > 1:
+                ranks = sorted(pos, key=lambda c: -told.get(c, 0))
+                if told.get(ranks[0], 0) >= 1.25 * told.get(pos[0], 0):
+                    pos = ranks
             if w in FUNCTION:
                 own = 'r' if FUNCTION[w] == 'adverb' else 'x'
                 pos = [own] + [c for c in pos if c != own]
@@ -655,8 +1059,14 @@ def main():
                     if c == 'r' and w.endswith('ly') and '*' in v:
                         plain.sort(key=lambda f: f != '*')
                     t[k] = plain or v
-            out.write(json.dumps([w, pos, forms, seg, alts, freq.get(w.lower(), 0), form_first], ensure_ascii=False) + '\n')
-    print('words', len(lex), 'split', sum(1 for v in final.values() if v[0]), dict(source))
+            faint = {c for _, c in e.pos} - {c for weak, c in e.pos if not weak}
+            if sum(told.values()) >= 8:
+                faint |= {c for c in pos if c not in told and c != 'x'}
+            if m:
+                faint |= {c for c in pos if c != 'x' and not told.get(c) and c not in [TAGS.get(t) for t in m[0]]}
+            faint = ''.join(c for c in pos[1:] if c in faint) if len(pos) > 1 and freq.get(w.lower(), 0) >= 30 else ''
+            out.write(json.dumps([w, pos, forms, seg, alts, freq.get(w.lower(), 0), form_first, faint], ensure_ascii=False) + '\n')
+    print('phrases', len(phrases), 'words', len(lex), 'split', sum(1 for v in final.values() if v[0]), dict(source))
 
 
 gc.disable()

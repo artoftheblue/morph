@@ -21,6 +21,7 @@ const stray = (w) => {
   return !(e && e.s) && !!(named && named.d && named.d[0][0] === 'name' && Morph.wordsFor(name).some((p) => p.t === name));
 };
 const crude = (w) => {
+  if (w.includes(' ') && w.split(' ').some(crude)) return true;
   if (RUDE.test(w)) return true;
   const e = info.get(w), first = e && e.d && e.d[0] && e.d[0][1][0];
   return !!(first && first[2] && CRUDE.test(first[2]));

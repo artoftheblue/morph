@@ -54,7 +54,7 @@ const Suggest = (() => {
     for (; lo < sorted.length && sorted[lo].startsWith(q); lo++) if (sorted[lo] !== q) found.push(sorted[lo]);
     found.sort((a, b) => rank.get(a) - rank.get(b)).splice(max);
     if (found.length < max && q.length > 1) {
-      const rest = Morph.starting(q, 400).filter((w) => w !== q && !rank.has(w) && (q.includes(' ') || !/[ .]/.test(w))).sort((a, b) => a.length - b.length);
+      const rest = Morph.starting(q, 400).filter((w) => w !== q && !rank.has(w) && !/\./.test(w)).sort((a, b) => a.includes(' ') - b.includes(' ') || a.length - b.length);
       found.push(...rest.slice(0, max - found.length));
     }
     return found;
@@ -115,7 +115,8 @@ const Suggest = (() => {
     return out;
   }
 
-  const score = (w) => rank.has(w) ? rank.get(w) : derived.has(w) ? 1e5 + derived.get(w) : 1e6 + w.length + (/^[a-z]+$/.test(w) ? 0 : 100);
+  const pairRank = (w) => w.split(' ').reduce((sum, x) => sum + (rank.has(x) ? rank.get(x) : 5e4), 5e5);
+  const score = (w) => rank.has(w) ? rank.get(w) : derived.has(w) ? 1e5 + derived.get(w) : w.includes(' ') ? pairRank(w) : 1e6 + w.length + (/^[a-z]+$/.test(w) ? 0 : 100);
 
   function fits(p, loose) {
     if (!indexed || p.k === 'unknown') return [];
