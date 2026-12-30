@@ -5,13 +5,14 @@ const COLOURS = {
 const FONT = 'Arial, "Liberation Sans", Helvetica, sans-serif';
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const HELP = ['Drag chips together to combine them', `Double ${TOUCH ? 'tap' : 'click'} a seam to split a word there`, `${TOUCH ? 'Hold' : 'Right click'} a chip to see what it means`, `Drag the board to move it, ${TOUCH ? 'pinch' : 'scroll'} to zoom`];
-const SAVE_KEY = 'morpholizer-board', RECENT_KEY = 'morpholizer-recent', JOIN_KEY = 'morpholizer-join';
+const SAVE_KEY = 'morpholizer-board', RECENT_KEY = 'morpholizer-recent', JOIN_KEY = 'morpholizer-join', BAR_KEY = 'morpholizer-toolbar';
 const TAP_MS = 350, HOLD_MS = 500, SLOP = 7, EDGE = 6, GAP = 7;
 const UNIT = 32, LONGEST = 1300, ZOOM_LEAST = 0.2, ZOOM_MOST = 3, RECENT = 80;
-const TABS = { ideas: '#8486b8', fits: '#8486b8', recent: '#8486b8', random: '#8486b8', words: COLOURS.n, prefixes: COLOURS.prefix, roots: COLOURS.root, suffixes: COLOURS.suffix, endings: COLOURS.form };
+const TABS = { menu: '#55577a', boards: '#55577a', ideas: '#8486b8', fits: '#8486b8', recent: '#8486b8', random: '#8486b8', words: COLOURS.n, prefixes: COLOURS.prefix, roots: COLOURS.root, suffixes: COLOURS.suffix, endings: COLOURS.form };
 
 const el = (id) => document.getElementById(id);
-const typed = el('typed'), maker = el('maker'), menu = el('menu'), status = el('status'), tabs = el('tabs'), list = el('list'), room = el('room'), tools = el('tools');
+const typed = el('typed'), maker = el('maker'), menu = el('menu'), status = el('status'), tabs = el('tabs'), list = el('list'), room = el('room'), bar = el('bar');
+const PAGES = { menu: el('controls'), boards: el('boards') };
 
 let chips = [], sparks = [], shelf = [], offered = [];
 let panel = { x: 0, y: 0, w: 0, h: 0 }, board = { l: 0, t: 0, r: 0, b: 0 }, home = { x: 0, y: 0 }, lift = 0, base = 1, wide = true;
@@ -19,7 +20,8 @@ const view = { x: 0, y: 0, w: 0, h: 0, axis: 'y', at: 0, size: 20 }, flow = { ne
 const cam = { x: 0, y: 0, z: 1 }, goal = { x: 0, y: 0, z: 1 };
 let ready = false, menuChip = null, hover = null, seam = 0, lastTap = null, idle = 0, saveTimer = 0, growTimer = 0, moving = false, pinch = null;
 let tab = 'ideas', chosen = false, aim = null, stirred = 0, settled = true, worst = 0, moves = 0, lastMove = 0;
-let recent = [], lucky = [], loose = false, ink = 1;
+let recent = [], lucky = [], loose = false, ink = 1, added = 0, hint = null, barDrag = null, barMoved = 0, barRoom = { r: 0, b: 0 };
+const barSpots = { wide: { side: 'left', at: 0.5 }, foot: { side: 'bottom', at: 0.5 } };
 const drags = new Map(), touching = new Set();
 let ids = 0;
 
@@ -68,8 +70,8 @@ function shade(hex, by) {
   return `rgb(${c})`;
 }
 
-function measure(p, size, limit) {
-  const g = ctx2d(), note = Suggest.kind(p), n = Math.max(9, size * 0.34), side = size * 0.42, inner = size * 0.13;
+function measure(p, size, limit, many) {
+  const g = ctx2d(), note = Suggest.kind(p) + (many ? ' ▾' : ''), n = Math.max(9, size * 0.34), side = size * 0.42, inner = size * 0.13;
   g.save();
   g.font = `600 ${n}px ${FONT}`;
   const least = g.measureText(note).width + n * 1.5;
@@ -79,12 +81,21 @@ function measure(p, size, limit) {
     const segs = Morph.segments(p).map((q) => ({ ...q })), ends = segs[segs.length - 1];
     if (p.k === 'stem' && p.t[0] === '-') segs[0].text = '-' + segs[0].text;
     if (p.k === 'stem' && p.t.endsWith('-')) ends.text = ends.text.replace(/-$/, '') + '-';
+    segs.forEach((q, i) => {
+      if (!i) return;
+      const before = /[\s-]+$/.exec(segs[i - 1].text), after = /^[\s-]+/.exec(q.text), mark = (before || after || [''])[0];
+      if (!mark || before && before.index === 0 || after && after[0] === q.text) return;
+      if (before) segs[i - 1].text = segs[i - 1].text.slice(0, before.index);
+      if (after) q.text = q.text.slice(after[0].length);
+      q.mark = mark.trim() || ' ';
+    });
+    const room = (q) => q && q.mark ? Math.max(g.measureText(q.mark).width, size * 0.24) / 2 : 0;
     parts = segs.map((q, i) => {
-      const left = i ? inner : side, right = i < segs.length - 1 ? inner : side;
+      const left = i ? inner + room(q) : side, right = i < segs.length - 1 ? inner + room(segs[i + 1]) : side;
       const wide = q.text ? g.measureText(q.text).width + left + right : size * 0.5;
       const x = w;
       w += wide;
-      return { x, w: wide, left, text: q.text, role: q.role, part: q.part };
+      return { x, w: wide, left, text: q.text, role: q.role, part: q.part, mark: q.mark };
     });
   } else w = g.measureText(p.t).width + side * 2;
   g.restore();
@@ -151,7 +162,9 @@ function makeChip(p, x, y) {
   wake();
   return c;
 }
-const sizeChip = (c) => { Object.assign(c, measure(c.p, UNIT, LONGEST)); };
+const sizeChip = (c) => { c.jobs = Morph.senses(c.p); Object.assign(c, measure(c.p, UNIT, LONGEST, new Set(c.jobs.map(jobOf)).size > 1)); };
+const jobOf = (p) => p.k === 'word' ? p.pos : p.k;
+const sameJob = (a, b) => jobOf(a) === jobOf(b) && (a.form || '') === (b.form || '') && (!a.form || a.base === b.base);
 const removeChip = (c) => {
   chips = chips.filter((o) => o !== c);
   if (menuChip === c) closeMenu();
@@ -208,11 +221,66 @@ function layout() {
   Object.assign(list.style, wide
     ? { left: edge + 'px', top: view.y - panel.y - 2 + 'px', width: panel.w - edge - 1 + 'px', height: view.h + 4 + 'px' }
     : { left: '0px', top: view.y - panel.y - 2 + 'px', width: panel.w + 'px', height: view.h + 'px' });
-  const strip = wide ? tabs.offsetWidth : tabs.offsetHeight, bar = tools.offsetHeight + 12;
-  board = wide ? { l: 0, t: 0, r: panel.x - strip, b: high - bar } : { l: 0, t: bar, r: width, b: panel.y - strip };
-  const still = wide ? { x: board.r / 2, y: (height - bar) / 2 } : { x: width / 2, y: (bar + panel.y + lift - strip) / 2 };
+  for (const name in PAGES) Object.assign(PAGES[name].style, { left: panel.x + 'px', top: view.y - 2 + 'px', width: panel.w + 'px', height: view.h + 4 + 'px' });
+  const strip = wide ? tabs.offsetWidth : tabs.offsetHeight;
+  board = wide ? { l: 0, t: 0, r: panel.x - strip, b: high } : { l: 0, t: 0, r: width, b: panel.y - strip };
+  placeBar();
+  const still = { x: (board.l + board.r) / 2, y: (board.t + board.b + lift) / 2 };
   home = still;
   shelve();
+}
+
+const barGap = () => wide && height >= 480 ? 12 : 6;
+function turnBar(side) {
+  bar.dataset.side = side;
+  bar.classList.toggle('across', side === 'top' || side === 'bottom');
+}
+function placeBar() {
+  const gap = barGap(), spot = barSpots[wide ? 'wide' : 'foot'];
+  if (!barDrag) turnBar(spot.side);
+  if (!barDrag && !bar.classList.contains('across') && bar.offsetHeight + gap * 2 > board.b) turnBar('bottom');
+  const side = bar.dataset.side, w = bar.offsetWidth, h = bar.offsetHeight, along = (room, size) => gap + clamp(spot.at, 0, 1) * Math.max(0, room - size - gap * 2);
+  if (!barDrag) Object.assign(bar.style, {
+    left: (side === 'left' ? gap : side === 'right' ? board.r - w - gap : along(board.r, w)) + 'px',
+    top: (side === 'top' ? gap : side === 'bottom' ? board.b - h - gap : along(board.b, h)) + 'px',
+  });
+  barRoom = { r: board.r, b: board.b };
+  if (side === 'left') board.l = w + gap; else if (side === 'right') board.r -= w + gap; else if (side === 'top') board.t = h + gap; else board.b -= h + gap;
+}
+function parkBar(side, at) {
+  barSpots[wide ? 'wide' : 'foot'] = { side, at: Math.abs(at - 0.5) < 0.07 ? 0.5 : clamp(at, 0, 1) };
+  try { localStorage.setItem(BAR_KEY, JSON.stringify(barSpots)); } catch (_) {}
+  bar.classList.add('snap');
+  setTimeout(() => bar.classList.remove('snap'), 260);
+  layout();
+}
+function dragBar(e) {
+  const d = barDrag;
+  if (!d || d.id !== e.pointerId) return;
+  if (!d.moved) {
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < SLOP) return;
+    d.moved = true;
+    askClear(false);
+    bar.classList.add('moving');
+    try { bar.setPointerCapture(e.pointerId); } catch (_) {}
+  }
+  const { r, b } = barRoom, x = clamp(e.clientX, 0, r), y = clamp(e.clientY, 0, b), far = { left: x, right: r - x, top: y, bottom: b - y };
+  const side = Object.keys(far).reduce((m, k) => far[k] < far[m] - (m === bar.dataset.side ? 12 : 0) ? k : m, bar.dataset.side);
+  if (side !== bar.dataset.side) turnBar(side);
+  const across = bar.classList.contains('across'), w = bar.offsetWidth, h = bar.offsetHeight;
+  bar.style.left = clamp(x - w * (across ? d.grab : 0.5), 0, Math.max(0, r - w)) + 'px';
+  bar.style.top = clamp(y - h * (across ? 0.5 : d.grab), 0, Math.max(0, b - h)) + 'px';
+}
+function dropBar(e) {
+  const d = barDrag;
+  if (!d || d.id !== e.pointerId) return;
+  barDrag = null;
+  if (!d.moved) return;
+  barMoved = performance.now();
+  bar.classList.remove('moving');
+  const gap = barGap(), across = bar.classList.contains('across'), size = across ? bar.offsetWidth : bar.offsetHeight, room = (across ? barRoom.r : barRoom.b) - size - gap * 2;
+  if (e.type === 'pointerup') parkBar(bar.dataset.side, room > 0 ? (parseFloat(across ? bar.style.left : bar.style.top) - gap) / room : 0.5);
+  else layout();
 }
 
 function shelve() {
@@ -266,7 +334,11 @@ function slide() {
 
 function refresh() {
   const text = typed.value.trim();
-  offered = !ready ? [] : text ? Suggest.search(text) : tab === 'fits' ? (aim ? Suggest.fits(aim.p, loose) : [])
+  const page = !text && PAGES[tab];
+  for (const name in PAGES) PAGES[name].hidden = PAGES[name] !== page;
+  list.hidden = !!page;
+  if (tab === 'boards' && page) Boards.show();
+  offered = !ready || page ? [] : text ? Suggest.search(text) : tab === 'fits' ? (aim ? Suggest.fits(aim.p, loose) : [])
     : tab === 'recent' ? recent.map((p) => () => Suggest.ready() ? Morph.renew(p) : p) : tab === 'random' ? (lucky.length ? lucky : lucky = Suggest.random(60)) : Suggest.tab(tab);
   list.scrollTop = list.scrollLeft = 0;
   nameTabs();
@@ -319,8 +391,10 @@ function wake() { idle = 0; if (!isLooping()) { loop(); } }
 function draw() {
   const dt = Math.min(deltaTime || 16, 34) / 1000, g = ctx2d();
   step(dt);
-  background(255);
-  drawHelp();
+  clear();
+  const corner = toWorld(0, 0);
+  Sky.paint({ k: scaleNow(), x: corner.x, y: corner.y, w: width, h: height });
+  drawHelp(dt);
   const s = scaleNow(), a = toWorld(0, 0), b = toWorld(width, height);
   const seen = (c) => c.join || Math.abs(c.x - (a.x + b.x) / 2) < (c.w + b.x - a.x) / 2 + 20 && Math.abs(c.y - (a.y + b.y) / 2) < (c.h + b.y - a.y) / 2 + 20;
   const onBoard = (paint) => { g.save(); g.translate(home.x, home.y); g.scale(s, s); g.translate(-cam.x, -cam.y); ink = s; paint(); ink = 1; g.restore(); };
@@ -328,19 +402,25 @@ function draw() {
   drawPanel();
   onBoard(() => { for (const c of chips) if (c.held) drawPiece(c); drawSparks(dt); });
   placeMenu();
-  const busy = drags.size || sparks.length || !settled || moving || chips.some((c) => c.glide || c.join || c.pop < 1 || c.flash > 0 || c.glow > 0 || (c.open > 0.01 && c.open < 0.99));
+  const busy = (hint > 0 && hint < 1) || drags.size || sparks.length || !settled || moving || chips.some((c) => c.glide || c.join || c.pop < 1 || c.flash > 0 || c.glow > 0 || (c.open > 0.01 && c.open < 0.99));
   idle = busy ? 0 : idle + 1;
   if (idle > 40) noLoop();
 }
 
-function drawHelp() {
+function drawHelp(dt) {
   if (!ready) return;
+  if (!chips.length) added = 0;
+  else if (chips.length > 2 && chips.filter((c) => !c.held).length > 2) added = 3;
+  const to = added > 2 ? 0 : 1;
+  hint = hint === null ? to : clamp(hint + Math.sign(to - hint) * dt * 1.6, 0, 1);
+  if (!hint) return;
   const g = ctx2d();
   const most = board.r - board.l - 40;
   g.save();
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillStyle = '#e3e3ec';
+  g.globalAlpha = hint;
   let s = clamp((board.r - board.l) * 0.04, 17, 44);
   g.font = `${s}px ${FONT}`;
   const widest = Math.max(...HELP.map((t) => g.measureText(t).width));
@@ -413,6 +493,14 @@ function drawChip(c, x, y, scale, w) {
     const wide = s * 0.18 * c.open;
     g.fillStyle = '#fff';
     g.fillRect(c.parts[c.seam].x * k - wide / 2, 0, wide, face);
+  }
+  for (const [i, q] of cells.entries()) if (q.mark && q.mark !== ' ') {
+    g.save();
+    inkFor(g, s);
+    g.textAlign = 'center';
+    if (c.open > 0.02 && c.seam === i) { g.fillStyle = '#6d6f8f'; g.shadowColor = 'transparent'; }
+    g.fillText(q.mark, q.x * k, face / 2 + s * 0.05);
+    g.restore();
   }
   g.restore();
   g.save();
@@ -751,6 +839,7 @@ function endSearch() {
 
 function dropChip(c, match, fresh, hidden) {
   c.held = false;
+  if (fresh) added++;
   if (match && !hidden && chips.includes(match.o)) { fuse(c, match.o, match.p); if (fresh) remember(c.p); return; }
   playSound('put');
   if (!fresh || c.p.k === 'word' || !aim) setAim(c);
@@ -762,6 +851,7 @@ function dropChip(c, match, fresh, hidden) {
 
 function addPiece(p, x, y, near) {
   const c = makeChip({ ...p }, x, y);
+  added++;
   const anchor = near && chips.includes(near) ? near : null, s = inSight();
   const want = anchor && visible(anchor) ? { x: anchor.x + (anchor.w + c.w) / 2 + 10, y: anchor.y } : { x: (s.l + s.r) / 2, y: s.t + (s.b - s.t) * 0.45 };
   const spot = freeSpot(c.w, c.h, want.x, want.y, [c]);
@@ -772,6 +862,21 @@ function addPiece(p, x, y, near) {
   playSound('put');
   saveBoard();
   return c;
+}
+
+function reword(c, p) {
+  c.p = p;
+  sizeChip(c);
+  c.flash = 0.6;
+  setAim(c);
+  saveBoard();
+  stir();
+}
+const onStrip = (c, sy, touch) => c && c.note.endsWith('▾') && !c.join && toWorld(0, sy).y > c.y - c.h / 2 + c.face - (touch ? 5 : 0) / scaleNow();
+function nextJob(c) {
+  const at = c.jobs.findIndex((q) => sameJob(q, c.p)), kinds = [...new Set(c.jobs.map(jobOf))], next = kinds[(kinds.indexOf(jobOf(c.p)) + 1) % kinds.length];
+  reword(c, [...c.jobs.slice(at + 1), ...c.jobs].find((q) => jobOf(q) === next));
+  playSound('put');
 }
 
 const boardAt = (sx, sy) => { const { x, y } = toWorld(sx, sy); for (let i = chips.length - 1; i >= 0; i--) { const c = chips[i]; if (Math.abs(x - c.x) <= c.w / 2 && Math.abs(y - c.y) <= c.h / 2) return c; } return null; };
@@ -788,14 +893,14 @@ function dodge() {
   for (const d of drags.values()) if (d.chip && d.moved) {
     const c = d.chip, a = toScreen(c.x - c.w / 2, c.y - c.h / 2), b = toScreen(c.x + c.w / 2, c.y + c.h / 2), over = (r) => a.x < r.right && b.x > r.left && a.y < r.bottom && b.y > r.top;
     under = under || over(tabs.getBoundingClientRect());
-    low = low || over(tools.getBoundingClientRect());
+    low = low || over(bar.getBoundingClientRect());
   }
   tabs.classList.toggle('under', under);
-  tools.classList.toggle('under', low);
+  bar.classList.toggle('under', low);
 }
 
 function beginDrag(node, e, d) {
-  drags.set(e.pointerId, Object.assign(d, { x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, touch: e.pointerType !== 'mouse', moved: false, match: null, hold: 0 }));
+  drags.set(e.pointerId, Object.assign(d, { x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, touch: e.pointerType !== 'mouse', moved: false, match: null, hold: 0, down: e.timeStamp }));
   if (d.touch && (d.chip || d.source)) d.hold = setTimeout(() => {
     if (d.moved || !(d.source || chips.includes(d.chip)) || drags.get(e.pointerId) !== d) return;
     drags.delete(e.pointerId);
@@ -863,9 +968,11 @@ function endDrag(e) {
     addPiece(d.source.p, at.x, at.y, tab === 'fits' && !typed.value.trim() ? aim : null);
     endSearch();
   } else if (d.chip && !lost && chips.includes(d.chip)) {
-    const c = d.chip, t = performance.now(), again = lastTap && lastTap.chip === c && t - lastTap.t < TAP_MS;
+    const c = d.chip;
+    if (onStrip(c, e.clientY, d.touch)) { lastTap = null; nextJob(c); wake(); return; }
+    const again = lastTap && lastTap.chip === c && d.down - lastTap.t < TAP_MS;
     setAim(c);
-    lastTap = again ? null : { chip: c, t };
+    lastTap = again ? null : { chip: c, t: e.timeStamp };
     if (again) { const at = seamAt(c, toWorld(e.clientX, 0).x, seamReach(c, d.touch)); if (at) cutChip(c, at); else splitChip(c); }
   }
   wake();
@@ -880,6 +987,7 @@ function stretch() {
   wake();
 }
 function touched() {
+  askClear(false);
   unlockAudio();
   closeMenu();
   wake();
@@ -910,8 +1018,9 @@ function bindBoard(node) {
     if (e.pointerType !== 'mouse') return;
     const was = hover, wasSeam = seam;
     hover = inPanel(e.clientX, e.clientY) ? null : boardAt(e.clientX, e.clientY);
-    seam = hover ? seamAt(hover, toWorld(e.clientX, 0).x, seamReach(hover, false)) : 0;
-    node.style.cursor = seam ? 'col-resize' : hover ? 'grab' : '';
+    const strip = onStrip(hover, e.clientY, false);
+    seam = hover && !strip ? seamAt(hover, toWorld(e.clientX, 0).x, seamReach(hover, false)) : 0;
+    node.style.cursor = strip ? 'pointer' : seam ? 'col-resize' : hover ? 'grab' : '';
     if (was !== hover || wasSeam !== seam) wake();
   });
   node.addEventListener('pointerleave', () => { if (hover) { hover = null; seam = 0; wake(); } });
@@ -957,18 +1066,18 @@ function bindList() {
 
 function openMenu(c) {
   menuChip = c;
-  const own = chips.includes(c), actions = [];
+  const own = chips.includes(c), actions = [], jobs = own && c.jobs.length > 1 ? c.jobs.map((q) => ({ p: q, on: sameJob(q, c.p), run: () => { reword(c, q); openMenu(c); } })) : [];
   if (own) {
     finishMotion(c);
     setAim(c);
-    for (const p of Morph.others(c.p).slice(0, 4)) actions.push([p.t, () => { closeMenu(); c.p = p; sizeChip(c); c.flash = 1; setAim(c); stir(); saveBoard(); }]);
+    for (const p of Morph.others(c.p).slice(0, 4)) actions.push([p.t, () => { closeMenu(); reword(c, p); }]);
     if (c.p.parts.length > 1) actions.push(['Split', () => { closeMenu(); splitChip(c); }]);
     actions.push(['Delete', () => deleteChip(c), 'delete']);
   }
   Card.show(menu, c.p, actions, (word) => {
     const at = own ? c : toWorld(c.x, c.y);
     addPiece(Morph.read(word)[0], at.x, at.y, own ? c : null);
-  }, placeMenu);
+  }, placeMenu, jobs);
   menu.hidden = false;
   menu.scrollTop = 0;
   placeMenu();
@@ -989,25 +1098,48 @@ function placeMenu() {
 }
 function closeMenu() { menuChip = null; menu.hidden = true; }
 
+function snapshot() {
+  const tidy = (n) => +n.toFixed(4);
+  return { at: [goal.x, goal.y, goal.z].map(tidy), chips: chips.map((c) => ({ p: c.p, x: tidy(c.glide ? c.glide.x1 : c.x), y: tidy(c.glide ? c.glide.y1 : c.y) })) };
+}
+function tally() { Boards.tally(); el('clear').disabled = !chips.length; }
+function askClear(on) {
+  el('sure').hidden = !on;
+  el('clear').setAttribute('aria-expanded', on);
+  bar.classList.toggle('asking', on);
+}
 function saveBoard() {
+  tally();
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    const tidy = (n) => +n.toFixed(4);
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ at: [goal.x, goal.y, goal.z].map(tidy), chips: chips.map((c) => ({ p: c.p, x: tidy(c.glide ? c.glide.x1 : c.x), y: tidy(c.glide ? c.glide.y1 : c.y) })) })); } catch (_) {}
-  }, 300);
+  saveTimer = setTimeout(() => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot())); } catch (_) {} }, 300);
 }
 const stored = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch (_) { return null; } };
 const sound = (p) => p && p.t && Array.isArray(p.parts) && p.parts.length;
-function restore() {
-  const saved = stored(SAVE_KEY), old = Array.isArray(saved), rows = old ? saved : saved && Array.isArray(saved.chips) ? saved.chips : [];
-  recent = (stored(RECENT_KEY) || []).filter(sound);
-  if (!old && saved && Array.isArray(saved.at) && saved.at.every(Number.isFinite)) { [goal.x, goal.y, goal.z] = saved.at; goal.z = clamp(goal.z, ZOOM_LEAST, ZOOM_MOST); snapCamera(); }
+function placeChips(rows, old) {
   for (const { p, x, y } of rows) {
     if (!sound(p)) continue;
     const at = old ? toWorld(x * width, y * height) : { x, y };
-    if (Number.isFinite(at.x + at.y)) makeChip(p.k === 'form' && Morph.FORMS[p.form] ? Morph.formPiece(p.form) : p, at.x, at.y);
+    if (Number.isFinite(at.x + at.y)) makeChip(p.k === 'form' && Morph.FORMS[p.form] ? Morph.formPiece(p.form) : Suggest.ready() ? Morph.renew(p) : p, at.x, at.y);
   }
+}
+function lookAt(at) {
+  if (Array.isArray(at) && at.length === 3 && at.every(Number.isFinite)) { [goal.x, goal.y, goal.z] = at; goal.z = clamp(goal.z, ZOOM_LEAST, ZOOM_MOST); snapCamera(); }
   if (chips.length && !chips.some(visible)) { showAll(); snapCamera(); }
+}
+function wipeBoard() {
+  chips = [];
+  touching.clear();
+  closeMenu();
+  hover = null; seam = 0;
+  setAim(null);
+}
+function restore() {
+  const saved = stored(SAVE_KEY), old = Array.isArray(saved), rows = old ? saved : saved && Array.isArray(saved.chips) ? saved.chips : [];
+  recent = (stored(RECENT_KEY) || []).filter(sound);
+  if (!old && saved) lookAt(saved.at);
+  placeChips(rows, old);
+  lookAt(null);
+  tally();
   if (chips.length) stir();
 }
 
@@ -1044,14 +1176,43 @@ maker.addEventListener('submit', (e) => {
   addPiece(shelf[0].p, at.x, at.y, null);
   endSearch();
 });
-el('clear').addEventListener('click', () => {
+el('clear').addEventListener('click', () => { if (chips.length) { askClear(el('sure').hidden); if (!el('sure').hidden) el('yes').focus({ focusVisible: false }); } });
+el('no').addEventListener('click', () => askClear(false));
+el('yes').addEventListener('click', () => {
+  askClear(false);
   if (!chips.length) return;
-  chips = []; touching.clear(); closeMenu(); setAim(null); showAll(); playSound('remove'); saveBoard(); stir();
+  Boards.keep(); Boards.forget(); wipeBoard(); showAll(); playSound('remove'); saveBoard(); stir();
 });
+el('scatter').addEventListener('click', () => { if (ready) Boards.scatter(); });
+el('background').addEventListener('click', () => { Sky.set(!Sky.on); el('background').setAttribute('aria-checked', Sky.on); });
+el('background').setAttribute('aria-checked', Sky.on);
+for (const name in PAGES) PAGES[name].addEventListener('pointerdown', touched);
+{
+  const saved = stored(BAR_KEY) || {};
+  for (const k in barSpots) if (saved[k] && /^(left|right|top|bottom)$/.test(saved[k].side) && saved[k].at >= 0 && saved[k].at <= 1) barSpots[k] = { side: saved[k].side, at: saved[k].at };
+}
+bar.addEventListener('pointerdown', (e) => {
+  unlockAudio();
+  closeMenu();
+  if (!e.target.closest('#clear, #sure')) askClear(false);
+  if (e.button || barDrag || e.target.closest('#sure')) return;
+  const r = bar.getBoundingClientRect();
+  barDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, grab: bar.classList.contains('across') ? (e.clientX - r.left) / r.width : (e.clientY - r.top) / r.height };
+});
+window.addEventListener('pointermove', dragBar);
+window.addEventListener('pointerup', dropBar);
+window.addEventListener('pointercancel', dropBar);
+bar.addEventListener('click', (e) => { if (performance.now() - barMoved < 300) { e.stopPropagation(); e.preventDefault(); } }, true);
+el('grip').addEventListener('keydown', (e) => {
+  const side = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'top', ArrowDown: 'bottom' }[e.key];
+  if (side) { e.preventDefault(); parkBar(side, 0.5); }
+});
+tabs.addEventListener('pointerdown', () => askClear(false));
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { if (menu.hidden && typed.value) { typed.value = ''; refresh(); } closeMenu(); wake(); }
-  if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement !== typed && menu.hidden) typed.focus();
-  if ((e.key === 'Delete' || e.key === 'Backspace') && document.activeElement !== typed && (chips.includes(menuChip) || hover)) { e.preventDefault(); deleteChip(chips.includes(menuChip) ? menuChip : hover); }
+  const writing = document.activeElement && document.activeElement.tagName === 'INPUT';
+  if (e.key === 'Escape') { askClear(false); if (menu.hidden && typed.value) { typed.value = ''; refresh(); } closeMenu(); wake(); }
+  if (e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey && !writing && menu.hidden) typed.focus();
+  if ((e.key === 'Delete' || e.key === 'Backspace') && !writing && (chips.includes(menuChip) || hover)) { e.preventDefault(); deleteChip(chips.includes(menuChip) ? menuChip : hover); }
 });
 if (window.visualViewport) {
   const follow = () => {

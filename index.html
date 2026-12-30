@@ -8,13 +8,22 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <main id="stage"></main>
-  <div id="tools">
-    <button id="farther" type="button" aria-label="Zoom out">−</button>
-    <button id="nearer" type="button" aria-label="Zoom in">+</button>
-    <button id="all" type="button">Show all</button>
-    <button id="join" type="button" role="switch" aria-checked="false">Join anything</button>
-    <button id="clear" type="button">Clear<span> board</span></button>
+  <div id="bar" role="toolbar" aria-label="Board">
+    <button id="grip" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="7" cy="9.5" r="1.7"/><circle cx="12" cy="9.5" r="1.7"/><circle cx="17" cy="9.5" r="1.7"/><circle cx="7" cy="14.5" r="1.7"/><circle cx="12" cy="14.5" r="1.7"/><circle cx="17" cy="14.5" r="1.7"/></g></svg><span>Move toolbar</span></button>
+    <button id="farther" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>Zoom out</span></button>
+    <button id="nearer" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Zoom in</span></button>
+    <button id="all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><rect x="8.5" y="9.5" width="7" height="5" rx="1.2" fill="currentColor" stroke="none"/></svg><span>Fit in frame</span></button>
+    <i></i>
+    <button id="join" type="button" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 7.5 12.7 5.3a4.2 4.2 0 0 1 6 6L16.5 13.5M13.5 16.5 11.3 18.7a4.2 4.2 0 0 1-6-6L7.5 10.5M9.2 14.8l5.6-5.6"/></svg><span>Join anything</span></button>
+    <button id="background" type="button" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17 10 7l9 3-6 8zM10 7l3 11"/><g fill="currentColor" stroke="none"><circle cx="5" cy="17" r="2.2"/><circle cx="10" cy="7" r="2.2"/><circle cx="19" cy="10" r="2.2"/><circle cx="13" cy="18" r="2.2"/></g></svg><span>Background</span></button>
+    <button id="clear" type="button" aria-expanded="false" aria-controls="sure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.3 10.5v5.5M13.7 10.5v5.5"/></svg><span>Clear board</span></button>
+    <div id="sure" role="alertdialog" aria-label="Clear the board?" hidden>
+      <p>Clear the board?</p>
+      <button id="yes" type="button">Clear</button>
+      <button id="no" type="button">Cancel</button>
+    </div>
   </div>
   <form id="maker" autocomplete="off">
     <div id="tabs" role="tablist"></div>
@@ -24,12 +33,20 @@
       <button id="again" type="button" hidden>Shuffle</button>
     </div>
   </form>
+  <div id="controls" class="page" role="tabpanel" aria-label="Menu" hidden>
+    <button id="scatter" type="button">Random parts</button>
+    <table id="guide"></table>
+  </div>
+  <div id="boards" class="page" role="tabpanel" aria-label="Boards" hidden></div>
   <div id="menu" role="dialog" aria-label="Word information" hidden></div>
   <div id="status" role="status">Loading words…</div>
   <script src="lib/p5.min.js"></script>
   <script src="engine.js"></script>
   <script src="card.js"></script>
   <script src="suggest.js"></script>
+  <script src="sky.js"></script>
   <script src="sketch.js"></script>
+  <script src="boards.js"></script>
+  <script src="guide.js"></script>
 </body>
 </html>
