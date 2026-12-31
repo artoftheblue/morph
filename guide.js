@@ -23,7 +23,7 @@
       [press + twice + seam, 'Split at a seam'],
       [press + twice, 'Split into all parts'],
       [TOUCH ? finger([9.5, 12.5], '3 3') : mouse(RIGHT), TOUCH ? 'Hold to see what it means or delete it' : 'See what it means'],
-      [press + strip, 'Change part of speech'],
+      [press + strip, 'Change part of speech or spelling'],
       [pull + tool('clear'), 'Drop on the panel to delete'],
       ...(TOUCH ? [] : [[key('Delete'), 'Delete the chip under the pointer']]),
       [tool('select') + (TOUCH ? slide : key('Shift') + ways), 'Select several'],

@@ -6,7 +6,7 @@ Search for a word, a part or a meaning, or pick from the bookmarks, then click a
 
 The pink chips add endings: -s, -ing, -ed, -en, -er, -est and 's. When a word needs an ending before the next part, it is filled in: mean and -less make meaningless. Linking letters are filled in the same way: myth and -logy make mythology.
 
-A prefix that changes its spelling is always the same chip: in- also covers im-, il- and ir-, and co- covers con-, com-, col- and cor-.
+A prefix that changes its spelling is always the same chip: in- also covers im-, il- and ir-, co- covers con-, com-, col- and cor-, and ad-, sub-, ob-, ex-, dis-, syn- and others work the same way. Click the strip under such a chip, or right-click it, to switch between its spellings. Any spelling joins the same words, and the chosen one decides when several words are possible.
 
 While you hold a chip, the ones it joins with light up and the rest fade. Close to one, sparks run between the two and letting go joins them. Pointing at a chip in the panel lights up its matches on the board. Drop a chip on the panel to delete it.
 

@@ -103,8 +103,9 @@ const Card = (() => {
 
   function jobRow(jobs) {
     const row = make('div', 'jobs');
-    for (const { p, on, run } of jobs) { const b = button(p.base ? `${OF[p.form]} ${p.base}` : p.form === 'pl' ? 'plural ending' : p.form === 's3' ? 'verb ending' : Suggest.kind(p), run); b.setAttribute('aria-pressed', on); row.append(b); }
-    if (jobs.length > 4 || [...row.children].reduce((n, b) => n + b.textContent.length, 0) > 34) row.classList.add('many');
+    for (const { p, on, run } of jobs) { const b = button(p.base ? `${OF[p.form]} ${p.base}` : p.form === 'pl' ? 'plural ending' : p.form === 's3' ? 'verb ending' : p.k === 'prefix' ? p.t : Suggest.kind(p), run); b.setAttribute('aria-pressed', on); row.append(b); }
+    if (jobs[0].p.k === 'prefix') { row.classList.add('grid'); row.classList.toggle('odd', jobs.length > 5 && jobs.length % 2 > 0); row.style.setProperty('--across', jobs.length < 6 ? jobs.length : Math.ceil(jobs.length / 2)); }
+    else if (jobs.length > 4 || [...row.children].reduce((n, b) => n + b.textContent.length, 0) > 34) row.classList.add('many');
     return row;
   }
 
@@ -135,7 +136,7 @@ const Card = (() => {
       if (p.k === 'form') for (const f of p.t === '-s' && !p.origin ? ['pl', 's3'] : [p.form]) body.append(make('h3', '', FORM[f][0]), make('p', '', FORM[f][1]), make('q', '', FORM[f][2]));
       else if (p.k === 'unknown') body.append(make('p', 'note', 'Not in the word list.'));
       else if (state) body.append(make('p', 'note', state));
-      if (info && info.m && p.parts.length === 1) body.append(make('p', 'note', info.m));
+      if (info && info.m && p.parts.length === 1) body.append(make('p', 'note', jobs.length ? info.m.replace(/ \(also [^)]*\)$/, '') : info.m));
       if (info) body.append(...definitions(info, p.k === 'word' && !p.form ? Suggest.kind(p) : ''));
       if (base) body.append(...formTable(base.t));
       if (info && info.y) body.append(make('h3', '', 'similar words'), make('p', '', info.y.join(', ')));

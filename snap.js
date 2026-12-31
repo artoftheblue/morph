@@ -1,5 +1,5 @@
 const Snap = (() => {
-  const REACH = UNIT * 6.5, CORE = '#ffe45c', GLOW = '#ffc21a';
+  const REACH = UNIT * 6.5, CORE = '#fff3a3', GLOW = '#ffdc3c';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const across = (a, b) => Math.abs(a.x - b.x) - (a.w + b.w) / 2, down = (a, b) => Math.abs(a.y - b.y) - (a.h + b.h) / 2;
   const apart = (a, b) => Math.hypot(Math.max(0, across(a, b)), Math.max(0, down(a, b)));

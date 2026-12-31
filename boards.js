@@ -26,6 +26,8 @@ const Boards = (() => {
       'workplace desktop babysit crossroads far-fetched know-it-all scaredy-cat tooth_fairy ice_cream self-defence',
       'salesperson spokesman bridesmaid excitedly makes hopes affright arrhythmia',
       'impossible irregular illegal immigrate connect compose collaborate corrupt cooperate',
+      'attract accept support suggest offer omit effort emit divert differ symbol anarchy annihilate e-mail',
+      'im- con- ac- sup- of- ef- dif- sym- an- tran-',
       'went children better worst sang mice oxen cuts left read lead feet',
       "can't I'm it's o'clock iPod Southern café naïve fo'c'sle",
       'unlockable biweekly nowadays nevertheless handful website werewolf cranberry',

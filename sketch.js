@@ -21,7 +21,7 @@ const view = { x: 0, y: 0, w: 0, h: 0, axis: 'y', at: 0, size: 20 }, flow = { ne
 const cam = { x: 0, y: 0, z: 1 }, goal = { x: 0, y: 0, z: 1 };
 let ready = false, menuChip = null, hover = null, seam = 0, lastTap = null, idle = 0, saveTimer = 0, growTimer = 0, moving = false, pinch = null;
 let tab = 'words', chosen = false, aim = null, stirred = 0, settled = true, worst = 0, moves = 0, lastMove = 0;
-let recent = [], lucky = [], loose = false, ink = 1, added = 0, hint = null, barDrag = null, barMoved = 0, snapping = false, picking = false, area = { l: 0, t: 0, r: 0, b: 0 }, latest = null, latestChip = null, peeked = 0, barRoom = { r: 0, b: 0 };
+let recent = [], lucky = [], loose = false, ink = 1, barDrag = null, barMoved = 0, snapping = false, picking = false, area = { l: 0, t: 0, r: 0, b: 0 }, latest = null, latestChip = null, peeked = 0, barRoom = { r: 0, b: 0 };
 const barSpots = { wide: { side: 'left', at: 0.5 }, foot: { side: 'bottom', at: 0.5 } };
 const picked = new Set(), deal = { count: 5, show: 'parts', lay: 'loose' };
 const drags = new Map(), touching = new Set();
@@ -221,7 +221,7 @@ function makeChip(p, x, y) {
   return c;
 }
 const sizeChip = (c) => { c.jobs = Morph.senses(c.p); Object.assign(c, measure(c.p, UNIT, LONGEST, new Set(c.jobs.map(jobOf)).size > 1)); };
-const jobOf = (p) => p.k === 'word' ? p.pos : p.k;
+const jobOf = (p) => p.k === 'word' ? p.pos : p.k === 'prefix' ? p.t : p.k;
 const sameJob = (a, b) => jobOf(a) === jobOf(b) && (a.form || '') === (b.form || '') && (!a.form || a.base === b.base);
 const removeChip = (c) => {
   picked.delete(c);
@@ -299,7 +299,8 @@ function layout() {
   home = { x: (board.l + board.r) / 2, y: (board.t + board.b + lift) / 2 };
   el('floor').classList.toggle('slim', board.r - board.l < 760);
   placeBar();
-  for (const n of [el('welcome'), status]) Object.assign(n.style, { left: (board.l + board.r) / 2 + 'px', top: (board.t + board.b + lift) / 2 + 'px' });
+  const floor = el('floor'), quick = el('quick'), mid = (board.t + board.b + lift) / 2;
+  for (const [n, y] of [[floor, mid - quick.offsetHeight / 2 - 3], [quick, mid + floor.offsetHeight / 2 + 3], [status, mid]]) Object.assign(n.style, { left: (board.l + board.r) / 2 + 'px', top: y + 'px' });
   shelve();
 }
 
@@ -448,6 +449,7 @@ function setup() {
   bindBoard(c.elt);
   bindList();
   layout();
+  showHelp(!savedRows().length);
   setTimeout(openAudio, 0);
   const pause = () => new Promise(soon), until = (step) => new Promise((go) => { const some = () => step() ? go() : soon(some); some(); });
   Promise.all([download('words.txt', 'text'), download('common.txt', 'text'), unpacked('index.gz')]).then(async ([words, common, index]) => {
@@ -462,7 +464,6 @@ function setup() {
     ready = true;
     status.hidden = true;
     restore();
-    hint = null;
     if (!aim && chips.length) aim = chips[chips.length - 1];
     if (!chosen && aim) tab = 'fits';
     refresh();
@@ -492,7 +493,7 @@ function draw() {
   clear();
   const corner = toWorld(0, 0);
   Sky.paint({ k: scaleNow(), x: corner.x, y: corner.y, w: width, h: height, area });
-  drawHelp(dt);
+  if (ready) showHelp(!chips.length);
   const s = scaleNow(), a = toWorld(0, 0), b = toWorld(width, height);
   const seen = (c) => c.join || Math.abs(c.x - (a.x + b.x) / 2) < (c.w + b.x - a.x) / 2 + 20 && Math.abs(c.y - (a.y + b.y) / 2) < (c.h + b.y - a.y) / 2 + 20;
   const onBoard = (paint) => { g.save(); g.translate(home.x, home.y); g.scale(s, s); g.translate(-cam.x, -cam.y); ink = s; paint(); ink = 1; g.restore(); };
@@ -501,22 +502,14 @@ function draw() {
   onBoard(() => { for (const c of chips) if (c.held) drawPiece(c); Snap.draw(); drawGhosts(dt); drawSparks(dt); drawBox(); });
   placeMenu();
   el('double').disabled = !picked.size && !(aim && chips.includes(aim));
-  const busy = snapping || (hint > 0 && hint < 1) || drags.size || sparks.length || ghosts.length || !settled || moving || chips.some((c) => c.glide || c.join || c.pop < 1 || c.bump > 0 || c.glow > 0 || (c.open > 0.01 && c.open < 0.99));
+  const busy = snapping || drags.size || sparks.length || ghosts.length || !settled || moving || chips.some((c) => c.glide || c.join || c.pop < 1 || c.bump > 0 || c.glow > 0 || (c.open > 0.01 && c.open < 0.99));
   idle = busy ? 0 : idle + 1;
   if (idle > 40) noLoop();
 }
 
-function drawHelp(dt) {
-  if (!ready) return;
-  if (!chips.length) added = 0;
-  else if (chips.length > 2 && chips.filter((c) => !c.held).length > 2) added = 3;
-  const to = added > 2 ? 0 : 1;
-  hint = hint === null ? to : clamp(hint + Math.sign(to - hint) * dt * 1.6, 0, 1);
-  const floor = el('floor');
-  el('quick').style.visibility = chips.length ? 'hidden' : '';
-  el('welcome').hidden = !hint && chips.length > 0;
-  floor.hidden = !hint;
-  floor.style.opacity = hint;
+function showHelp(empty) {
+  el('floor').classList.toggle('faint', !empty);
+  el('quick').style.visibility = empty ? '' : 'hidden';
 }
 
 const mix = (a, b, t) => a + (b - a) * t;
@@ -1007,7 +1000,7 @@ function endSearch() {
 
 function dropChip(c, match, fresh, hidden) {
   c.held = false;
-  if (fresh) { added++; latest = c.p; latestChip = c; }
+  if (fresh) { latest = c.p; latestChip = c; }
   if (match && !hidden && chips.includes(match.o)) { c.x += c.tx || 0; c.y += c.ty || 0; fuse(c, match.o, match.p, match.left); if (fresh) remember(c.p); return; }
   playSound('put');
   if (!fresh || c.p.k === 'word' || !aim) setAim(c);
@@ -1028,7 +1021,6 @@ function dropGroup(list) {
 
 function addPiece(p, x, y, near) {
   const c = makeChip({ ...p }, x, y);
-  added++;
   latest = p;
   latestChip = c;
   const anchor = near && chips.includes(near) ? near : null, s = inSight();
@@ -1427,8 +1419,12 @@ function wipeBoard() {
   hover = null; seam = 0;
   setAim(null);
 }
+function savedRows() {
+  const saved = stored(SAVE_KEY), rows = Array.isArray(saved) ? saved : saved && saved.chips;
+  return Array.isArray(rows) ? rows : [];
+}
 function restore() {
-  const saved = stored(SAVE_KEY), old = Array.isArray(saved), rows = old ? saved : saved && Array.isArray(saved.chips) ? saved.chips : [];
+  const saved = stored(SAVE_KEY), old = Array.isArray(saved), rows = savedRows();
   recent = (stored(RECENT_KEY) || []).filter(sound);
   if (!old && saved) lookAt(saved.at);
   placeChips(rows, old);
