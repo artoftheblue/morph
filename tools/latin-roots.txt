@@ -1,0 +1,251 @@
+mit:com ad per sub trans o e re
+nect:con
+tact:con in
+tract:con at dis ex sub re pro de abs
+vict:con e
+vince:con e
+fess:con pro
+flict:con in af
+fuse:con in trans ef
+cern:con dis
+=pare:com pre
+pete:com
+=plain:ex
+plain:com
+mand:com de re
+mend:com
+ment:com
+=fort:com ef
+=press:com im de ex op sup re
+pound:com ex pro im
+prehend:com ap
+prise:com sur
+pute:com dis re im de
+ceal:con
+ceive:con re de per
+cede:con pre re inter ac se
+ceed:pro ex suc
+cept:con ex ac inter
+cess:ac ex suc pro re
+clude:con in ex pre se oc
+duct:con ab in pro de
+duce:pro re in de con se intro tra ad e
+fer:con in of pre re suf trans dif de
+fide:con
+fine:con de re
+=form:con in per re trans
+=front:con af
+gress:con pro re di trans e ag in
+quer:con
+sent:con as dis re pre ab
+serve:con re pre de ob
+sist:con in re as per de sub
+sole:con
+spire:con in re a per tran
+pire:ex
+stitute:con in sub pro de
+struct:con in ob
+sult:con in re
+sume:con as re pre sub
+tain:con re de ob sus per at abs
+=tempt:con at
+tent:con in ex
+=text:con pre
+tinue:con
+tort:con dis re ex
+trast:con
+tribute:con dis at re
+vene:con inter
+vent:in pre ad e con
+verse:con in re per a di ad ob trans uni
+vert:con in re per a di ad sub intro
+vey:con sur
+voy:con en
+rect:cor di e
+spond:re de
+lect:col se e
+league:col
+=lapse:col e re
+lide:col e
+cur:in oc re con
+sider:con
+trol:con
+cert:con
+crete:con dis ex se
+=dense:con
+=dole:con
+done:con
+stant:con di in
+=stance:di in sub
+bine:com
+=bat:com
+merce:com
+mence:com
+mune:com im
+mense:im
+mute:com per
+=pact:com im
+=pass:com sur
+pel:com pro ex re im dis
+pile:com
+plete:com de re
+plex:com per
+ply:com im ap sup re
+pliment:com
+plement:com sup im
+posit:de
+prove:im ap dis re
+vade:in e per
+volve:in re de e
+sect:in dis inter bi
+sert:in as
+=stall:in
+stinct:in di
+tinct:ex
+vite:in
+fect:in af ef per de
+fest:in
+fant:in
+here:in ad co
+hibit:in ex pro
+ject:in re pro ob sub e de inter ab
+quire:in re ac
+spect:in re pro su ex a retro
+tend:in pre at ex con dis por
+tense:in pre
+trude:in ex ob pro
+cite:in re
+cline:in de re
+crease:in de
+dict:pre ad e contra inter
+dulge:in
+flate:in de con
+flect:re in de
+=flux:in
+=habit:in
+jure:in per ab con ad
+quest:in re con
+port:im ex re sup trans de pur com
+=pulse:im re
+=pair:im re
+plore:im ex de
+=plant:im trans sup
+=merge:im sub e
+merse:im
+=part:im de
+pend:im de sus ap
+pede:im
+=prison:im
+=dress:ad
+=judge:ad
+=just:ad
+mire:ad
+monish:ad
+=opt:ad
+=apt:ad
+ore:ad
+vise:ad re de super
+vice:ad de
+=verb:ad pro
+=venture:ad
+=count:ac dis re
+cuse:ac ex
+secute:per pro
+cord:ac con dis re
+claim:ac ex pro re de dis
+cost:ac
+cuss:dis con per
+=fix:af pre suf in trans
+=lot:al
+=lure:al
+lude:al e de col inter pre
+nounce:an pro de re e
+nex:an
+pear:ap
+plaud:ap
+plause:ap
+=point:ap
+proach:ap re
+=peal:ap re
+=praise:ap
+rest:ar
+rive:ar de
+=range:ar
+sault:as
+sess:as ob
+sign:as con de re
+=sail:as
+scend:a de tran
+scent:a de
+=tack:at
+tach:at de
+test:at con de pro
+tire:at re
+due:sub
+side:sub re pre
+fice:suf
+gest:sug di con in
+pense:sus dis ex
+cumb:suc
+cupy:oc
+=fend:of de
+fense:of de
+=fence:of de
+lige:ob
+portune:op im
+scure:ob
+=act:ex
+cel:ex
+haust:ex
+hort:ex
+pand:ex
+pert:ex
+plicit:ex im
+ploit:ex
+plode:ex im
+=change:ex
+=motion:e com
+voke:e in re pro con
+rase:e
+rode:e cor
+rupt:e cor dis inter
+late:e re trans di
+=ease:dis
+aster:dis
+=cover:dis un
+turb:dis per
+gust:dis
+miss:dis
+=play:dis
+vide:di pro
+vorce:di
+lute:di
+=act:trans re inter
+dure:en
+=gage:en
+=ploy:em de
+=brace:em
+phasis:em
+bol:sym
+drome:syn
+ptom:sym
+=lax:re
+=turn:re
+=ward:re
+=move:re
+cide:de
+feat:de
+tect:de pro
+mise:pro
+=file:pro
+found:pro
+=noun:pro
+=long:pro
+suade:per dis
+cise:pre con
+fere:inter
+=view:inter
+plaint:com
+demn:con
+cent:ac
+complish:ac

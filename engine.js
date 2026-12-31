@@ -12,8 +12,15 @@ const Morph = (() => {
   const FALLBACK = { '-er': 'er', '-en': 'en' };
   const TWIN = { pl: 's3', s3: 'pl' };
   const WHOLE_SUFFIX = new Map([['ification', ['ific', 'at', 'ion']], ['fication', ['fic', 'at', 'ion']]]);
-  const VARIANT = new Map(Object.entries({ 'in-': 'im il ir', 'co-': 'con com col cor' }).flatMap(([id, all]) => all.split(' ').map((x) => [x + '-', id])));
-  const ALLOMORPH = { 'in-': ['im', 'il', 'ir'], 'co-': ['con', 'com', 'col', 'cor'], 'ab-': ['abs'], '-ify': ['ifi', 'ific'], '-fy': ['fi', 'fic'], '-able': ['abil'], '-ible': ['ibil'] };
+  const SPELLINGS = new Map(`in: im il ir|co: con com col cor|a: an|ad: ac af ag al an ap ar as at|sub: suc suf sug sup sur sus|ob: oc of op|ex: e ef ec|dis: di dif|en: em|syn: sym syl sys|ab: abs|trans: tran tra
+    |epi: ep|hypo: hyp|apo: ap|para: par|meta: met|anti: ant|cata: cat|mono: mon|homo: hom|iso: is|micro: micr|auto: aut|pseudo: pseud|proto: prot|penta: pent|hexa: hex|hepta: hept|octo: octa oct|tetra: tetr|deca: dec|quadri: quadru quadr`
+    .split('|').map((l) => l.trim().split(':')).map(([id, all]) => [id + '-', all.trim().split(' ').map((x) => x + '-')]));
+  const APART = new Set(['e-', 'di-', 'al-', 'sur-']), MEANT = new Map();
+  for (const [id, all] of SPELLINGS) for (const x of all) MEANT.set(x, [...MEANT.get(x) || [], id]);
+  const VARIANT = new Map([...MEANT].filter(([x]) => !APART.has(x)).map(([x, ids]) => [x, ids[0]]));
+  const HIDDEN = { 'ad-': ['a'], 'ab-': ['a'], 'ob-': ['o'], 'sub-': ['su'], 'en-': ['im'], 'apo-': ['aph'], 'cata-': ['kata', 'cath'], 'deca-': ['deka'] };
+  const ALLOMORPH = { '-ify': ['ifi', 'ific'], '-fy': ['fi', 'fic'], '-able': ['abil'], '-ible': ['ibil'] };
+  for (const [id, all] of SPELLINGS) ALLOMORPH[id] = [...all.map((x) => x.slice(0, -1)), ...HIDDEN[id] || []];
   const VERB = ['s3', 'ing', 'ed', 'en'];
 
   const VOWEL = /[aeiou]/;
@@ -393,6 +400,8 @@ const Morph = (() => {
     return n;
   };
   const pick = (options, a, b) => {
+    const told = [a, b].find((p) => p.k === 'prefix' && p.t !== p.parts[0]), lead = told && told.t.slice(0, -1), kept = told ? options.filter((o) => o.t.toLowerCase().includes(lead)) : [];
+    if (kept.length) options = kept;
     const from = [a, b].filter((p) => p.origin);
     if (!from.length || options.length < 2) return options[0];
     const size = a.parts.length + b.parts.length;
@@ -517,7 +526,7 @@ const Morph = (() => {
     const text = left.join('');
     if (id === '-at-' && /fy$/.test(text)) return [text.replace(/y$/, 'ic'), right];
     if (isForm(id) && RULE[id.slice(1)]) {
-      const form = id.slice(1), whole = RULE[form](text), end = form === 'pl' || form === 's3' ? (whole === text + 's' && !/[^aeiouy]e$/.test(text) ? 's' : 'es') : form === 'en' ? 'ed' : form;
+      const form = id.slice(1), whole = RULE[form](text), end = form === 'pl' || form === 's3' ? (whole === text + 's' && !/e$/.test(text) ? 's' : 'es') : form === 'en' ? 'ed' : form;
       return [whole.slice(0, -end.length), end];
     }
     if (/^[aeiou]/.test(right)) {
@@ -642,7 +651,7 @@ const Morph = (() => {
         if (from === to) return 0.9;
         if (fused && i === n - 1) return 99;
         const ends = ENDINGS[parts[i].slice(1)];
-        if (ends.includes(slice)) return slice.length < 3 && from && text[from - 1] === 'e' && ends.includes('e' + slice) && (slice !== 's' || /[^aeiouy]/.test(text[from - 2] || 'a') && (i === n - 1 || role(parts[i + 1]) !== 'root')) ? 1.4 : 0;
+        if (ends.includes(slice)) return slice.length < 3 && from && text[from - 1] === 'e' && ends.includes('e' + slice) ? 1.4 : 0;
         return 0.5 + Math.min(...ends.map((e) => distance(slice, e)));
       }
       if (from === to) return 6;
@@ -736,6 +745,7 @@ const Morph = (() => {
     if (p.k === 'form') return formPiece(p.form);
     if (p.k === 'unknown') return { k: 'unknown', t: p.t, parts: ['?' + p.t] };
     if (p.k === 'stem') return p;
+    if (p.k === 'prefix') { const q = piece(p.parts[0]); return (SPELLINGS.get(q.t) || []).includes(p.t) ? { ...q, t: p.t } : q; }
     if (p.k !== 'word') { const q = piece(p.parts[0]); return q.k === 'root' && p.t && q.t !== p.t && (q.t.startsWith(p.t) || q.t.endsWith(p.t)) ? { ...q, t: p.t } : q; }
     if (p.parts.length === 1 && p.parts[0] === p.t && exact.has(p.t) || composed(p.parts).some((q) => q.t === p.t)) return p;
     return wordsFor(p.t)[0] || p;
@@ -749,6 +759,7 @@ const Morph = (() => {
   }
 
   function senses(p) {
+    if (p.k === 'prefix') return SPELLINGS.has(p.parts[0]) ? [p.parts[0], ...SPELLINGS.get(p.parts[0])].map((t) => t === p.t ? p : { ...p, t }) : [];
     if (p.k === 'form' || p.k === 'suffix') {
       const out = Object.keys(FORMS).filter((f) => FORMS[f].label === p.t).map(formPiece);
       if (p.k === 'suffix' || affixes.has(p.t)) out.push(affixPiece(p.t));
@@ -882,7 +893,8 @@ const Morph = (() => {
       if (!out.length && lo === w) for (const p of formsOf(w[0].toUpperCase() + w.slice(1))) out.push(p);
     }
     if (!end) for (const f in FORMS) if (FORMS[f].typed.includes(core) || FORMS[f].label === lo) out.push(formPiece(f));
-    if (!start && (affixes.has(core + '-') || VARIANT.has(core + '-'))) out.push(piece(core + '-'));
+    if (!start && affixes.has(core + '-') && !VARIANT.has(core + '-')) out.push(piece(core + '-'));
+    if (!start) for (const id of MEANT.get(core + '-') || []) out.push({ ...piece(id), t: core + '-' });
     if (!end && affixes.has('-' + core)) out.push(affixPiece('-' + core));
     if (start && end && affixes.has(w)) out.push(affixPiece(w));
     if (!start && roots.has(core) && (!end || !out.length)) out.push({ k: 'root', t: core, parts: ['^' + core] });

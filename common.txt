@@ -30041,7 +30041,6 @@ inevitability
 wistful
 procurator
 shuffleboard
-egad
 erroneous
 centerfold
 wishbone
@@ -30934,6 +30933,7 @@ amnesiac
 modular
 searchlight
 pliable
+condense
 anthropological
 step-by-step
 chromium
@@ -30964,7 +30964,9 @@ frothy
 instrumentation
 unreadable
 re-up
+allot
 face-lift
+pertain
 bedpost
 woefully
 wickedly
@@ -31077,6 +31079,7 @@ egocentric
 standout
 seedling
 play-by-play
+comprise
 erode
 parishioner
 dreadnought
@@ -31168,6 +31171,7 @@ eye-opener
 skydiver
 frivolity
 wonton
+pronoun
 transplantation
 oratory
 handstand
@@ -31256,6 +31260,7 @@ gunboat
 ruination
 stiffer
 legitimize
+dilate
 needful
 uglies
 jubilation
@@ -31300,6 +31305,7 @@ reticent
 semiautomatic
 contortionist
 suppository
+assent
 wah-wah
 painlessly
 leapfrog
@@ -31312,6 +31318,7 @@ reintroduce
 countermeasure
 no-win
 aftershock
+appraise
 reformer
 osteoporosis
 felonious
@@ -31459,6 +31466,7 @@ creaky
 touchstone
 unpredictability
 crooner
+secrete
 god-like
 distaste
 taskmaster
@@ -31753,6 +31761,7 @@ satisfactorily
 superficially
 brontosaurus
 glittery
+consign
 irresponsibly
 wheezy
 jack-in-the-box
@@ -32060,7 +32069,6 @@ chronology
 instinctual
 indubitably
 mid-morning
-especial
 retest
 incisor
 encompass
@@ -32194,6 +32202,7 @@ boneyard
 strider
 paradoxically
 congratulatory
+proponent
 air-conditioner
 eye-witness
 downbeat
@@ -32277,6 +32286,7 @@ pinhole
 nocturne
 selectively
 quietness
+replete
 bankbook
 goldy
 pimply
@@ -33167,6 +33177,7 @@ ascribe
 great-grandma
 ethnically
 step-brother
+transfuse
 convection
 courtly
 arbitrator
@@ -33215,6 +33226,7 @@ workbook
 overstate
 spindly
 nudism
+afflict
 sixty-nine
 lean-to
 anisette
@@ -33225,7 +33237,9 @@ phenobarbital
 strickler
 fraternization
 confectionery
+corrode
 sprayer
+recur
 tushie
 blockhouse
 pollination
@@ -33658,6 +33672,7 @@ exporter
 maneuverable
 skybox
 dullard
+detract
 sanitize
 embalmer
 collapsible
@@ -33693,6 +33708,7 @@ devalue
 waxer
 hillock
 civilize
+collude
 accompanist
 leman
 egoism
@@ -33787,6 +33803,7 @@ misanthrope
 drapery
 regolith
 doorstop
+accost
 millenium
 deform
 slotter
@@ -33808,6 +33825,7 @@ pentathlon
 cozier
 celiac
 globular
+infest
 kitty-cat
 aboveground
 weatherly
@@ -33993,6 +34011,7 @@ wonderment
 exhibitionism
 blanky
 romanticize
+deplete
 caloric
 immunization
 immobility
@@ -34429,6 +34448,7 @@ antechamber
 step-sister
 domestication
 zero-g
+exponent
 gravitationally
 libelous
 adamantium
@@ -34549,6 +34569,7 @@ westwards
 stacker
 unfavourable
 ergonomic
+excrete
 grotty
 smugly
 quizmaster
@@ -34777,6 +34798,7 @@ punctually
 half-caf
 fiftieth
 vouchsafe
+affix
 unscramble
 bobtail
 entwine
@@ -35389,6 +35411,7 @@ intransigent
 bradycardia
 poncey
 fine-tune
+expound
 guilt-ridden
 double-team
 housemaster
@@ -35617,6 +35640,7 @@ internalize
 ecologically
 yo-ho-ho
 ostentation
+devolve
 statuesque
 shantytown
 shitbox
@@ -35905,6 +35929,7 @@ emanation
 peppery
 bottom-feeder
 ritually
+assail
 laryngoscope
 stinko
 documentarian
@@ -36130,6 +36155,7 @@ memorization
 tranquiliser
 uneasily
 refrigerate
+purport
 mark-up
 re-run
 swallower
@@ -36686,6 +36712,7 @@ flakey
 tritium
 geodesic
 inhabitable
+consequent
 decamp
 skinful
 inebriate
@@ -36779,6 +36806,7 @@ mastitis
 leastwise
 dater
 frugality
+supplant
 squirmy
 immobilizer
 unpredictably
@@ -37098,6 +37126,7 @@ neediness
 wasnae
 idealize
 goldenrod
+comport
 bifurcation
 fatalism
 counter-productive
@@ -37180,6 +37209,7 @@ second-string
 peg-leg
 macular
 apologist
+accomodate
 misspell
 expeditiously
 sneakily
@@ -37240,7 +37270,6 @@ treacherously
 interment
 cocoanut
 lovesickness
-espouse
 calcification
 zoomer
 regrowth
@@ -37278,6 +37307,7 @@ photoelectric
 jive-ass
 repatriate
 doleful
+exhort
 pseudoephedrine
 sterilisation
 shouty
@@ -37428,6 +37458,7 @@ mahi-mahi
 mentee
 full-out
 partiality
+suffix
 underwire
 minor-league
 breadcrumb
@@ -38564,6 +38595,7 @@ bimonthly
 inadequately
 party-pooper
 interferometer
+portend
 tweener
 metaphysically
 retype
@@ -38855,10 +38887,12 @@ pureness
 sousaphone
 satphone
 unachievable
+elide
 anticlockwise
 believability
 successively
 supplicant
+pervade
 depressurization
 arm-in-arm
 maidenly
@@ -39191,6 +39225,7 @@ demitasse
 godawful
 midsize
 saucier
+importune
 evader
 mosher
 supermom
@@ -39428,6 +39463,7 @@ hypersonic
 disassociation
 indissoluble
 driveshaft
+impel
 fall-back
 b-word
 slimline
@@ -40123,6 +40159,7 @@ look-a-like
 marathoner
 packrat
 tuberous
+reprove
 jerry-rig
 boxful
 metamorphose
@@ -40541,6 +40578,7 @@ measureless
 rallycross
 reoccurrence
 puker
+perplex
 pecky
 anti-fascism
 immobilization
@@ -40936,6 +40974,7 @@ unharness
 equalization
 basaltic
 life-style
+elapse
 pufferfish
 magnesite
 spreadable
@@ -41628,6 +41667,7 @@ trolleybus
 miffy
 territoriality
 recommender
+condole
 geodetic
 behaviorally
 pectoralis
@@ -41780,6 +41820,7 @@ lower-case
 redbreast
 drillmaster
 sidelong
+perturb
 chargeable
 polymorph
 axiomatic
@@ -41835,6 +41876,7 @@ dickbag
 thermographic
 backburner
 sightline
+seclude
 royalness
 summoner
 grumpiness
@@ -42185,6 +42227,7 @@ batterer
 scrapie
 salicylate
 surround-sound
+impute
 studiously
 grubber
 dispossession
@@ -42252,25 +42295,18 @@ article	the a an
 un-	not, or the reverse
 in-	not, or into (also im-, il-, ir-)
 non-	not
-dis-	not, or apart
-dif-	apart
+dis-	not, or apart (also di-, dif-)
 de-	down, away, or undo
 re-	again, or back
 pre-	before
 pro-	forward, or in favour of
 per-	through, or completely
-ex-	out, or former
-ef-	out
-ec-	out
-e-	out, or electronic
-en-	make, or put into
-em-	make, or put into
+ex-	out, or former (also e-, ef-, ec-)
+e-	electronic
+en-	make, or put into (also em-)
 co-	together (also con-, com-, col-, cor-)
-sub-	under
-suf-	under
-sup-	under
-sus-	under
-sur-	over, or under
+sub-	under (also suc-, suf-, sug-, sup-, sur-, sus-)
+sur-	over
 super-	above, or more than usual
 over-	too much, or above
 under-	too little, or below
@@ -42287,14 +42323,14 @@ counter-	against, or in return
 inter-	between
 intra-	inside
 intro-	into, inwards
-trans-	across
+trans-	across (also tran-, tra-)
 dia-	through, or across
 peri-	around
 circum-	around
 para-	beside, or beyond
-epi-	on, or over
+epi-	on, or over (also ep-)
 hyper-	too much
-hypo-	too little, or under
+hypo-	too little, or under (also hyp-)
 auto-	self, or by itself
 bi-	two
 tri-	three
@@ -42323,23 +42359,13 @@ ante-	before
 ultra-	beyond, or extremely
 infra-	below
 extra-	outside, or beyond
-ab-	away from
-ad-	to, or towards
-ac-	to, or towards
-af-	to, or towards
-ag-	to, or towards
-al-	to, or all
-an-	to, or without
-ap-	to, or towards
-ar-	to, or towards
-as-	to, or towards
-at-	to, or towards
-a-	on, in, to, or without
+ab-	away (also abs-)
+ad-	to, or towards (also ac-, af-, ag-, al-, an-, ap-, ar-, as-, at-)
+al-	the, in words from Arabic
+a-	on, in, or without (also an-)
 be-	make, or all over
-ob-	against, or in the way
-op-	against
-syn-	together
-sym-	together
+ob-	against, or towards (also oc-, of-, op-)
+syn-	together (also sym-, syl-, sys-)
 step-	related by remarriage
 with-	away, or against
 se-	apart
@@ -42872,10 +42898,9 @@ iso-	equal
 -i-	joins two parts
 -a-	joins two parts
 meta-	beyond, about itself, or change
-di-	two, or apart
+di-	two
 by-	beside, or less important
 penta-	five
-pent-	five
 ana-	up, back or again
 apo-	away from
 octo-	eight
@@ -43262,67 +43287,184 @@ du-	two
 ^metro	a mother, or a city
 ^polis	a city
 ^prob	to test
+^append	hang on
+^aster	star
+^bine	two together
+^cas	fall
+^ceal	hide
+^ceed	go
+^cel	rise high
+^cern	sift, tell apart
+^cert	settle, arrange
+^cid	fall, happen
+^crete	grow, or separate
+^cumb	lie down
+^cupy	take hold of
+^cuse	cause, blame
+^cuss	shake, strike
+^dic	point out, say
+^done	give
+^due	lead
+^dulge	give way to
+^dure	hard, last
+^fant	speak
+^fense	strike
+^fess	admit, speak
+^fest	swarm, attack
+^fic	make, do
+^fice	make, do
+^ficult	easy to do
+^fide	trust
+^found	bottom, or pour
+^gratul	please, thank
+^gred	step, go
+^gust	taste
+^haust	draw out
+^hort	urge
+^league	choose
+^ledge	state, practice
+^lide	strike
+^lige	bind
+^lude	play
+^lute	wash
+^mence	begin
+^mense	measure
+^ment	mind
+^merce	goods, trade
+^mire	wonder
+^mise	send, put
+^mit	send
+^mod	measure
+^monish	warn
+^mune	duty, share
+^mute	change
+^nect	tie
+^nex	tie
+^nounce	tell
+^ore	speak, pray
+^pand	spread
+^pear	come into sight
+^pens	weigh, pay
+^pense	weigh, pay, hang
+^pert	try
+^pet	seek
+^pete	seek
+^phasis	show
+^pile	heap, press
+^pire	breathe
+^plain	beat the breast, lament
+^plaud	clap
+^plause	clap
+^plete	fill
+^plicit	fold
+^pliment	fill
+^ploit	unfold
+^pon	put
+^portune	harbour
+^posit	put
+^pound	put
+^prise	take
+^proach	near
+^ptom	fall
+^pute	think, reckon
+^quer	seek, win
+^rase	scrape
+^rive	shore, stream
+^rode	gnaw
+^rog	ask
+^sault	leap
+^scend	climb
+^scure	cover, dark
+^sequ	follow
+^sert	join
+^sess	sit
+^side	sit
+^sider	star
+^sole	comfort
+^spond	promise
+^sta	stand
+^stance	stand
+^stant	stand
+^stinct	prick
+^suade	urge
+^sult	leap
+^tach	fasten
+^tect	cover
+^tinct	put out
+^tinue	hold on
+^trast	stand
+^trol	roll, register
+^turb	stir up
+^vade	go
+^vi	way
+^vict	conquer
+^vid	see
+^vide	see
+^vince	conquer
+^vite	call, ask
+^vorce	turn
+^voy	way
+^plaint	lament
+^demn	harm, judge
+^complish	fulfil
+^cent	sing
+^cost	side, rib
 #prefixes
+co-
 in-
 re-
+ad-
 un-
-co-
+ex-
 dis-
 de-
 pro-
-ex-
-over-
+sub-
+pre-
 a-
 en-
-pre-
-out-
+ob-
+over-
+per-
 inter-
-e-
+out-
+trans-
 up-
-sub-
 super-
 under-
-trans-
 mis-
-per-
-fore-
 sur-
-ad-
+syn-
+fore-
+ab-
 tele-
 dia-
+se-
 micro-
 hypo-
 mono-
-sup-
 be-
 down-
-ob-
 bi-
-sym-
-ab-
 with-
 uni-
 mid-
-sus-
-al-
 non-
-ef-
-af-
 auto-
 tri-
-se-
 meta-
 post-
-di-
 step-
 extra-
 by-
 mal-
+di-
 para-
 eu-
 anti-
 intro-
 apo-
+e-
 peri-
 epi-
 circum-
@@ -43330,23 +43472,21 @@ ultra-
 arch-
 infra-
 multi-
+contra-
 poly-
 for-
 dys-
+al-
 ana-
 penta-
 octo-
 proto-
-pent-
-ec-
-syn-
 du-
 hemi-
 milli-
 mini-
 hyper-
 vice-
-at-
 kilo-
 on-
 retro-
@@ -43368,29 +43508,29 @@ centi-
 -ful
 -ent
 -less
+-ous
 -ist
 -ation
 -ant
 -ance
--ous
 -ary
 -ness
 -en
 -ar
--ure
 -ence
+-ure
 -ious
 -ize
 -age
 -ible
 -ism
 -ify
--ian
 -ory
+-ian
 -ty
 -ery
--ship
 -ite
+-ship
 -tion
 -ess
 -ish
@@ -43418,14 +43558,14 @@ centi-
 -self
 -ice
 -teen
+-ancy
 -ry
 -in-law
--ancy
 -ster
 -it
+-cy
 -ern
 -ative
--cy
 -sis
 -dom
 -tic
@@ -43496,85 +43636,141 @@ centi-
 -off
 #roots
 ^log
-^pose
-^fect
-^ject
-^tain
-^sist
-^struct
-^dict
-^port
-^duct
-^cept
-^rupt
 ^spect
+^fer
+^sist
+^rect
+^tain
+^pose
+^mit
+^dict
+^fect
+^tend
+^port
+^ject
+^cess
+^cept
+^struct
+^serve
+^verse
+^vent
+^lect
+^duct
+^sci
+^tract
+^vert
+^rupt
+^tect
+^gress
+^ply
 ^quire
 ^pend
 ^stitute
+^fine
+^sent
+^late
+^fess
 ^duce
 ^ceive
+^side
+^cide
 ^loc
-^cess
+^sume
+^vide
 ^volve
 ^electr
-^serve
+^secute
+^vise
+^stinct
 ^vis
-^gress
+^nounce
 ^equi
 ^terr
-^tend
+^sider
+^mand
+^mune
+^pense
+^pete
+^sign
+^tent
 ^clude
-^sume
-^vert
+^vade
+^cord
+^tinue
+^pute
 ^pract
 ^vive
-^verse
+^gest
+^fense
 ^sure
 ^myst
+^sult
+^fuse
+^fide
+^ceed
+^spire
 ^ped
 ^tribute
 ^geo
 ^prehend
 ^prob
+^vi
 ^memor
 ^necess
-^sci
-^cide
+^nect
 ^phys
 ^ident
 ^scribe
+^test
+^stant
+^vey
+^tense
+^spond
+^sequ
+^prove
+^ven
 ^iatr
-^vent
-^tract
+^dic
+^fic
 ^voc
+^voke
+^pel
 ^domin
 ^plic
 ^claim
+^cuse
+^trol
+^plete
+^cid
+^cel
 ^horr
 ^venge
 ^celebr
+^pear
 ^popul
 ^separ
 ^sacro
 ^incide
 ^therap
 ^liber
-^tent
+^bol
 ^communic
+^mire
 ^tempor
-^secute
 ^vest
+^flict
 ^journ
 ^corpor
 ^sono
 ^volunt
-^spire
 ^philo
 ^accur
 ^negoti
 ^psych
+^plore
 ^un
-^vise
+^sess
+^vict
 ^mechan
 ^solve
 ^flect
@@ -43582,55 +43778,71 @@ centi-
 ^urb
 ^migr
 ^gnose
+^sect
+^lude
 ^calcul
 ^penetr
 ^plement
 ^vibr
+^mise
 ^gener
+^prise
+^ficult
 ^preci
 ^appar
 ^sui
+^cuss
 ^cognize
 ^brilli
+^foc
 ^surg
 ^theor
 ^geni
+^vite
 ^quest
 ^jur
-^fuse
+^rive
 ^intellig
 ^plode
 ^simil
+^proach
 ^feder
 ^capit
 ^illion
 ^path
-^vey
+^ment
+^cise
+^cas
 ^crease
 ^academ
 ^strateg
+^turb
 ^propri
 ^anxi
+^jure
 ^lysis
 ^delic
+^bine
 ^eco
-^lect
 ^onym
+^pliment
 ^demo
-^compan
+^tire
 ^econom
 ^intim
 ^grat
 ^proxim
 ^limin
+^cur
 ^hesit
 ^fict
+^suade
 ^relev
 ^radic
+^cupy
 ^hibit
 ^herit
 ^caut
-^suffici
 ^hyster
 ^veget
 ^sanct
@@ -43641,16 +43853,18 @@ centi-
 ^hydro
 ^phor
 ^optim
+^tach
 ^script
 ^irrit
+^scend
+^tort
 ^thermo
 ^thetic
 ^hale
-^sect
 ^sorcer
 ^close
 ^simul
-^fine
+^mod
 ^gymn
 ^hypn
 ^spir
@@ -43658,6 +43872,7 @@ centi-
 ^bapt
 ^flate
 ^celer
+^mend
 ^stell
 ^archaeo
 ^fidel
@@ -43666,73 +43881,107 @@ centi-
 ^aristo
 ^here
 ^anthropo
+^pan
 ^picto
+^tact
 ^energ
 ^pregn
 ^majest
 ^milit
 ^apolog
+^vice
 ^crimin
+^ledge
+^gust
 ^techno
-^incid
+^vince
+^pert
 ^neg
+^aster
 ^suspic
 ^charit
 ^nucleo
+^feat
 ^relig
 ^vir
-^test
 ^environ
 ^plex
 ^atmo
 ^rever
+^merce
 ^ultim
+^plaint
 ^mote
 ^perman
 ^fere
+^posit
+^ore
 ^cracy
+^compan
 ^logue
 ^allerg
+^pon
+^rog
+^pound
 ^ann
+^gratul
 ^gram
+^quer
 ^legitim
 ^senti
+^dure
+^rase
 ^orchestr
 ^evitable
 ^semble
+^complish
 ^volcan
 ^naut
+^pand
 ^frig
 ^phenomen
 ^caval
 ^saur
 ^bacteri
+^found
 ^fract
 ^authent
 ^miss
+^pens
 ^vene
 ^pred
 ^femin
 ^cline
+^fant
 ^gen
 ^fasc
+^sole
+^mense
 ^thes
+^voy
 ^contag
+^vid
 ^scent
 ^crite
 ^spontane
+^lide
 ^specul
+^ploit
 ^semin
 ^ign
+^tinct
 ^cite
 ^phon
 ^greg
 ^versy
+^dulge
 ^ballist
 ^fragr
+^sert
 ^simultane
 ^agri
 ^regi
+^haust
 ^tyran
 ^adequ
 ^deleg
@@ -43753,10 +44002,11 @@ centi-
 ^dox
 ^carn
 ^nostalg
+^suffici
 ^stimul
 ^nutri
 ^choreo
-^flict
+^plicit
 ^prodig
 ^aes
 ^sulph
@@ -43769,23 +44019,32 @@ centi-
 ^nihil
 ^chlor
 ^loqu
+^pire
 ^lumin
-^rect
 ^amput
-^foc
+^rest
+^plause
+^portune
+^vorce
 ^funer
+^cern
 ^solut
 ^guarant
 ^qualit
-^mand
+^sault
+^cent
+^cert
+^plain
 ^homi
+^league
 ^magnific
 ^dign
 ^nom
 ^liqu
 ^altern
+^pet
 ^formul
-^sent
+^crete
 ^illus
 ^hilar
 ^capacit
@@ -43794,6 +44053,7 @@ centi-
 ^melod
 ^scape
 ^harmon
+^drome
 ^exo
 ^astro
 ^magister
@@ -43804,16 +44064,23 @@ centi-
 ^juven
 ^alti
 ^propag
+^sta
 ^pone
+^mence
 ^demic
 ^anatom
 ^chron
+^demn
+^gred
 ^typo
 ^tard
 ^promin
 ^immin
 ^fratern
+^ceal
 ^noia
+^trast
+^incid
 ^sorb
 ^anomal
 ^melanchol
@@ -43821,11 +44088,14 @@ centi-
 ^aer
 ^quadr
 ^veloc
+^plaud
 ^fici
 ^adulter
 ^quant
 ^cyan
 ^electro
+^scure
+^fice
 ^coron
 ^nitro
 ^metro
@@ -43833,17 +44103,17 @@ centi-
 ^abdomin
 ^mascul
 ^coloss
-^ply
 ^ethn
+^lige
 ^feroc
 ^utero
 ^penit
 ^unanim
 ^notar
 ^ops
-^cise
 ^calc
 ^sperse
+^ptom
 ^horo
 ^judic
 ^pecc
@@ -43857,75 +44127,14 @@ centi-
 ^perpetu
 ^summar
 ^avi
+^phasis
 ^chrono
 ^tox
 ^pedo
 ^phile
 ^acoust
-^plore
 ^hom
 ^aero
-^diabol
-^schizo
-^phrenia
-^analog
-^cede
-^hiero
-^cran
-^jubil
-^cognit
-^redund
-^cultiv
-^monit
-^lapse
-^claustro
-^tort
-^gynaec
-^articul
-^hepat
-^neutr
-^hetero
-^bol
-^leni
-^jure
-^obstin
-^seism
-^lepsy
-^monet
-^chloro
-^noct
-^irrig
-^prosth
-^resili
-^cord
-^therm
-^ambigu
-^phage
-^decad
-^pessim
-^narciss
-^rheuma
-^vas
-^hemat
-^phob
-^acu
-^calli
-^util
-^trepid
-^pacif
-^cardio
-^vener
-^proto
-^crani
-^botan
-^pod
-^syllab
-^hydr
-^pede
-^gam
-^burse
-^gono
-^rrhea
 #rude
 AF
 AFU

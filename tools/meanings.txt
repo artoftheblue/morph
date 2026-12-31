@@ -1,25 +1,18 @@
 un-|not, or the reverse
 in-|not, or into (also im-, il-, ir-)
 non-|not
-dis-|not, or apart
-dif-|apart
+dis-|not, or apart (also di-, dif-)
 de-|down, away, or undo
 re-|again, or back
 pre-|before
 pro-|forward, or in favour of
 per-|through, or completely
-ex-|out, or former
-ef-|out
-ec-|out
-e-|out, or electronic
-en-|make, or put into
-em-|make, or put into
+ex-|out, or former (also e-, ef-, ec-)
+e-|electronic
+en-|make, or put into (also em-)
 co-|together (also con-, com-, col-, cor-)
-sub-|under
-suf-|under
-sup-|under
-sus-|under
-sur-|over, or under
+sub-|under (also suc-, suf-, sug-, sup-, sur-, sus-)
+sur-|over
 super-|above, or more than usual
 over-|too much, or above
 under-|too little, or below
@@ -36,14 +29,14 @@ counter-|against, or in return
 inter-|between
 intra-|inside
 intro-|into, inwards
-trans-|across
+trans-|across (also tran-, tra-)
 dia-|through, or across
 peri-|around
 circum-|around
 para-|beside, or beyond
-epi-|on, or over
+epi-|on, or over (also ep-)
 hyper-|too much
-hypo-|too little, or under
+hypo-|too little, or under (also hyp-)
 auto-|self, or by itself
 bi-|two
 tri-|three
@@ -72,23 +65,13 @@ ante-|before
 ultra-|beyond, or extremely
 infra-|below
 extra-|outside, or beyond
-ab-|away from
-ad-|to, or towards
-ac-|to, or towards
-af-|to, or towards
-ag-|to, or towards
-al-|to, or all
-an-|to, or without
-ap-|to, or towards
-ar-|to, or towards
-as-|to, or towards
-at-|to, or towards
-a-|on, in, to, or without
+ab-|away (also abs-)
+ad-|to, or towards (also ac-, af-, ag-, al-, an-, ap-, ar-, as-, at-)
+al-|the, in words from Arabic
+a-|on, in, or without (also an-)
 be-|make, or all over
-ob-|against, or in the way
-op-|against
-syn-|together
-sym-|together
+ob-|against, or towards (also oc-, of-, op-)
+syn-|together (also sym-, syl-, sys-)
 step-|related by remarriage
 with-|away, or against
 se-|apart
@@ -621,10 +604,9 @@ iso-|equal
 -i-|joins two parts
 -a-|joins two parts
 meta-|beyond, about itself, or change
-di-|two, or apart
+di-|two
 by-|beside, or less important
 penta-|five
-pent-|five
 ana-|up, back or again
 apo-|away from
 octo-|eight
@@ -1011,3 +993,125 @@ du-|two
 ^metro|a mother, or a city
 ^polis|a city
 ^prob|to test
+^append|hang on
+^aster|star
+^bine|two together
+^cas|fall
+^ceal|hide
+^ceed|go
+^cel|rise high
+^cern|sift, tell apart
+^cert|settle, arrange
+^cid|fall, happen
+^crete|grow, or separate
+^cumb|lie down
+^cupy|take hold of
+^cuse|cause, blame
+^cuss|shake, strike
+^dic|point out, say
+^done|give
+^due|lead
+^dulge|give way to
+^dure|hard, last
+^fant|speak
+^fense|strike
+^fess|admit, speak
+^fest|swarm, attack
+^fic|make, do
+^fice|make, do
+^ficult|easy to do
+^fide|trust
+^found|bottom, or pour
+^gratul|please, thank
+^gred|step, go
+^gust|taste
+^haust|draw out
+^hort|urge
+^league|choose
+^ledge|state, practice
+^lide|strike
+^lige|bind
+^lude|play
+^lute|wash
+^mence|begin
+^mense|measure
+^ment|mind
+^merce|goods, trade
+^mire|wonder
+^mise|send, put
+^mit|send
+^mod|measure
+^monish|warn
+^mune|duty, share
+^mute|change
+^nect|tie
+^nex|tie
+^nounce|tell
+^ore|speak, pray
+^pand|spread
+^pear|come into sight
+^pens|weigh, pay
+^pense|weigh, pay, hang
+^pert|try
+^pet|seek
+^pete|seek
+^phasis|show
+^pile|heap, press
+^pire|breathe
+^plain|beat the breast, lament
+^plaud|clap
+^plause|clap
+^plete|fill
+^plicit|fold
+^pliment|fill
+^ploit|unfold
+^pon|put
+^portune|harbour
+^posit|put
+^pound|put
+^prise|take
+^proach|near
+^ptom|fall
+^pute|think, reckon
+^quer|seek, win
+^rase|scrape
+^rive|shore, stream
+^rode|gnaw
+^rog|ask
+^sault|leap
+^scend|climb
+^scure|cover, dark
+^sequ|follow
+^sert|join
+^sess|sit
+^side|sit
+^sider|star
+^sole|comfort
+^spond|promise
+^sta|stand
+^stance|stand
+^stant|stand
+^stinct|prick
+^suade|urge
+^sult|leap
+^tach|fasten
+^tect|cover
+^tinct|put out
+^tinue|hold on
+^trast|stand
+^trol|roll, register
+^turb|stir up
+^vade|go
+^vi|way
+^vict|conquer
+^vid|see
+^vide|see
+^vince|conquer
+^vite|call, ask
+^vorce|turn
+^voy|way
+^plaint|lament
+^demn|harm, judge
+^complish|fulfil
+^cent|sing
+^cost|side, rib

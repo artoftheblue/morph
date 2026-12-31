@@ -44,10 +44,25 @@ CONTRACTIONS = {
 }
 IRREGULAR_CONTRACTIONS = {"can't": ['can', "-n't"], "won't": ['will', "-n't"], "shan't": ['shall', "-n't"]}
 WHOLE = set('''condition chad cham study student studio chicken unit union history punish testimony burger candidate legacy ambulance ben don
-    peter pete tony clothes station company testify fabulous minister ministry corner caroline number summer winter master sister
+    peter pete tony clothes station testify espouse especial egad penthouse pentroof eutopia viscerate fabulous minister ministry corner caroline number summer winter master sister
     brother father mother daughter butter letter matter better river finger dinner paper power tower flower shower
     pepper bitter clever never ever over under after'''.split())
 FIXED = {
+    'convenient': ['co-', '^ven', '-ient'], 'convenience': ['co-', '^ven', '-ence'], 'convention': ['co-', '^vent', '-ion'], 'commission': ['commit', '-ion'],
+    'accessory': ['access', '-ory'], 'successor': ['success', '-or'], 'assumption': ['assume', '-tion'], 'efficiency': ['efficient', '-cy'], 'sufficiency': ['sufficient', '-cy'], 'proficiency': ['proficient', '-cy'], 'deficiency': ['deficient', '-cy'],
+    'across': ['a-', 'cross'], 'along': ['a-', 'long'], 'aside': ['a-', 'side'], 'astray': ['a-', 'stray'], 'asleep': ['a-', 'sleep'], 'apart': ['a-', 'part'], 'around': ['a-', 'round'], 'apiece': ['a-', 'piece'], 'alone': ['all', 'one'], 'alright': ['all', 'right'],
+    'expect': ['ex-', '^spect'], 'exist': ['ex-', '^sist'], 'execute': ['ex-', '^secute'],
+    'company': ['co-', '^pan', '-y'], 'accompany': ['ad-', 'company'], 'knowledge': ['know', '^ledge'], 'acknowledge': ['ad-', 'knowledge'],
+    'committee': ['commit', '-ee'], 'compartment': ['co-', 'part', '-ment'], 'compassion': ['co-', 'passion'], 'compensate': ['co-', '^pens', '-ate'],
+    'component': ['co-', '^pon', '-ent'], 'opponent': ['ob-', '^pon', '-ent'], 'proponent': ['pro-', '^pon', '-ent'], 'exponent': ['ex-', '^pon', '-ent'],
+    'conscience': ['co-', 'science'], 'conscious': ['co-', '^sci', '-ous'], 'consequence': ['co-', '^sequ', '-ence'], 'consequent': ['co-', '^sequ', '-ent'],
+    'subsequent': ['sub-', '^sequ', '-ent'], 'correspond': ['co-', 'respond'], 'congratulate': ['co-', '^gratul', '-ate'], 'compromise': ['co-', 'promise'],
+    'immediate': ['in-', 'mediate'], 'indicate': ['in-', '^dic', '-ate'], 'dedicate': ['de-', '^dic', '-ate'], 'incident': ['in-', '^cid', '-ent'], 'accident': ['ad-', '^cid', '-ent'],
+    'ingredient': ['in-', '^gred', '-ient'], 'accommodate': ['ad-', 'co-', '^mod', '-ate'], 'appetite': ['ad-', '^pet', '-ite'], 'arrogant': ['ad-', '^rog', '-ant'], 'arrogance': ['ad-', '^rog', '-ance'],
+    'sufficient': ['sub-', '^fic', '-ient'], 'efficient': ['ex-', '^fic', '-ient'], 'deficient': ['de-', '^fic', '-ient'], 'proficient': ['pro-', '^fic', '-ient'], 'suffocate': ['sub-', '^foc', '-ate'],
+    'obstacle': ['ob-', '^sta', '-cle'], 'occasion': ['ob-', '^cas', '-ion'], 'obvious': ['ob-', '^vi', '-ous'], 'previous': ['pre-', '^vi', '-ous'], 'devious': ['de-', '^vi', '-ous'],
+    'evident': ['ex-', '^vid', '-ent'], 'provident': ['pro-', '^vid', '-ent'], 'difficult': ['dis-', '^ficult'], 'distress': ['dis-', 'stress'],
+    'teleportation': ['teleport', '-ation'], 'chemopallidectomy': ['^chemo', '^pallid', '-ectomy'], 'already': ['all', 'ready'], 'almost': ['all', 'most'], 'altogether': ['all', 'together'],
     'hit-or-miss': ['hit', 'or', 'miss'], 'four-on-the-floor': ['four', 'on', 'the', 'floor'],
     'nevertheless': ['never', 'the', 'less'], 'nonetheless': ['none', 'the', 'less'], 'website': ['web', 'site'],
     'neighborhood': ['neighbor', '-hood'], 'neighbourhood': ['neighbour', '-hood'], 'mankind': ['man', 'kind'],
@@ -179,10 +194,56 @@ NOT_COMPOUND = set('''hyper ragout tramadol abseil saury macro nother lidocaine 
     kidney donkey jockey money honey rampage manage average cottage passage message'''.split())
 CONTRARY = {'another': ['an', 'other'], 'maybe': ['may', 'be'], 'instead': ['in', 'stead'], 'cannot': ['can', 'not']}
 TWO_WORDS = 1000
-SPELLINGS = {'im-': 'in-', 'il-': 'in-', 'ir-': 'in-', 'con-': 'co-', 'com-': 'co-', 'col-': 'co-', 'cor-': 'co-'}
+SPELLINGS = {x + '-': id + '-' for id, all in (l.split(':') for l in '''in:im il ir
+co:con com col cor
+ad:ac af ag al ap as at
+sub:suc suf sug sup sus su
+ob:oc of op o
+ab:abs
+trans:tran tra
+ex:ec ef
+dis:dif
+en:em
+syn:sym
+a:an
+epi:ep
+hypo:hyp
+mono:mon
+iso:is
+micro:micr
+penta:pent
+hexa:hex
+hepta:hept
+octo:octa oct
+tetra:tetr
+deca:dec
+quadri:quadru quadr'''.splitlines()) for x in all.split()}
 STRETCH = 'no io ro co ea ri ato ti ni is'.split()
 TAILED = {'^olog': ['-o-', '^log'], '^ometer': ['-o-', 'meter'], '^otomy': ['-o-', '^tomy'], '^ocracy': ['-o-', '^cracy']}
-SHORT = {('con-', x): 'con' for x in 'man woman lang rod world'.split()} | {('com-', 'sat'): '^com', ('col-', 'ectomy'): '^col'}
+SHORT = {(x, y): id for x, id, all in (l.split(':') for l in '''con-:con:man woman lang rod world
+com-:^com:sat
+col-:^col:ectomy
+al-:all:though tho might way
+al-:al-:chem
+an-:ad-:nihil nul note
+ap-:apo-:anthropy
+at-:at:go gar hind
+ac-:a-:curse
+a-:ad-:scend scent spire spect scribe
+a-:ab-:vert verse
+sur-:sub-:rog rept
+di-:dis-:vert sperse gress verge vest spirit vulgation vulge gest lute late rect stant stance stinct vide vorce
+cat-:cat:flap food box'''.splitlines()) for y in all.split()}
+WIRED = re.compile(r'e-|e[A-Z]|(?:email|ebook|esport|ezine|etext|ecash|ecard|epeen|esexual|eproct)')
+def one_prefix(w, x, after):
+    if x == 'e-':
+        return x if WIRED.match(w) else 'ex-'
+    return SHORT.get((x, after)) or SPELLINGS.get(x, x)
+ROOTED = {}
+for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'latin-roots.txt'), encoding='utf-8'):
+    root, fronts = line.strip().split(':')
+    for front in fronts.split():
+        ROOTED[front + root.strip('=')] = [front + '-', root.strip('=') if root[0] == '=' else '^' + root]
 STALE = {'rare', 'obsolete', 'archaic', 'dated', 'nonce-word', 'historical', 'dialectal', 'misspelling', 'nonstandard', 'alt-of', 'form-of',
          'slur', 'offensive', 'vulgar', 'derogatory'}
 
@@ -1024,11 +1085,9 @@ def main():
         items = list(items)
         for i, x in enumerate(items):
             after = items[i + 1].strip('^-').lower() if i + 1 < len(items) else ''
-            items[i] = SHORT.get((x, after)) or SPELLINGS.get(x, x)
+            items[i] = one_prefix(w, x, after)
             if x == '^nym' and 'onym' in low:
                 items[i] = '^onym'
-                if i and items[i - 1] == 'a-' and 'anonym' in low:
-                    items[i - 1] = 'an-'
         for i, x in enumerate(items):
             if x == '^olog' and out and free(out[-1]):
                 out.append('-o-')
@@ -1059,6 +1118,13 @@ def main():
             if out[i] == '-s-' and out[i - 1] in lex and any(f == out[i - 1] + 's' for _, f in lex[out[i - 1]].forms.get('n', {}).get('pl', [])):
                 out[i] = '+pl'
         return out
+
+    for w, items in ROOTED.items():
+        if w not in lex:
+            print('not a word', w)
+        elif w not in FIXED:
+            seg, alts = final.get(w) or (None, [])
+            final[w] = (items, [x for x in [seg, *alts] if x and x != items])
 
     count = 0
     for w, (seg, alts) in list(final.items()):
