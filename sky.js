@@ -1,10 +1,11 @@
 const Sky = (() => {
-  const KEY = 'morpholizer-background', UNIT_CELL = 150, NEAR = 680, FAR = 62, STEP_MS = 50, REST_MS = 120000;
+  const KEY = 'morpholizer-background', CELL = 128, NEAR = 330, FAR = 80, STEP_MS = 50, REST_MS = 120000, EACH = 4;
   const TONES = ['#6BB858', '#AF5F63', '#CAB94C', '#8F5FAF', '#5FA2BC', '#BCA05F', '#74CED9', '#D070A0'];
-  const canvas = document.getElementById('sky'), g = canvas.getContext('2d');
+  const canvas = document.getElementById('sky'), LINE = [138, 141, 187].map((v) => v / 255), PAINT = TONES.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255));
+  let gl = null, g = null, data = new Float32Array(9 * 6 * 4000), used = 0, pen = null;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const shapes = new Map();
-  let on = false, last = 0, active = 0, view = null;
+  const cells = new Map();
+  let on = false, last = 0, active = 0, view = null, awake = false;
 
   function noise(x, y, l) {
     let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(l + 57, 2147483647 - 58);
@@ -14,70 +15,118 @@ const Sky = (() => {
       return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
     };
   }
-  function shapeAt(x, y, l) {
+  function cellAt(x, y, l) {
     const key = x + ',' + y + ',' + l;
-    let s = shapes.get(key);
-    if (s !== undefined) return s;
+    let s = cells.get(key);
+    if (s) return s;
     const r = noise(x, y, l);
     r(); r();
-    if (r() > 0.72) s = null;
-    else {
-      const count = 4 + Math.floor(r() * 4), turn = r() * 6.28;
-      const dots = Array.from({ length: count }, (_, i) => ({ a: turn + (i + r() * 0.7) * 6.28 / count, r: 0.12 + r() * 0.2, p: r() * 6.28, q: r() * 6.28, w: 0.6 + r() * 0.8, tone: TONES[Math.floor(r() * TONES.length)], size: 1 + r() * 1 }));
-      const links = dots.slice(1).map((_, i) => [Math.floor(r() * (i + 1)), i + 1, -1]);
-      for (let i = 0; i < count - 2; i++) { const a = Math.floor(r() * count), b = Math.floor(r() * count); if (a !== b) links.push([a, b, r() * 6.28]); }
-      s = { x: 0.32 + r() * 0.36, y: 0.32 + r() * 0.36, dots, links };
-    }
-    if (shapes.size > 4000) shapes.clear();
-    shapes.set(key, s);
+    s = Array.from({ length: EACH }, () => ({ x: r(), y: r(), rare: r(), a: 0.35 + r() * 0.5, b: 0.35 + r() * 0.5, u: 0.1 + r() * 0.16, v: 0.1 + r() * 0.16, p: r() * 6.28, q: r() * 6.28, tone: Math.floor(r() * TONES.length), size: 1 + r() * 1.1 }));
+    if (cells.size > 6000) cells.clear();
+    cells.set(key, s);
     return s;
+  }
+  const SHAPE = 'attribute vec2 p;attribute vec3 e;attribute vec4 c;uniform vec2 s;varying vec3 v;varying vec4 k;void main(){v=e;k=c;gl_Position=vec4(p.x/s.x*2.-1.,1.-p.y/s.y*2.,0.,1.);}';
+  const FILL = 'precision mediump float;varying vec3 v;varying vec4 k;void main(){float d=v.z-length(v.xy);float a=k.a*clamp(d+.5,0.,1.);gl_FragColor=vec4(k.rgb*a,a);}';
+  function open() {
+    gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+    if (!gl) { g = canvas.getContext('2d'); return; }
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); pen = null; });
+    canvas.addEventListener('webglcontextrestored', () => { last = 0; view = null; wake(); });
+  }
+  function ready() {
+    const make = (type, text) => { const q = gl.createShader(type); gl.shaderSource(q, text); gl.compileShader(q); return q; }, own = gl.createProgram();
+    gl.attachShader(own, make(gl.VERTEX_SHADER, SHAPE));
+    gl.attachShader(own, make(gl.FRAGMENT_SHADER, FILL));
+    gl.linkProgram(own);
+    gl.useProgram(own);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    ['p', 'e', 'c'].forEach((name, i) => { const at = gl.getAttribLocation(own, name); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, [2, 3, 4][i], gl.FLOAT, false, 36, [0, 8, 20][i]); });
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    pen = gl.getUniformLocation(own, 's');
+  }
+  function put(x, y, u, v, half, tone, alpha) {
+    data[used] = x; data[used + 1] = y; data[used + 2] = u; data[used + 3] = v; data[used + 4] = half;
+    data[used + 5] = tone[0]; data[used + 6] = tone[1]; data[used + 7] = tone[2]; data[used + 8] = alpha;
+    used += 9;
+  }
+  function room() { if (used + 54 > data.length) { const more = new Float32Array(data.length * 2); more.set(data); data = more; } }
+  function stroke(p, q, far, alpha, d) {
+    if (!gl) { g.globalAlpha = alpha; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); return; }
+    room();
+    const w = d * 0.5 + 1, nx = (q[1] - p[1]) / far * w / d, ny = (p[0] - q[0]) / far * w / d, h = d * 0.5;
+    put(p[0] + nx, p[1] + ny, w, 0, h, LINE, alpha); put(p[0] - nx, p[1] - ny, -w, 0, h, LINE, alpha); put(q[0] + nx, q[1] + ny, w, 0, h, LINE, alpha);
+    put(q[0] + nx, q[1] + ny, w, 0, h, LINE, alpha); put(p[0] - nx, p[1] - ny, -w, 0, h, LINE, alpha); put(q[0] - nx, q[1] - ny, -w, 0, h, LINE, alpha);
+  }
+  function dot(p, size, tone, alpha, d) {
+    if (!gl) { g.fillStyle = TONES[tone]; g.globalAlpha = alpha; g.beginPath(); g.arc(p[0], p[1], size, 0, 6.2832); g.fill(); return; }
+    room();
+    const w = size * d + 1, o = w / d, h = size * d, c = PAINT[tone], x = p[0], y = p[1];
+    put(x - o, y - o, -w, -w, h, c, alpha); put(x + o, y - o, w, -w, h, c, alpha); put(x - o, y + o, -w, w, h, c, alpha);
+    put(x - o, y + o, -w, w, h, c, alpha); put(x + o, y - o, w, -w, h, c, alpha); put(x + o, y + o, w, w, h, c, alpha);
   }
   const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
   function fit(w, h) {
-    const d = Math.min(window.devicePixelRatio || 1, 2);
+    const dense = Math.min(window.devicePixelRatio || 1, 2), d = w * h * dense * dense < 2.2e6 ? dense : 1;
     if (canvas.width === Math.round(w * d) && canvas.height === Math.round(h * d)) return;
     canvas.width = Math.round(w * d); canvas.height = Math.round(h * d);
     canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
   }
   function paint(next) {
+    const same = next && view && !['k', 'x', 'y', 'w', 'h'].some((q) => next[q] !== view[q]);
     if (next) view = next;
-    if (!on || !view) return;
-    const { k, x, y, w, h } = view, now = performance.now(), t = still.matches ? 0 : now / 1000, z = Math.log2(k);
+    if (!on || !view || !awake || same && performance.now() - last < STEP_MS) return;
+    if (!gl && !g) open();
+    const { k, x, y, w, h, area } = view, now = performance.now(), t = still.matches ? 0 : (now - awake) / 1000, z = Math.log2(k);
     last = now;
     fit(w, h);
-    const d = canvas.width / w;
-    g.setTransform(d, 0, 0, d, 0, 0);
-    g.clearRect(0, 0, w, h);
-    g.lineWidth = 1;
-    for (let l = Math.ceil(Math.log2(FAR / UNIT_CELL / k)); UNIT_CELL * 2 ** l * k < NEAR; l++) {
-      const size = UNIT_CELL * 2 ** l, px = size * k, ink = smooth(FAR, FAR * 2.1, px) * (1 - smooth(NEAR * 0.45, NEAR, px));
-      if (ink < 0.02) continue;
-      const x0 = Math.floor(x / size), x1 = Math.floor((x + w / k) / size), y0 = Math.floor(y / size), y1 = Math.floor((y + h / k) / size);
+    const d = canvas.width / w, mx = (area.l + area.r) / 2, my = (area.t + area.b) / 2, rx = (area.r - area.l) / 2, ry = (area.b - area.t) / 2;
+    const edge = (px, py) => Math.max(Math.abs(px - mx) / rx, Math.abs(py - my) / ry);
+    used = 0;
+    if (g) { g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineWidth = 1; g.strokeStyle = '#8a8dbb'; }
+    for (let l = Math.ceil(Math.log2(FAR / CELL / k)); CELL * 2 ** l * k < NEAR; l++) {
+      const size = CELL * 2 ** l, px = size * k, ink = smooth(FAR, FAR * 1.6, px) * (1 - smooth(NEAR * 0.55, NEAR, px)), reach = px * 1.08;
+      if (ink < 0.03) continue;
+      const x0 = Math.floor((x - size) / size), x1 = Math.floor((Math.min(x + w / k, x + area.r / k) + size) / size), y0 = Math.floor((y - size) / size), y1 = Math.floor((Math.min(y + h / k, y + area.b / k) + size) / size), wide = x1 - x0 + 1;
+      const grid = [];
       for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) {
-        const s = shapeAt(cx, cy, l);
-        if (!s) continue;
-        const mx = ((cx + s.x) * size - x) * k, my = ((cy + s.y) * size - y) * k;
-        const at = s.dots.map((n) => {
-          const a = n.a + 0.6 * Math.sin(z * 1.4 + n.p) + 0.16 * Math.sin(t * 0.32 * n.w + n.q);
-          const r = n.r * px * (1 + 0.38 * Math.sin(z * 2 + n.q) + 0.09 * Math.sin(t * 0.41 * n.w + n.p));
-          return [mx + Math.cos(a) * r, my + Math.sin(a) * r];
-        });
-        g.strokeStyle = '#8d90bd';
-        for (const [a, b, p] of s.links) {
-          const part = p < 0 ? 1 : 0.5 + 0.5 * Math.sin(z * 2.6 + p + t * 0.2);
-          if (part < 0.05) continue;
-          g.globalAlpha = 0.3 * ink * part;
-          g.beginPath(); g.moveTo(...at[a]); g.lineTo(...at[b]); g.stroke();
+        const row = [], bx = (cx * size - x) * k, by = (cy * size - y) * k, slack = px * 0.85;
+        if (Math.max(Math.abs(bx - slack - mx), Math.abs(bx + px + slack - mx)) < rx * 0.5 && Math.max(Math.abs(by - slack - my), Math.abs(by + px + slack - my)) < ry * 0.5 || bx - slack > w || by - slack > h || bx + px + slack < 0 || by + px + slack < 0) { grid.push(row); continue; }
+        for (const n of cellAt(cx, cy, l)) {
+          const sx = ((cx + n.x + n.a * Math.sin(t * n.u + n.p + z * 0.9)) * size - x) * k, sy = ((cy + n.y + n.b * Math.sin(t * n.v + n.q + z * 0.7)) * size - y) * k;
+          const seen = smooth(n.rare * 0.9 - 0.06, n.rare * 0.9 + 0.16, smooth(0.52, 0.98, edge(sx, sy)) * 1.08 + 0.02);
+          if (seen > 0.02) row.push([sx, sy, seen, n]);
         }
-        g.globalAlpha = 0.5 * ink;
-        s.dots.forEach((n, i) => { g.fillStyle = n.tone; g.beginPath(); g.arc(at[i][0], at[i][1], n.size, 0, 6.2832); g.fill(); });
+        grid.push(row);
       }
+      const link = (p, q) => {
+        const dx = p[0] - q[0], dy = p[1] - q[1], gap = dx * dx + dy * dy;
+        if (gap >= reach * reach) return;
+        const far = Math.sqrt(gap), power = Math.min(1, (1 - far / reach) * 1.7) * Math.min(p[2], q[2]);
+        if (power > 0.05) stroke(p, q, far || 1, (0.05 + 0.44 * power) * ink, d);
+      };
+      grid.forEach((row, i) => {
+        const col = i % wide;
+        row.forEach((p, a) => {
+          for (let b = a + 1; b < row.length; b++) link(p, row[b]);
+          for (const [dx, dy] of [[1, 0], [-1, 1], [0, 1], [1, 1]]) if (col + dx >= 0 && col + dx < wide) for (const q of grid[i + dx + dy * wide] || []) link(p, q);
+        });
+      });
+      for (const row of grid) for (const p of row) dot(p, p[3].size, p[3].tone, (p[2] > 0.55 ? 0.62 : 0.3) * ink, d);
     }
-    g.globalAlpha = 1;
+    if (!gl) { g.globalAlpha = 1; return; }
+    if (!pen) ready();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(pen, w, h);
+    gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, used), gl.STREAM_DRAW);
+    gl.drawArrays(gl.TRIANGLES, 0, used / 9);
   }
   function drift() {
-    if (on && !document.hidden && !still.matches) {
+    if (on && awake && !document.hidden && document.hasFocus() && !still.matches) {
       const now = performance.now();
       if (now - last >= STEP_MS && now - active < REST_MS) requestAnimationFrame(() => paint());
     }
@@ -95,5 +144,5 @@ const Sky = (() => {
   try { kept = localStorage.getItem(KEY); } catch (_) {}
   set(kept !== '0');
   drift();
-  return { paint, set, get on() { return on; }, get painted() { return last; } };
+  return { paint, set, start: () => { awake = awake || performance.now(); setTimeout(() => { paint(); canvas.classList.add('on'); }, 60); }, get on() { return on; }, get painted() { return last; } };
 })();

@@ -104,6 +104,7 @@ const Card = (() => {
   function jobRow(jobs) {
     const row = make('div', 'jobs');
     for (const { p, on, run } of jobs) { const b = button(p.base ? `${OF[p.form]} ${p.base}` : p.form === 'pl' ? 'plural ending' : p.form === 's3' ? 'verb ending' : Suggest.kind(p), run); b.setAttribute('aria-pressed', on); row.append(b); }
+    if (jobs.length > 4 || [...row.children].reduce((n, b) => n + b.textContent.length, 0) > 34) row.classList.add('many');
     return row;
   }
 
@@ -143,7 +144,7 @@ const Card = (() => {
       for (let i = 0; i < 14 && family.length < 12; i++) for (const l of lists) if (l[i] && l[i] !== p.t && l[i] !== key && !family.includes(l[i])) family.push(l[i]);
       if (family.length) {
         const box = make('div', 'family');
-        for (const w of family) box.append(button(w, () => add(w)));
+        for (const w of family) { const b = button(w, null); add(w, b); box.append(b); }
         body.append(make('h3', '', 'word family'), box);
       }
       if (info && info.d) {

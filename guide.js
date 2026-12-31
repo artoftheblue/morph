@@ -15,16 +15,23 @@
     Chips: [
       [press, 'Add a chip from the panel'],
       [key('A–Z') + key('Enter'), 'Add the word you typed'],
+      [tool('repeat') + (TOUCH ? '' : key('Enter')), 'Add the last chip again'],
+      [tool('double') + (TOUCH ? '' : key('Ctrl') + key('D')), 'Duplicate'],
+      ...(TOUCH ? [] : [[key('Ctrl') + key('C') + key('Ctrl') + key('V'), 'Copy and paste']]),
+      ...(TOUCH ? [] : [[key('Alt') + ways, 'Drag out a copy']]),
       [pull, 'Combine chips'],
       [press + twice + seam, 'Split at a seam'],
       [press + twice, 'Split into all parts'],
       [TOUCH ? finger([9.5, 12.5], '3 3') : mouse(RIGHT), TOUCH ? 'Hold to see what it means or delete it' : 'See what it means'],
       [press + strip, 'Change part of speech'],
-      ...(TOUCH ? [] : [[key('Delete'), 'Delete the chip under the pointer'], [key('Esc'), 'Close the word card']]),
+      [pull + tool('clear'), 'Drop on the panel to delete'],
+      ...(TOUCH ? [] : [[key('Delete'), 'Delete the chip under the pointer']]),
+      [tool('select') + (TOUCH ? slide : key('Shift') + ways), 'Select several'],
+      ...(TOUCH ? [] : [[key('Esc'), 'Close a card or drop the selection']]),
     ],
     Board: [
       [pull, 'Move around'],
-      [(TOUCH ? pinch : mouse(WHEEL) + updown) + tool('farther', 'nearer'), 'Zoom'],
+      [(TOUCH ? pinch : mouse(WHEEL) + updown) + tool('nearer', 'farther'), 'Zoom'],
       [tool('all'), 'Fit in frame'],
       [tool('join'), 'Join anything'],
       [tool('background'), 'Background'],
@@ -43,4 +50,12 @@
       row.insertCell().textContent = does;
     }
   }
+  const pic = (w, body) => `<svg viewBox="0 0 ${w} 40">${body}</svg>`, chip = (x, w, y = 11) => `<rect class="shell" x="${x}" y="${y}" width="${w}" height="18" rx="4"/>`;
+  const floor = [
+    ['Join', pull, pic(66, chip(2, 18) + chip(46, 18) + '<path d="M25 20h6M28.500 17l3 3-3 3M41 20h-6M37.500 17l-3 3 3 3"/>'.replace(/500/g, '5'))],
+    ['Split', press + twice, pic(66, chip(6, 20) + chip(40, 20) + '<path d="M33 6v28" stroke-dasharray="3 4"/>')],
+    ['Meaning', TOUCH ? finger([9.5, 12.5], '3 3') : mouse(RIGHT), pic(48, '<path class="shell" d="M8 4h32a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H22l-7 6v-6H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z"/><path d="M12 12h24M12 17.500h24M12 23h14"/>'.replace(/500/g, '5'))],
+    ['Zoom', TOUCH ? pinch : mouse(WHEEL), pic(44, '<circle class="shell" cx="19" cy="17" r="12"/><path d="M28 26l10 10M19 12v10M14 17h10"/>')],
+  ];
+  el('floor').innerHTML = floor.map(([name, how, what]) => `<div><span class="how">${how}${what}</span>${name}</div>`).join('');
 }

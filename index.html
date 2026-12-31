@@ -10,16 +10,24 @@
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
   <main id="stage"></main>
+  <div id="welcome">
+    <div id="floor" aria-hidden="true"></div>
+    <button id="quick" type="button">Scatter 10 words</button>
+  </div>
   <div id="bar" role="toolbar" aria-label="Board">
     <button id="grip" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="7" cy="9.5" r="1.7"/><circle cx="12" cy="9.5" r="1.7"/><circle cx="17" cy="9.5" r="1.7"/><circle cx="7" cy="14.5" r="1.7"/><circle cx="12" cy="14.5" r="1.7"/><circle cx="17" cy="14.5" r="1.7"/></g></svg><span>Move toolbar</span></button>
-    <button id="farther" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>Zoom out</span></button>
     <button id="nearer" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Zoom in</span></button>
+    <button id="farther" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>Zoom out</span></button>
     <button id="all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><rect x="8.5" y="9.5" width="7" height="5" rx="1.2" fill="currentColor" stroke="none"/></svg><span>Fit in frame</span></button>
+    <i></i>
+    <button id="select" type="button" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M11 4h3M17 4h1a2 2 0 0 1 2 2v2M20 11v1.5M4 11v3M4 17v1a2 2 0 0 0 2 2h2M11 20h1.5"/><path d="m13.5 13.5 7.5 2.8-3.3 1.4-1.4 3.3z" fill="currentColor"/></svg><span>Select several</span></button>
+    <button id="double" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M5.7 15.5A1.7 1.7 0 0 1 4 13.8V6a2 2 0 0 1 2-2h7.8a1.7 1.7 0 0 1 1.7 1.7M14.25 11.6v5.3M11.6 14.25h5.3"/></svg><span>Duplicate</span></button>
+    <button id="repeat" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M17.5 2.8v4h-4M12 9v6M9 12h6"/></svg><span>Add the last chip again</span></button>
     <i></i>
     <button id="join" type="button" role="switch" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 7.5 12.7 5.3a4.2 4.2 0 0 1 6 6L16.5 13.5M13.5 16.5 11.3 18.7a4.2 4.2 0 0 1-6-6L7.5 10.5M9.2 14.8l5.6-5.6"/></svg><span>Join anything</span></button>
     <button id="background" type="button" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17 10 7l9 3-6 8zM10 7l3 11"/><g fill="currentColor" stroke="none"><circle cx="5" cy="17" r="2.2"/><circle cx="10" cy="7" r="2.2"/><circle cx="19" cy="10" r="2.2"/><circle cx="13" cy="18" r="2.2"/></g></svg><span>Background</span></button>
     <button id="clear" type="button" aria-expanded="false" aria-controls="sure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.3 10.5v5.5M13.7 10.5v5.5"/></svg><span>Clear board</span></button>
-    <div id="sure" role="alertdialog" aria-label="Clear the board?" hidden>
+    <div id="sure" class="ask" role="alertdialog" aria-label="Clear the board?" hidden>
       <p>Clear the board?</p>
       <button id="yes" type="button">Clear</button>
       <button id="no" type="button">Cancel</button>
@@ -29,15 +37,45 @@
     <div id="tabs" role="tablist"></div>
     <div id="list"><div id="room"></div></div>
     <div id="field">
-      <input id="typed" type="text" placeholder="Search or type a word" aria-label="Search or type a word" maxlength="48" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
-      <button id="again" type="button" hidden>Shuffle</button>
+      <label id="seek" for="typed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></label>
+      <input id="typed" type="text" aria-label="Search or type a word" maxlength="48" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <button id="again" type="button" aria-label="Shuffle" title="Shuffle" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4.5 0 6 10 10.5 10h4M3 17h3.5c1.7 0 3-1.4 4-3.2M14 10.2c1-1.8 2.3-3.2 4-3.2h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
     </div>
   </form>
+  <div id="dealer" role="group" aria-label="Random words" hidden>
+    <div class="step"><input id="many" class="range" type="range" min="1" max="30" aria-label="How many words"><input id="deal" class="count" type="number" min="1" max="30" inputmode="numeric" aria-label="How many words"></div>
+    <div class="pick" role="group" aria-label="Show as"><button type="button" data-show="parts">Parts</button><button type="button" data-show="words">Whole words</button></div>
+    <div class="pick" role="group" aria-label="Arrange"><button type="button" data-lay="loose" ><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="4.5" rx="1"/><rect x="13.5" y="8" width="7" height="4.5" rx="1"/><rect x="5.5" y="15" width="7" height="4.5" rx="1"/></svg>Scattered</button><button type="button" data-lay="rows" ><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="5" rx="1"/><rect x="14" y="5" width="7" height="5" rx="1"/><rect x="3" y="14" width="7" height="5" rx="1"/><rect x="14" y="14" width="7" height="5" rx="1"/></svg>In rows</button></div>
+    <button id="scatter" type="button">Add</button>
+  </div>
   <div id="controls" class="page" role="tabpanel" aria-label="Menu" hidden>
-    <button id="scatter" type="button">Random parts</button>
+    <details id="settings">
+      <summary>Settings</summary>
+      <div id="joining">
+        <h3>Joining</h3>
+        <div class="set"><span>Show what fits</span><div id="hints" class="pick" role="group" aria-label="Show what fits"><button type="button" data-hints="on">On</button><button type="button" data-hints="off">Off</button></div></div>
+        <div class="fitted">
+          <div class="set"><span>Sparks</span><div id="sparks" class="pick" role="group" aria-label="Sparks"><button type="button" data-sparks="on">On</button><button type="button" data-sparks="off">Off</button></div></div>
+          <div class="set" id="pull"><span>Pull</span><input class="range" type="range" min="0" max="100" aria-label="Pull"><input class="count" type="number" min="0" max="100" inputmode="numeric" aria-label="Pull"></div>
+          <div class="set" id="reach"><span>Join distance</span><input class="range" type="range" min="0" max="100" aria-label="Join distance"><input class="count" type="number" min="0" max="100" inputmode="numeric" aria-label="Join distance"></div>
+        </div>
+      </div>
+      <div id="sieve">
+        <h3>Words</h3>
+        <div class="pick" role="group" aria-label="Word level"><button type="button" data-level="A1">A1</button><button type="button" data-level="A2">A2</button><button type="button" data-level="B1">B1</button><button type="button" data-level="B2">B2</button><button type="button" data-level="C1">C1</button><button type="button" data-level="common">Common</button><button type="button" data-level="all">All</button></div>
+        <div class="set"><span>Words with spaces</span><div id="pairs" class="pick" role="group" aria-label="Words with spaces"><button type="button" data-pairs="on">On</button><button type="button" data-pairs="off">Off</button></div></div>
+        <div class="set"><span>Child filter</span><div id="child" class="pick" role="group" aria-label="Child filter"><button type="button" data-child="on">On</button><button type="button" data-child="off">Off</button></div></div>
+      </div>
+      <div>
+        <h3>Sound</h3>
+        <div class="set"><span>Sounds</span><div id="sounds" class="pick" role="group" aria-label="Sounds"><button type="button" data-sound="soft">Soft</button><button type="button" data-sound="electric">Electric</button></div></div>
+        <div class="set" id="volume"><span>Volume</span><input class="range" type="range" min="0" max="100" aria-label="Volume"><input class="count" type="number" min="0" max="100" inputmode="numeric" aria-label="Volume"></div>
+      </div>
+    </details>
     <table id="guide"></table>
   </div>
   <div id="boards" class="page" role="tabpanel" aria-label="Boards" hidden></div>
+  <div id="bin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.3 10.5v5.5M13.7 10.5v5.5"/></svg></div>
   <div id="menu" role="dialog" aria-label="Word information" hidden></div>
   <div id="status" role="status">Loading words…</div>
   <script src="lib/p5.min.js"></script>
@@ -46,6 +84,7 @@
   <script src="suggest.js"></script>
   <script src="sky.js"></script>
   <script src="sketch.js"></script>
+  <script src="snap.js"></script>
   <script src="boards.js"></script>
   <script src="guide.js"></script>
 </body>
