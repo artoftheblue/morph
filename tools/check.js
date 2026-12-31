@@ -3,7 +3,10 @@ const path = require('path');
 const Morph = require(path.join(__dirname, '..', 'engine.js'));
 
 const [, , shard = '0', shards = '1'] = process.argv;
-Morph.load(fs.readFileSync(path.join(__dirname, '..', 'words.txt'), 'utf8'));
+Morph.load(fs.readFileSync(path.join(__dirname, '..', 'words.txt'), 'utf8'), true);
+const packed = require('zlib').gunzipSync(fs.readFileSync(path.join(__dirname, '..', 'index.gz')));
+if (!Morph.adopt(packed.buffer.slice(packed.byteOffset, packed.byteOffset + packed.length))) throw new Error('index.gz does not match words.txt, run tools/index.js');
+Morph.spaced = true;
 
 function rebuild(pieces) {
   const n = pieces.length;

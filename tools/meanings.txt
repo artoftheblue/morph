@@ -1,8 +1,5 @@
 un-|not, or the reverse
-in-|not, or into
-im-|not, or into
-il-|not
-ir-|not
+in-|not, or into (also im-, il-, ir-)
 non-|not
 dis-|not, or apart
 dif-|apart
@@ -17,11 +14,7 @@ ec-|out
 e-|out, or electronic
 en-|make, or put into
 em-|make, or put into
-con-|together
-com-|together
-col-|together
-cor-|together
-co-|together
+co-|together (also con-, com-, col-, cor-)
 sub-|under
 suf-|under
 sup-|under
@@ -239,6 +232,7 @@ iso-|equal
 -'m|am
 ^fect|do, make
 ^gener|kind, birth
+^leni|soft, mild
 ^terr|frighten, or earth
 ^cept|take
 ^ceive|take

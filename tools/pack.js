@@ -41,7 +41,7 @@ for (const r of rows) for (const s of [r[3], ...r[4]]) for (const x of s || []) 
   if (Morph.isAffix(x)) counts.set(x, (counts.get(x) || 0) + 1); else roots.set(x.replace('^', ''), (roots.get(x.replace('^', '')) || 0) + 1);
 }
 const aliases = fs.readFileSync(input + '.alias', 'utf8').trimEnd().split('\n').map((l) => l.split('\t'))
-  .map(([x, to]) => [x, to.split(' ')]).filter(([, to]) => roots.get(to[0].replace('^', '')) >= 3 && to.slice(1).every((x) => counts.get(x) >= 3));
+  .map(([x, to]) => [x, to.split(' ')]).filter(([, to]) => to.every((x) => (Morph.isAffix(x) ? counts : roots).get(x.replace('^', '')) >= 3));
 for (const [x, to] of aliases) if (!(counts.get(x) >= 3) && to.length > 1) counts.set(x, 3);
 const affixes = [...counts].filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([x]) => x);
 const twins = aliases.filter(([x]) => counts.has(x)).map(([x, to]) => x + '\t' + to.join(' ').replace('^', ''));

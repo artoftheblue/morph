@@ -44,10 +44,11 @@ CONTRACTIONS = {
 }
 IRREGULAR_CONTRACTIONS = {"can't": ['can', "-n't"], "won't": ['will', "-n't"], "shan't": ['shall', "-n't"]}
 WHOLE = set('''condition chad cham study student studio chicken unit union history punish testimony burger candidate legacy ambulance ben don
-    peter pete tony clothes station company testify fabulous minister ministry corner number summer winter master sister
+    peter pete tony clothes station company testify fabulous minister ministry corner caroline number summer winter master sister
     brother father mother daughter butter letter matter better river finger dinner paper power tower flower shower
     pepper bitter clever never ever over under after'''.split())
 FIXED = {
+    'hit-or-miss': ['hit', 'or', 'miss'], 'four-on-the-floor': ['four', 'on', 'the', 'floor'],
     'nevertheless': ['never', 'the', 'less'], 'nonetheless': ['none', 'the', 'less'], 'website': ['web', 'site'],
     'neighborhood': ['neighbor', '-hood'], 'neighbourhood': ['neighbour', '-hood'], 'mankind': ['man', 'kind'],
     'grandson': ['grand', 'son'], 'handful': ['hand', '-ful'], 'thanksgiving': ['thanks', 'giving'],
@@ -57,6 +58,7 @@ FIXED = {
     'pupal': ['pupa', '-al'], 'psychiatry': ['^psych', '^iatr', '-y'], 'psychiatrist': ['^psych', '^iatr', '-ist'], 'psychiatric': ['^psych', '^iatr', '-ic'],
     'diversion': ['divert', '-ion'], 'metropolis': ['^metro', '^polis'], 'momentum': ['moment', '-um'], 'punishment': ['punish', '-ment'],
     'appendectomy': ['^append', '-ectomy'],
+    'lenient': ['^leni', '-ent'], 'lenience': ['^leni', '-ence'], 'leniency': ['^leni', '-ency'],
     'pneumonoultramicroscopicsilicovolcanoconiosis': ['^pneumono', 'ultra-', 'micro-', '^scop', '-ic', '^silico', 'volcano', '^coni', '-osis'],
     'fulfillment': ['fulfill', '-ment'], 'fulfilment': ['fulfil', '-ment'],
 }
@@ -177,6 +179,10 @@ NOT_COMPOUND = set('''hyper ragout tramadol abseil saury macro nother lidocaine 
     kidney donkey jockey money honey rampage manage average cottage passage message'''.split())
 CONTRARY = {'another': ['an', 'other'], 'maybe': ['may', 'be'], 'instead': ['in', 'stead'], 'cannot': ['can', 'not']}
 TWO_WORDS = 1000
+SPELLINGS = {'im-': 'in-', 'il-': 'in-', 'ir-': 'in-', 'con-': 'co-', 'com-': 'co-', 'col-': 'co-', 'cor-': 'co-'}
+STRETCH = 'no io ro co ea ri ato ti ni is'.split()
+TAILED = {'^olog': ['-o-', '^log'], '^ometer': ['-o-', 'meter'], '^otomy': ['-o-', '^tomy'], '^ocracy': ['-o-', '^cracy']}
+SHORT = {('con-', x): 'con' for x in 'man woman lang rod world'.split()} | {('com-', 'sat'): '^com', ('col-', 'ectomy'): '^col'}
 STALE = {'rare', 'obsolete', 'archaic', 'dated', 'nonce-word', 'historical', 'dialectal', 'misspelling', 'nonstandard', 'alt-of', 'form-of',
          'slur', 'offensive', 'vulgar', 'derogatory'}
 
@@ -1000,10 +1006,72 @@ def main():
     for w in list(lex):
         choose(w)
 
+    def headed(w, items):
+        if not items or items[0][0] != '-':
+            return items
+        core, low = items[0].strip('-'), w.lower()
+        after = items[1].strip('^-')[:3].lower() if len(items) > 1 else ''
+        at = next((n for n in range(3, len(low)) if low.startswith(core + after, n)), 0)
+        return ['^' + low[:at], *items] if at and items[0] in ('-o-', '-i-') and after else []
+
+    for w, (seg, alts) in list(final.items()):
+        if any(x and x[0][0] == '-' for x in [seg, *alts]):
+            final[w] = (headed(w, seg), [x for x in (headed(w, y) for y in alts) if x])
+
+    def linked(w, items):
+        low, out = re.sub(r"[-' ]", '', w.lower()), []
+        free = lambda x: x[0] not in '-+' and not x.endswith('-')
+        items = list(items)
+        for i, x in enumerate(items):
+            after = items[i + 1].strip('^-').lower() if i + 1 < len(items) else ''
+            items[i] = SHORT.get((x, after)) or SPELLINGS.get(x, x)
+            if x == '^nym' and 'onym' in low:
+                items[i] = '^onym'
+                if i and items[i - 1] == 'a-' and 'anonym' in low:
+                    items[i - 1] = 'an-'
+        for i, x in enumerate(items):
+            if x == '^olog' and out and free(out[-1]):
+                out.append('-o-')
+                x = '^log'
+            nxt = items[i + 1] if i + 1 < len(items) else '+'
+            a, b, link = x.strip('^').lower(), nxt.strip('^-').lower(), None
+            if free(x) and nxt[0] != '+' and not nxt.endswith('-') and len(a) > 1 and len(b) > 2 and a + b not in low:
+                m = re.search(re.escape(a) + '([a-z]{1,3})' + re.escape(b), low)
+                between = m and m[1]
+                if between == 's' and a[-1] != 's' and x in lex:
+                    link = '-s-'
+                elif not free(nxt):
+                    pass
+                elif between in ('o', 'i') or between == a[-1] + 'o':
+                    link = f'-{between[-1]}-'
+                elif between == 'a' and x in lex and nxt in lex:
+                    link = '-a-'
+                elif between in STRETCH:
+                    x = '^' + x.strip('^') + between
+                elif not m and a[-1] not in 'aeiouy':
+                    at, start = low.find(b), low.find(a[:3])
+                    if 0 <= start < at - 3 and low[at - 1] in 'oi' and abs(at - 1 - start - len(a)) < 2:
+                        link = f'-{low[at - 1]}-'
+            out.append(x)
+            if link:
+                out.append(link)
+        for i in range(1, len(out) - 1):
+            if out[i] == '-s-' and out[i - 1] in lex and any(f == out[i - 1] + 's' for _, f in lex[out[i - 1]].forms.get('n', {}).get('pl', [])):
+                out[i] = '+pl'
+        return out
+
+    count = 0
+    for w, (seg, alts) in list(final.items()):
+        fixed = [linked(w, x) if x else x for x in [seg, *alts]]
+        count += fixed[0] != seg
+        final[w] = (fixed[0], [x for i, x in enumerate(fixed[1:]) if x and x != fixed[0] and x not in fixed[1:i + 1]])
+    print('linked', count)
+
     trims = trim_roots(final)
     with open(OUT + '.alias', 'w', encoding='utf-8') as out:
         for x in sorted(finals):
             parts = tail('-' + x)
+            parts = TAILED.get(parts[0], parts[:1]) + parts[1:]
             if parts != ['-' + x] and all(len(p.strip('^-')) > 0 for p in parts):
                 out.write('-' + x + '\t' + ' '.join(trims.get(p, p) for p in parts) + '\n')
 
