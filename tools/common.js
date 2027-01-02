@@ -46,10 +46,10 @@ const kinds = new Map(KINDS.map((k) => [k, []]));
 const known = new Map(KNOWN.flatMap(([k, l]) => l.split(' ').map((w) => [w, k])));
 for (const w of words) {
   const p = pieces.get(w);
-  if (p.pos !== 'x') continue;
+  if (p.pos !== 'x' && !Morph.senses(p).some((q) => q.t === w && q.pos === 'x')) continue;
   const e = info.get(w);
   const kind = known.get(w) || (/'/.test(w) ? 'contraction' : e && e.d && (e.d.map((d) => d[0]).find((k) => KINDS.includes(k))));
-  if (kind) kinds.get(kind).push(w);
+  if (kinds.has(kind)) kinds.get(kind).push(w);
 }
 
 const counts = new Map();

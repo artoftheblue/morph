@@ -18,6 +18,7 @@ WEAK = {'archaic', 'obsolete', 'nonstandard', 'dialectal', 'alternative', 'dated
         'pronunciation-spelling', 'humorous', 'hypercorrect', 'rare', 'colloquial', 'informal', 'slang', 'uncommon',
         'poetic', 'eye-dialect', 'error-unknown-tag', 'abbreviation', 'Internet', 'Scotland', 'Northumbria',
         'African-American-Vernacular', 'Southern-US', 'Early-Modern', 'suppletive', 'in-compounds', 'jocular'}
+REGIONS = {'UK', 'US', 'British', 'American', 'Commonwealth', 'Canada', 'Australia', 'Ireland', 'New-Zealand', 'England', 'especially', 'usually', 'also', 'sometimes'}
 SKIP_FORM = {'archaic', 'dialectal', 'colloquial', 'obsolete', 'misspelling', 'nonstandard', 'pronunciation-spelling', 'eye-dialect', 'error-unknown-tag'}
 POS = {'noun': 'n', 'name': 'n', 'verb': 'v', 'adj': 'a', 'adv': 'r'}
 TAGS = {'NN': 'n', 'VB': 'v', 'JJ': 'a', 'RB': 'r', 'minor': 'x'}
@@ -43,13 +44,18 @@ CONTRACTIONS = {
     "+'s": "it he she that there who what where when how here let one",
 }
 IRREGULAR_CONTRACTIONS = {"can't": ['can', "-n't"], "won't": ['will', "-n't"], "shan't": ['shall', "-n't"]}
-WHOLE = set('''condition chad cham study student studio chicken unit union history punish testimony burger candidate legacy ambulance ben don
+WHOLE = set('''condition oxy Chronicles Emirates Potteries chad cham study student studio chicken unit union history punish testimony burger candidate legacy ambulance ben don
     peter pete tony clothes station testify espouse especial egad penthouse pentroof eutopia viscerate fabulous minister ministry corner caroline number summer winter master sister
     brother father mother daughter butter letter matter better river finger dinner paper power tower flower shower
-    pepper bitter clever never ever over under after'''.split())
+    pepper bitter clever never ever over under after king shilling farthing cunning adeling atheling munting Meroving'''.split())
+NOT_FROM = {'king': 'kin', 'shilling': 'skill', 'farthing': 'fourth', 'cunning': 'con', 'adeling': 'athel', 'atheling': 'athel', 'munting': 'munter', 'Meroving': 'Merovech', 'riding': 'third', 'loaning': 'lonnen'}
+NOT_WORDS = {'wi'}
+NO_FORM = {('better', 'er'), ('better', 'est')}
 FIXED = {
+    'cloxotestosterone': ['^clox', '-o-', 'testosterone'], 'bijection': ['bi-', '^ject', '-ion'], 'bijective': ['bi-', '^ject', '-ive'], 'surjection': ['sur-', '^ject', '-ion'], 'surjective': ['sur-', '^ject', '-ive'], 'fortieth': ['forty', '-eth'], 'ninetieth': ['ninety', '-eth'],
     'convenient': ['co-', '^ven', '-ient'], 'convenience': ['co-', '^ven', '-ence'], 'convention': ['co-', '^vent', '-ion'], 'commission': ['commit', '-ion'],
     'accessory': ['access', '-ory'], 'successor': ['success', '-or'], 'assumption': ['assume', '-tion'], 'efficiency': ['efficient', '-cy'], 'sufficiency': ['sufficient', '-cy'], 'proficiency': ['proficient', '-cy'], 'deficiency': ['deficient', '-cy'],
+    'coion': ['co-', 'ion'], 'counterion': ['counter-', 'ion'], 'macroion': ['macro-', 'ion'], 'microion': ['micro-', 'ion'], 'polyion': ['poly-', 'ion'], 'autoion': ['auto-', 'ion'], 'superion': ['super-', 'ion'], 'byion': ['by-', 'ion'], 'anion': ['ana-', 'ion'], 'cation': ['cata-', 'ion'],
     'across': ['a-', 'cross'], 'along': ['a-', 'long'], 'aside': ['a-', 'side'], 'astray': ['a-', 'stray'], 'asleep': ['a-', 'sleep'], 'apart': ['a-', 'part'], 'around': ['a-', 'round'], 'apiece': ['a-', 'piece'], 'alone': ['all', 'one'], 'alright': ['all', 'right'],
     'expect': ['ex-', '^spect'], 'exist': ['ex-', '^sist'], 'execute': ['ex-', '^secute'],
     'company': ['co-', '^pan', '-y'], 'accompany': ['ad-', 'company'], 'knowledge': ['know', '^ledge'], 'acknowledge': ['ad-', 'knowledge'],
@@ -76,6 +82,11 @@ FIXED = {
     'lenient': ['^leni', '-ent'], 'lenience': ['^leni', '-ence'], 'leniency': ['^leni', '-ency'],
     'pneumonoultramicroscopicsilicovolcanoconiosis': ['^pneumono', 'ultra-', 'micro-', '^scop', '-ic', '^silico', 'volcano', '^coni', '-osis'],
     'fulfillment': ['fulfill', '-ment'], 'fulfilment': ['fulfil', '-ment'],
+    'chuggingly': ['chug', '+ing', '-ly'], 'buxomness': ['buxom', '-ness'], 'scarceness': ['scarce', '-ness'], 'sorrowfulness': ['sorrowful', '-ness'], 'wrathful': ['wrath', '-ful'], 'wrathfulness': ['wrathful', '-ness'],
+    'Iranianize': ['Iranian', '-ize'], 'reflectible': ['reflect', '-ible'], 'losable': ['lose', '-able'], 'habitable': ['habit', '-able'], 'tallageable': ['tallage', '-able'], 'peasanthood': ['peasant', '-hood'],
+    'puppyhood': ['puppy', '-hood'], 'tensionless': ['tension', '-less'], 'Wi-Fi': ['^wi', '^fi'], 'wi-fi': ['^wi', '^fi'], 'hi-fi': ['hi', '^fi'], 'lo-fi': ['lo', '^fi'],
+    'sci-fi': ['sci', '^fi'], 'spy-fi': ['spy', '^fi'], 'bonusless': ['bonus', '-less'], 'cheeseless': ['cheese', '-less'], 'fatless': ['fat', '-less'], 'offenceless': ['offence', '-less'],
+    'planless': ['plan', '-less'], 'rootless': ['root', '-less'], 'shellless': ['shell', '-less'], 'stoneless': ['stone', '-less'], 'winless': ['win', '-less'],
 }
 SLUR = re.compile(r'(?<!s)nigg(?:er|a(?!rd))|faggot|\bkike|\bchink(?:y|ie)s?\b', re.I)
 PREFIX_FORMS = {
@@ -196,7 +207,7 @@ CONTRARY = {'another': ['an', 'other'], 'maybe': ['may', 'be'], 'instead': ['in'
 TWO_WORDS = 1000
 SPELLINGS = {x + '-': id + '-' for id, all in (l.split(':') for l in '''in:im il ir
 co:con com col cor
-ad:ac af ag al ap as at
+ad:ac af ag al ap ar as at
 sub:suc suf sug sup sus su
 ob:oc of op o
 ab:abs
@@ -244,6 +255,45 @@ for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'latin
     root, fronts = line.strip().split(':')
     for front in fronts.split():
         ROOTED[front + root.strip('=')] = [front + '-', root.strip('=') if root[0] == '=' else '^' + root]
+HIDING = {}
+for cell in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prefixed-roots.txt'), encoding='utf-8').read().replace('\n', '|').strip('|').split('|'):
+    root, *parts = cell.split()
+    HIDING['^' + root] = parts
+    if root in ('inclus', 'exclus', 'permiss', 'delect', 'surrect', 'conscient', 'epidemia') or not root.isascii():
+        HIDING[root] = parts
+def unhidden(w, items):
+    out = []
+    for x in items:
+        out += HIDING[x] if x in HIDING and w not in HIDING[x] else [x]
+    return out
+MISLEADING = set('''yeah again always also closet kitty liver moron fond tender crawl copper hockey butler armor sole telly lobster meter poppy sewer pickle crater
+    flatter hassle linen badger gavel spank ghastly peer linden mater plutonium sup nugget shilling fickle domino castor cater blunder mistletoe blatant chink tier billiard
+    wanton bumpkin dimple trickle bower lurk morel ramble hovel shebang turpentine bridle dingle gantry mosey crockery luger burlap corduroy bangle halter treacle silt puffin
+    copious caboodle settee toggle canna frump pith agee fogey piffle pommy lintel doomsday codswallop kitten mummy bunny nanny buddy baby darling buzzard monkey pocket bullet
+    bucket surface sledge jolt slaughter cutlet nugget rascal barrel hamper bumper jabber collier barley cotter tabloid napkin gospel bulletin casket corset berth spindle mongrel
+    decade sibling molar pipette barmy rickety sparkle shandy bollard concertina chunder feller mister ugly baggage luggage believe'''.split())
+def read_etymology():
+    out = {}
+    for token in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'etymology.txt'), encoding='utf-8').read().split():
+        cells = [p.partition(':')[::2] for p in token.split('|')]
+        word, items, leading = '', [], True
+        last = max((i for i, (x, _) in enumerate(cells) if x[0] not in '-+'), default=0)
+        for i, (shown, real) in enumerate(cells):
+            mark = shown[0] if shown[0] in '^=-+' else ''
+            shown, real = shown.lstrip('^=-+'), real or shown
+            word += shown
+            if real[0] in '-+^':
+                items.append(real)
+            elif real[0] == '=' or mark == '=':
+                items.append(real.lstrip('='))
+            elif leading and not mark and i < last and real in LEADS | {'male', 'bene', 'mal', 'subter', 'se', 'tra'}:
+                items.append({'di-': 'dis-', 'con-': 'co-'}.get(real + '-') or one_prefix(word, real + '-', cells[i + 1][0].lstrip('^=')))
+                continue
+            else:
+                items.append('^' + real)
+            leading = False
+        out[word] = items
+    return out
 STALE = {'rare', 'obsolete', 'archaic', 'dated', 'nonce-word', 'historical', 'dialectal', 'misspelling', 'nonstandard', 'alt-of', 'form-of',
          'slur', 'offensive', 'vulgar', 'derogatory'}
 
@@ -402,7 +452,7 @@ def read_wiktionary():
             items = template_items(name, args)
             if items:
                 items = grammatical(items)
-                if items not in e.segs and plausible(items, w):
+                if items not in e.segs and NOT_FROM.get(w) not in items and plausible(items, w):
                     e.segs.append(items)
         if all(set(s[0]) & FADED for s in live):
             continue
@@ -414,11 +464,10 @@ def read_wiktionary():
                 e.linked.add(f)
             if t & SKIP_FORM or f in ('-', '?', '—'):
                 continue
-            key = None
-            if c == 'n' and t - WEAK == {'plural'}:
+            key, core = None, t - WEAK - REGIONS
+            if c == 'n' and core == {'plural'}:
                 key = 'pl'
             elif c == 'v':
-                core = t - WEAK
                 if core == {'present', 'singular', 'third-person'}:
                     key = 's3'
                 elif core == {'participle', 'present'}:
@@ -428,12 +477,11 @@ def read_wiktionary():
                 elif core == {'participle', 'past'}:
                     key = 'en'
             elif c in 'ar' and not no_compare:
-                core = t - WEAK
                 if core == {'comparative'}:
                     key = 'er'
                 elif core == {'superlative'}:
                     key = 'est'
-            if not key:
+            if not key or (w, key) in NO_FORM:
                 continue
             if key in ('er', 'est') and f in (f'more {w}', f'most {w}'):
                 f = '*'
@@ -441,8 +489,8 @@ def read_wiktionary():
                 continue
             bucket = (bool(t & WEAK), f)
             if f not in [x[1] for x in table[key]]:
-                table[key].append(bucket)
-    for w in [w for w, e in lex.items() if e.offensive or SLUR.search(w) or w.endswith('èd')]:
+                table[key].insert(0 if 'UK' in t else len(table[key]), bucket)
+    for w in [w for w, e in lex.items() if e.offensive or SLUR.search(w) or w.endswith('èd') or w in NOT_WORDS]:
         del lex[w]
     return lex, dead, form_of, affixes
 
@@ -762,6 +810,9 @@ def main():
                     alts = [a for a in alts if a != choose(y, seen + (w,))]
                     pick = [y, '+' + k]
                     break
+        if not pick and origin != 'fixed' and w not in NOT_COMPOUND and w[:1].islower():
+            pick = grown(w, seen)
+            origin = 'rule' if pick else origin
         if pick and '^tom' in pick:
             pick = next((a for a in alts if a[-1] in ('-ectomy', '-otomy')), pick)
         pick = tidy(w, pick, seen)
@@ -769,6 +820,20 @@ def main():
         final[w] = (pick, [a for i, a in enumerate(alts) if a and a != pick and a not in alts[:i]])
         source[origin] += 1
         return pick
+
+    def grown(w, seen):
+        for lead in ('', 'un', 'non', 're', 'over', 'under', 'mis', 'pre', 'out'):
+            for end in ('ly', ''):
+                if not lead and not end or not w.startswith(lead) or not w.endswith(end):
+                    continue
+                core = w[len(lead):len(w) - len(end)].lstrip('-')
+                found = [(y, k) for y, k, c in inflection(core) if c == 'v' and k in ('ing', 'ed', 'en') and y not in seen and core.endswith(('ing', 'ed', 'en'))]
+                if found and len(core) > 4:
+                    y, k = found[0]
+                    return ([lead + '-'] if lead else []) + [y, '+' + k] + (['-ly'] if end else [])
+                if end and len(core) > 5 and core.endswith('al') and core[:-2] in lex and core[:-2].endswith('ic') and core[:-2] not in seen:
+                    return ([lead + '-'] if lead else []) + [core[:-2], '-ly']
+        return None
 
     def compound(w, strict):
         if not w.isalpha() or not w.islower() or w in NOT_COMPOUND:
@@ -919,7 +984,7 @@ def main():
         items = reshaped(w, items, seen)
         if not items:
             return items
-        items = [items[0]] + ['-' + x if x in PLAIN_ENDS and w.endswith(x) else x for x in items[1:]]
+        items = [items[0]] + ['-' + x if x in PLAIN_ENDS and w.endswith(x) and not (x == 'ion' and w in FIXED) else x for x in items[1:]]
         items = [x for i, x in enumerate(items) if not (x == '-ic' and i and items[i - 1][0] == '^' and items[i - 1].endswith(('ic', 'ico')) and 'icic' not in w.lower())]
         items = [fitting(w, x, items[i - 1] if i else '', i == len(items) - 1) for i, x in enumerate(items)]
         items = ended(w, merged(w, rooted(w, items)), seen)
@@ -1119,13 +1184,26 @@ def main():
                 out[i] = '+pl'
         return out
 
+    old = {}
+    for w, (seg, alts) in final.items():
+        if not seg and alts and w not in MISLEADING and w not in NOT_COMPOUND and not any(x == '+pl' for x in alts[0]) and '-h' not in alts[0]:
+            old[w] = alts[0]
     for w, items in ROOTED.items():
         if w not in lex:
             print('not a word', w)
-        elif w not in FIXED:
-            seg, alts = final.get(w) or (None, [])
-            final[w] = (items, [x for x in [seg, *alts] if x and x != items])
+        elif w in FIXED or items == final[w][0]:
+            continue
+        elif not final[w][0] and items[1] == '^clude':
+            final[w] = (items, final[w][1])
+        else:
+            old[w] = items
 
+    for w, items in read_etymology().items():
+        unknown = [x for x in items if x[0] not in '-+^' and not x.endswith('-') and x not in lex]
+        if w not in lex or unknown:
+            print('etymology not usable', w, unknown)
+        elif not final[w][0] or len(flat(w)) < len(items):
+            old[w] = items
     count = 0
     for w, (seg, alts) in list(final.items()):
         fixed = [linked(w, x) if x else x for x in [seg, *alts]]
@@ -1133,7 +1211,48 @@ def main():
         final[w] = (fixed[0], [x for i, x in enumerate(fixed[1:]) if x and x != fixed[0] and x not in fixed[1:i + 1]])
     print('linked', count)
 
+    old = {w: linked(w, x) for w, x in old.items()}
     trims = trim_roots(final)
+    old = {w: [trims.get(x, x) for x in items] for w, items in old.items()}
+    def finished(w, items):
+        if not items or len(items) < 2 or items[-1][0] != '-' or w in FIXED:
+            return items
+        low, end, base = w.lower(), items[-1][1:], items[0]
+        if len(items) == 2 and base.endswith('ion') and base in lex and low.startswith(base[:-3].lower()) and not low.startswith(base[:-1].lower()) and end in ('ive', 'or', 'ory'):
+            own = final[base][0]
+            if own and len(own) > 1 and own[-1] == '-ion' and low.endswith('at' + end) and not own[-2].endswith(('ate', '-at-')) and '-at' + end in affixes:
+                return own[:-1] + ['-at' + end]
+            if own and own[-1] in ('-ion', '-tion', '-sion'):
+                return own[:-1] + ['-' + end]
+            if own and own[-1] == '-ation' and '-at' + end in affixes:
+                return own[:-1] + ['-at' + end]
+            return items
+        if re.search("[^s']s$", low) and not end.endswith('s'):
+            keys = ('pl', 's3')
+        elif low.endswith('ed') and not end.endswith('d'):
+            keys = ('ed', 'en')
+        elif low.endswith('ing') and not end.endswith('g'):
+            keys = ('ing',)
+        else:
+            return items
+        told = [(b, k) for b, k, _ in forms_of.get(w, []) if b in lex and b != w and k in keys]
+        if told:
+            b, k = max(told, key=lambda t: (freq.get(t[0].lower(), 0), t[1] == 'pl'))
+            return [b, '+' + k]
+        if keys[0] == 'pl':
+            stems = [low[:-3] + 'y' if low.endswith('ies') else '', w[:-1], low[:-1]]
+            k = 's3' if end in ('ize', 'ise', 'ify', 'fy') else 'pl'
+            b = next((x for x in stems if x in lex and (x == stems[0] or has(x, 'v' if k == 's3' else 'n'))), None)
+        else:
+            k, stem = keys[0], low[:-len(keys[0])]
+            b = next((x for x in (stem, stem + 'e', stem[:-1] if stem[-1:] == stem[-2:-1] else '') if x in lex and has(x, 'v')), None)
+        return [b, '+' + k] if b else items + ['+' + k]
+    tidied = {w: (finished(w, seg), [finished(w, a) for a in alts]) for w, (seg, alts) in final.items()}
+    print('finished', ' | '.join(f"{w}: {' '.join(final[w][0])} > {' '.join(t[0])}" for w, t in tidied.items() if t[0] != final[w][0]))
+    final.update({w: (seg, [a for i, a in enumerate(alts) if a != seg and a not in alts[:i]]) for w, (seg, alts) in tidied.items()})
+    final.update({w: (seg and unhidden(w, seg), [unhidden(w, a) for a in alts]) for w, (seg, alts) in final.items()})
+    old = {w: unhidden(w, items) for w, items in old.items()}
+    print('etymological', len(old))
     with open(OUT + '.alias', 'w', encoding='utf-8') as out:
         for x in sorted(finals):
             parts = tail('-' + x)
@@ -1199,7 +1318,7 @@ def main():
             if m:
                 faint |= {c for c in pos if c != 'x' and not told.get(c) and c not in [TAGS.get(t) for t in m[0]]}
             faint = ''.join(c for c in pos[1:] if c in faint) if len(pos) > 1 and freq.get(w.lower(), 0) >= 30 else ''
-            out.write(json.dumps([w, pos, forms, seg, alts, freq.get(w.lower(), 0), form_first, faint], ensure_ascii=False) + '\n')
+            out.write(json.dumps([w, pos, forms, seg, alts, freq.get(w.lower(), 0), form_first, faint, old.get(w)], ensure_ascii=False) + '\n')
     print('phrases', len(phrases), 'words', len(lex), 'split', sum(1 for v in final.values() if v[0]), dict(source))
 
 

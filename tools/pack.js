@@ -27,17 +27,20 @@ const code = (word, c, table) => {
 };
 
 const freq = new Map(rows.map((r) => [r[0], r[5]]));
+const olds = new Map(rows.filter((r) => r[8]).map((r) => [r[0], r[8]]));
 const faint = rows.filter((r) => r[7]).map((r) => r[0] + '\t' + r[7]);
 const lines = rows.map(([w, pos, forms, seg, alts, , formFirst]) => {
   const own = (formFirst ? '!' : '') + pos.map((c) => code(w, c, forms[c])).join('');
   const cells = [w, own];
   if (seg || alts.length) cells.push((seg || []).join(' '));
   if (alts.length) cells.push(alts.map((s) => s.join(' ')).join('|'));
+  const old = olds.get(w);
+  if (old) { while (cells.length < 4) cells.push(''); cells.push(old.join(' ')); }
   return cells.join('\t');
 });
 
 const counts = new Map(), roots = new Map();
-for (const r of rows) for (const s of [r[3], ...r[4]]) for (const x of s || []) {
+for (const r of rows) for (const s of [r[3], ...r[4], r[8]]) for (const x of s || []) {
   if (Morph.isAffix(x)) counts.set(x, (counts.get(x) || 0) + 1); else roots.set(x.replace('^', ''), (roots.get(x.replace('^', '')) || 0) + 1);
 }
 const aliases = fs.readFileSync(input + '.alias', 'utf8').trimEnd().split('\n').map((l) => l.split('\t'))
@@ -52,7 +55,7 @@ const build = (prefer, stems) => [lines.join('\n'), ['prefer', ...prefer].join('
 Morph.load(build([], []));
 const prefer = new Set();
 let clash = 0;
-for (const [, hit] of Morph.recipes()) {
+for (const on of [false, true]) for (const [, hit] of (Morph.deepen(on), Morph.recipes())) {
   if (typeof hit === 'number') continue;
   clash++;
   const names = hit.map(Morph.word);
@@ -90,7 +93,7 @@ const isWord = (parts) => {
   return ok;
 };
 let dead = 0;
-for (const [w] of rows) {
+for (const on of [false, true]) for (const [w] of (Morph.deepen(on), known.clear(), rows)) {
   const parts = Morph.flat(w);
   const n = parts.length;
   if (n < 3) continue;

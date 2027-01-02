@@ -9498,7 +9498,6 @@ attacker
 horribly
 inject
 descend
-wi
 liberated
 burner
 fluffy
@@ -11591,6 +11590,7 @@ gao
 carefree
 pollen
 endurance
+dialed
 virtues
 coping
 penitentiary
@@ -11919,6 +11919,7 @@ wept
 disperse
 kosher
 entrepreneur
+worshipped
 unauthorized
 long-distance
 drinker
@@ -13103,6 +13104,7 @@ painfully
 delays
 overweight
 dreary
+canceling
 viola
 behaves
 tragically
@@ -16611,6 +16613,7 @@ navel
 piazza
 goth
 projectile
+fueled
 brothels
 jitters
 crybaby
@@ -19173,6 +19176,7 @@ mortgaged
 dimwit
 nurtured
 subtlety
+quarreled
 whiplash
 fie
 baby-sitting
@@ -19538,6 +19542,7 @@ bibles
 lobbying
 strait
 owt
+leveled
 vipers
 hookup
 commonplace
@@ -19574,6 +19579,7 @@ citrus
 needlessly
 attends
 truckload
+cancelling
 unsettled
 seared
 singularity
@@ -21123,6 +21129,7 @@ lurks
 obsess
 lar
 termite
+unraveling
 recited
 inept
 parody
@@ -23304,6 +23311,7 @@ balding
 trifles
 blinky
 pres
+worshiped
 knuckleheads
 catty
 burgled
@@ -24279,6 +24287,7 @@ flirtation
 cig
 lecherous
 epitaph
+fuelled
 filler
 dogged
 dietary
@@ -24365,6 +24374,7 @@ squirting
 lather
 detects
 katara
+signaled
 refunds
 dreamland
 tio
@@ -25644,6 +25654,7 @@ insinuate
 progressively
 rediscover
 glancing
+remodeled
 bequeathed
 perspiration
 tributes
@@ -29988,18 +29999,9 @@ parm
 bitters
 cricketer
 forty-six
-afield
-ridding
-consciences
-unwrapped
-sawed-off
-disclosing
-forewarned
-pooling
-wildflowers
-sanitizer
-recognising
 #derived
+afield
+sanitizer
 fuckup
 summerhouse
 misfire
@@ -30013,6 +30015,7 @@ busty
 relatable
 deepen
 keener
+gristle
 stereotypical
 repulse
 defraud
@@ -30021,6 +30024,7 @@ penknife
 borrower
 blackwater
 scorer
+malign
 king-size
 egress
 schemer
@@ -30038,6 +30042,7 @@ go-kart
 sicken
 pisser
 inevitability
+miscreant
 wistful
 procurator
 shuffleboard
@@ -30064,9 +30069,9 @@ inversion
 entrap
 sold-out
 premarital
-talkies
 preparatory
 antidepressant
+tabernacle
 thousandth
 blackguard
 remade
@@ -30078,6 +30083,7 @@ deductive
 wussy
 hunky-dory
 statuette
+concoct
 outboard
 expeditionary
 renter
@@ -30094,6 +30100,7 @@ barroom
 torturous
 breast-feed
 spongy
+fealty
 round-trip
 changeable
 creamer
@@ -30118,6 +30125,7 @@ pitiable
 rattler
 resupply
 encyclopaedia
+glandular
 celluloid
 afghani
 bellyache
@@ -30221,8 +30229,10 @@ pedantic
 recognisable
 crackdown
 bottleneck
+revulsion
 taxidermist
 two-step
+varicose
 windbreaker
 creasy
 octagon
@@ -30232,9 +30242,11 @@ earthbound
 settler
 wildness
 inoculation
+indomitable
 fortuneteller
 appraiser
 gimpy
+prattle
 tachycardia
 runoff
 aftertaste
@@ -30270,6 +30282,7 @@ zookeeper
 negate
 detectable
 self-aware
+idiom
 arbitrarily
 purposeful
 childishness
@@ -30302,11 +30315,13 @@ mountaineer
 rockfish
 counterpoint
 roughness
+offal
 fallacy
 necromancer
 redness
 legation
 loyalist
+anaesthesia
 sippy
 afterthought
 webby
@@ -30387,6 +30402,7 @@ loincloth
 hypothalamus
 deflection
 underhand
+defecate
 onesie
 quicken
 coolly
@@ -30401,6 +30417,7 @@ colonic
 attentively
 sanctify
 preclude
+implacable
 transcontinental
 open-and-shut
 exclusivity
@@ -30454,7 +30471,6 @@ angler
 to-night
 loyally
 eighty-six
-multitudes
 spreader
 gravitation
 dalliance
@@ -30490,6 +30506,7 @@ endearment
 showboat
 pickaxe
 steamroller
+emphatic
 irrespective
 rejuvenate
 feel-good
@@ -30507,6 +30524,7 @@ acrobatic
 interminable
 unhurt
 superglue
+condescend
 penitence
 liberalism
 crudely
@@ -30519,6 +30537,7 @@ singularly
 gladness
 unromantic
 cacophony
+impeach
 bawdy
 psychotropic
 viaduct
@@ -30571,8 +30590,10 @@ courtier
 landmine
 cartwheel
 supermassive
+impetus
 staffer
 thermodynamics
+perimortem
 asswipe
 irrevocably
 kick-off
@@ -30647,6 +30668,7 @@ servo
 meddlesome
 re-examine
 hydroelectric
+attrition
 bullshitter
 pinup
 c-note
@@ -30658,6 +30680,7 @@ caron
 criminality
 recurrence
 counterterrorism
+buccaneer
 narcolepsy
 supervisory
 disrobe
@@ -30699,11 +30722,11 @@ kickass
 hissy
 coffeemaker
 disillusion
-unadulterated
 groundless
 scrubber
 non-disclosure
 diversionary
+aggregate
 pro-life
 warder
 graviton
@@ -30720,6 +30743,7 @@ subdivision
 timeshare
 pressman
 restructure
+diminutive
 pitstop
 birdbrain
 cattleman
@@ -30740,6 +30764,7 @@ delish
 repulsion
 sketchbook
 vocally
+cobble
 scrupulous
 protectorate
 mainline
@@ -30793,8 +30818,11 @@ madcap
 double-crosser
 impulsively
 majorly
+aberrant
+betwixt
 exhibitionist
 unhelpful
+harmonium
 antagonistic
 ruthlessness
 by-election
@@ -30806,6 +30834,7 @@ pornographer
 thoughtfully
 cardiomyopathy
 goddamit
+bromide
 linkage
 philosophically
 candidly
@@ -30822,6 +30851,7 @@ massager
 amass
 timeframe
 jiggly
+sniffle
 siggy
 cutesy
 minimalist
@@ -30837,7 +30867,9 @@ taters
 alway
 mobilise
 day-old
+dibble
 alsatian
+animus
 sparkler
 facetime
 highbrow
@@ -30861,23 +30893,28 @@ kingly
 precede
 absorbent
 marly
+mucous
 detainment
 moneylender
 harmonize
 satanist
+aglow
 gestation
 deaf-mute
 nondescript
 spiny
+contrite
 bobble
 bighorn
 thoroughfare
+opulent
 pitter-patter
 razer
 solidly
 proliferation
 janitorial
 grabby
+asphyxia
 muskrat
 high-maintenance
 front-runner
@@ -30912,6 +30949,7 @@ bizarrely
 g-force
 supermax
 nightstick
+cosplay
 versatility
 jammy
 world-wide
@@ -30921,14 +30959,17 @@ ingestion
 displace
 egoist
 adulteress
+gawk
 onscreen
 pyrotechnics
 fixable
 congenial
 patently
+alack
 mightily
 slicer
 re-evaluate
+ensue
 amnesiac
 modular
 searchlight
@@ -30951,6 +30992,8 @@ secretion
 deathtrap
 shoplift
 constraint
+berate
+butane
 grief-stricken
 polytechnic
 reorganization
@@ -30969,6 +31012,7 @@ face-lift
 pertain
 bedpost
 woefully
+affable
 wickedly
 machiavellian
 oversleep
@@ -30987,8 +31031,10 @@ strapless
 crisscross
 overshot
 eradication
+swarthy
 climatic
 gumshoe
+aphasia
 bagger
 impressionism
 freak-out
@@ -30999,6 +31045,7 @@ cancan
 accountancy
 raindrop
 phonebook
+exude
 mid-term
 exhilaration
 kleptomaniac
@@ -31009,12 +31056,16 @@ neurotoxin
 oddity
 six-figure
 boastful
+synopsis
 maleficent
+extraneous
 repatriation
 repopulate
 flyboy
 one-two-three
+probative
 friendliness
+resound
 timepiece
 bullfrog
 fuckwit
@@ -31030,12 +31081,12 @@ prominently
 lamentable
 contemptuous
 colter
-morning-after
 self-important
 condenser
 adaptability
 fishnet
 permanence
+betide
 wise-ass
 rammer
 one-to-one
@@ -31188,17 +31239,20 @@ pithy
 stretchy
 pro-choice
 zoologist
+pericardium
 seaworthy
 thingie
 pineal
 year-end
 reacher
+skitter
 congeniality
 expend
 ventriloquism
 shortbread
 readjust
 velvety
+anathema
 suck-up
 antagonism
 deplore
@@ -31226,14 +31280,17 @@ morbidly
 personification
 constancy
 sequential
+acetylene
 lineman
 liquidity
 decanter
+hypotenuse
 lubrication
 seahawk
 mammogram
 unshakable
 cessation
+crumple
 respondent
 ceaseless
 wardroom
@@ -31279,6 +31336,7 @@ layaway
 inhibition
 optimization
 strongarm
+abut
 savoury
 noteworthy
 intendant
@@ -31314,10 +31372,13 @@ incalculable
 chopstick
 gangplank
 meditative
+rebate
 reintroduce
+spittle
 countermeasure
 no-win
 aftershock
+coefficient
 appraise
 reformer
 osteoporosis
@@ -31334,6 +31395,7 @@ anti-gravity
 ritzy
 supervillain
 widener
+assuage
 obediently
 pre-emptive
 impeccably
@@ -31393,6 +31455,7 @@ bow-wow
 photonic
 businesslike
 castellan
+placard
 tailspin
 twiggy
 rent-a-cop
@@ -31410,6 +31473,8 @@ to-morrow
 owie
 fingertip
 concretely
+quasar
+erudite
 horseplay
 sunburst
 senility
@@ -31420,6 +31485,7 @@ conveyance
 jurisdictional
 antihistamine
 restorative
+innovate
 chirpy
 endemic
 compatriot
@@ -31439,6 +31505,7 @@ diller
 eligibility
 socialise
 storekeeper
+jostle
 menswear
 earwig
 hairpiece
@@ -31458,6 +31525,7 @@ belter
 demeanour
 expiry
 basal
+aright
 tweaker
 uneasiness
 safecracker
@@ -31482,6 +31550,7 @@ redline
 submachine
 pedophilia
 war-torn
+opulence
 disclaimer
 animalistic
 manic-depressive
@@ -31500,6 +31569,7 @@ survivalist
 realness
 gallantly
 thicken
+disparage
 mannitol
 redskin
 pageantry
@@ -31540,6 +31610,7 @@ anywho
 goosey
 roofer
 multicultural
+cohort
 diffusion
 duty-free
 subhuman
@@ -31553,13 +31624,13 @@ co-exist
 figgy
 two-piece
 moorish
-aviators
 reaffirm
 hypertensive
 lame-o
 scraper
 summarily
 tablespoon
+endow
 stoolie
 gobshite
 antigravity
@@ -31590,6 +31661,7 @@ realign
 necrophilia
 unsee
 fragmentation
+venous
 clambake
 unnaturally
 over-the-counter
@@ -31645,6 +31717,7 @@ unilaterally
 sapper
 observance
 functionality
+enclave
 taskforce
 one-piece
 aeronautical
@@ -31662,6 +31735,8 @@ nitroglycerine
 joyless
 stand-off
 roadshow
+tsarina
+disparate
 choreograph
 greenback
 tatty
@@ -31684,6 +31759,7 @@ unfavorable
 archway
 numerology
 penile
+oblong
 governor-general
 symphonic
 portly
@@ -31714,7 +31790,9 @@ muggy
 pile-up
 can-do
 laundress
+carcinoma
 rigorously
+acetate
 anecdotal
 funerary
 myopic
@@ -31756,6 +31834,7 @@ outsource
 perishable
 reshoot
 foamy
+artifice
 photojournalist
 satisfactorily
 superficially
@@ -31780,6 +31859,7 @@ toss-up
 sociologist
 dictaphone
 homepage
+tertiary
 raiser
 musky
 entry-level
@@ -31794,6 +31874,7 @@ moonwalk
 disingenuous
 geologic
 bedbug
+excerpt
 down-low
 cursive
 freon
@@ -31809,12 +31890,14 @@ dimly
 irreconcilable
 noticeably
 air-con
+succinct
 scrutinize
 grandpapa
 off-book
 favourably
 param
 lie-down
+acuity
 theorize
 lickety-split
 implantation
@@ -31844,7 +31927,6 @@ jackfruit
 equalizer
 douchey
 sarcoma
-morningstar
 rock-and-roll
 pigmentation
 poolroom
@@ -31853,6 +31935,8 @@ concealer
 emulsion
 eccentricity
 baptismal
+beryllium
+seditious
 sisterly
 transitory
 clip-on
@@ -31884,6 +31968,7 @@ curtsey
 reshuffle
 ambivalence
 black-tie
+sprightly
 gillie
 no-hitter
 girder
@@ -31960,6 +32045,7 @@ copywriter
 overcharge
 amputee
 ringtail
+contrive
 odometer
 stimulator
 dumper
@@ -31975,10 +32061,12 @@ gatherer
 front-line
 counterintuitive
 sedimentary
+burdock
 irrepressible
 cloudless
 windstorm
 tell-tale
+repast
 tributary
 deckhand
 pettiness
@@ -32025,7 +32113,9 @@ assignation
 netball
 co-founder
 agoraphobic
+synapse
 amplitude
+linseed
 far-out
 vier
 whitefish
@@ -32033,7 +32123,9 @@ disrupter
 introspection
 infiltrator
 consolidation
+effrontery
 greenish
+repudiate
 cognition
 megahertz
 liquefy
@@ -32044,6 +32136,7 @@ dampness
 headscarf
 sixty-three
 slam-dunk
+dissonant
 horticulture
 dispersion
 howler
@@ -32065,10 +32158,10 @@ jager
 dead-on
 farty
 serviceman
+replicant
 chronology
 instinctual
 indubitably
-mid-morning
 retest
 incisor
 encompass
@@ -32082,6 +32175,7 @@ take-away
 progenitor
 phenomenally
 heretofore
+reprobate
 divider
 utterance
 speller
@@ -32101,6 +32195,7 @@ outbound
 syndication
 vampirism
 bullwhip
+ingratiate
 ironman
 masochism
 incorporation
@@ -32109,6 +32204,7 @@ counterbalance
 importation
 ambidextrous
 sulphuric
+bassinet
 populist
 slovenly
 touch-and-go
@@ -32184,6 +32280,7 @@ scrapyard
 reexamine
 afterglow
 twenty-first
+spearmint
 iconography
 conformist
 aspirational
@@ -32200,6 +32297,7 @@ nervy
 paleontology
 boneyard
 strider
+cribbage
 paradoxically
 congratulatory
 proponent
@@ -32227,6 +32325,7 @@ spyglass
 vacuous
 deforestation
 circumspect
+allay
 microbial
 competitiveness
 scepticism
@@ -32248,7 +32347,9 @@ wormy
 festivity
 nitty-gritty
 evilness
+superlative
 windswept
+envelop
 megalithic
 judicious
 tic-tac-toe
@@ -32266,11 +32367,15 @@ misdirect
 cornmeal
 rheumatic
 breakage
+coxswain
 superwoman
+incubus
 dotcom
 connectivity
+nestle
 introspective
 knockdown
+regurgitate
 meekly
 nameplate
 changeover
@@ -32319,6 +32424,7 @@ islander
 salvageable
 irreverent
 committal
+anaphylaxis
 regularization
 oversensitive
 disrepair
@@ -32348,20 +32454,24 @@ nanite
 springy
 interpretive
 affectation
+foetal
 mercurial
 feathery
 broody
+octane
 thusly
 alarmist
 rifleman
 deadman
 earthman
+arachnid
 crisper
 intonation
 unsettle
 uncharacteristically
 beautify
 endoscopy
+prophylactic
 preachy
 grampy
 lionfish
@@ -32418,6 +32528,7 @@ neighbourly
 licky
 dog-eat-dog
 handlebar
+waggle
 half-inch
 paleontologist
 patty-cake
@@ -32442,6 +32553,7 @@ lavishly
 intrinsically
 disseminate
 honourably
+puerile
 finny
 guardrail
 reverb
@@ -32471,12 +32583,15 @@ readable
 inlaid
 enhancer
 boxy
+imbibe
 sun-up
 verifiable
+lancet
 precrime
 home-grown
 eviscerate
 deputize
+denigrate
 diehard
 tactician
 exculpatory
@@ -32484,6 +32599,7 @@ tight-knit
 physiotherapist
 housemate
 upchuck
+empath
 teachable
 marvellously
 demote
@@ -32529,7 +32645,9 @@ amplification
 cohabitation
 grazer
 tattler
+iridescent
 joyously
+necropolis
 blackthorn
 maidservant
 naughtiness
@@ -32553,6 +32671,7 @@ hairstylist
 back-and-forth
 now-now
 roly-poly
+resect
 carling
 comradeship
 serviceable
@@ -32589,7 +32708,6 @@ co-sign
 yellowish
 retractable
 dispassionate
-incidentals
 adversely
 mummyji
 blue-green
@@ -32598,6 +32716,7 @@ federally
 firelight
 inwardly
 houseful
+temerity
 immeasurably
 miniseries
 fibber
@@ -32627,6 +32746,7 @@ paleface
 typeface
 dystrophy
 oopsy
+dwindle
 demigod
 signboard
 adapter
@@ -32645,6 +32765,7 @@ hotly
 affluence
 perversity
 nursie
+aghast
 snifter
 tenancy
 amphitheatre
@@ -32663,6 +32784,7 @@ messianic
 ordination
 fifty-four
 dictatorial
+exigent
 dislocate
 coffeepot
 quintessence
@@ -32673,11 +32795,14 @@ coherence
 crumbly
 astrolabe
 coquettish
+aweigh
+surveil
 sacre
 devilishly
 lily-white
 seamlessly
 starchy
+perpetrate
 cruddy
 topknot
 thingamajig
@@ -32724,6 +32849,7 @@ worshipper
 exacerbate
 unlikable
 windowless
+inoculate
 illiteracy
 patrician
 ignominious
@@ -32778,7 +32904,6 @@ roughshod
 love-hate
 scalper
 antagonist
-refuelling
 billionth
 barometric
 bioweapon
@@ -32796,6 +32921,7 @@ dateless
 riotous
 coder
 scoutmaster
+proconsul
 overuse
 radiogram
 drop-in
@@ -32874,9 +33000,11 @@ time-lapse
 unmake
 despatch
 windowpane
+expletive
 masterman
 laparotomy
 mobilisation
+reprise
 buckboard
 tiptop
 intravenously
@@ -32924,6 +33052,7 @@ shoeless
 reappearance
 whirly
 germinate
+combust
 minimally
 offshoot
 creatinine
@@ -33015,6 +33144,7 @@ misspent
 slippy
 rando
 deface
+apostate
 envisage
 reservist
 redistribution
@@ -33033,10 +33163,11 @@ self-hatred
 anti-depressant
 pre-game
 bulbous
+barbiturate
 banknote
 darknet
 gravimetric
-adulterated
+enunciate
 earwax
 horsy
 paymaster
@@ -33052,6 +33183,7 @@ uncork
 asymmetry
 two-tone
 seventy-eight
+sylvan
 episcopalian
 hesitantly
 praetor
@@ -33103,6 +33235,7 @@ cosine
 buttload
 accreditation
 airstream
+compunction
 marshy
 outworld
 misogyny
@@ -33116,6 +33249,7 @@ dioxin
 intoxicate
 phobic
 firebug
+colitis
 ad-lib
 coagulation
 seventy-three
@@ -33133,8 +33267,10 @@ pom-pom
 endocarditis
 in-your-face
 guaranty
+exalt
 down-and-out
 feverishly
+anastomosis
 whiles
 outrigger
 low-pressure
@@ -33164,6 +33300,7 @@ curative
 dubstep
 touristy
 humorless
+pejorative
 non-starter
 watchword
 gallic
@@ -33178,6 +33315,7 @@ great-grandma
 ethnically
 step-brother
 transfuse
+procrastinate
 convection
 courtly
 arbitrator
@@ -33200,6 +33338,7 @@ thorium
 one-dimensional
 maxima
 hotspur
+anaemia
 precept
 codependent
 bedclothes
@@ -33241,6 +33380,7 @@ corrode
 sprayer
 recur
 tushie
+infuriate
 blockhouse
 pollination
 double-talk
@@ -33261,6 +33401,7 @@ agonize
 untruth
 off-chance
 retardant
+diuretic
 activator
 unrivaled
 corker
@@ -33270,6 +33411,7 @@ fly-by-night
 homesickness
 naturalization
 hillcrest
+calamitous
 pikey
 stressor
 directness
@@ -33282,6 +33424,7 @@ antiwar
 phonecall
 ironside
 permissive
+cathode
 specification
 masturbator
 neglectful
@@ -33291,6 +33434,7 @@ bewilderment
 intercession
 yellowtail
 bling-bling
+carbolic
 strenuously
 backfield
 reticence
@@ -33322,6 +33466,7 @@ incineration
 repellant
 antipathy
 cognizant
+syncope
 woodie
 hemostat
 dockyard
@@ -33329,7 +33474,6 @@ concurrent
 criminologist
 biographical
 comedown
-neutralizes
 aborigine
 gymnastic
 bronzer
@@ -33342,6 +33486,8 @@ distillation
 afterbirth
 old-man
 worrywart
+abscond
+presbytery
 passbook
 earthen
 directionality
@@ -33349,9 +33495,11 @@ garbageman
 tonsillitis
 bandleader
 contaminant
+collate
 schoolroom
 self-criticism
 butternut
+shrift
 whoreson
 arcadian
 scrupulously
@@ -33362,6 +33510,7 @@ headrest
 energizer
 nonnegotiable
 haver
+antemortem
 fill-in
 bad-boy
 micromanage
@@ -33398,6 +33547,7 @@ inlay
 broadsword
 voiceprint
 sublight
+misnomer
 counter-terrorism
 honest-to-goodness
 procrastination
@@ -33443,6 +33593,7 @@ dethrone
 scornful
 asshat
 fraudster
+emeritus
 unionist
 humanistic
 analogous
@@ -33467,12 +33618,14 @@ ably
 page-turner
 shipman
 multi-billion
+drawl
 unforeseeable
 showpiece
 double-date
 scribbler
 telemarketer
 bunghole
+distill
 nonchalance
 layabout
 dullness
@@ -33543,6 +33696,7 @@ frontrunner
 catastrophically
 shrilly
 buncha
+menfolk
 deliriously
 goldfinch
 highborn
@@ -33562,7 +33716,6 @@ dehydrate
 parenthesis
 totalitarianism
 grievously
-bifocals
 chicanery
 overact
 yin-yang
@@ -33583,6 +33736,7 @@ melatonin
 whippoorwill
 hypermarket
 egyptologist
+semaphore
 putrefaction
 first-person
 dry-cleaner
@@ -33607,19 +33761,23 @@ cesspit
 anticlimactic
 crematory
 halfling
+dauphine
 maneuverability
 paydirt
 prioritise
 straggler
 ecumenical
+saccharine
 accession
 fiefdom
 carbohydrate
 ingo
 heartsick
+doff
 inarticulate
 reagent
 crossbar
+seemly
 microfiche
 elderberry
 ignominy
@@ -33641,12 +33799,14 @@ encoder
 shamelessness
 lesbianism
 debase
+elfin
 butt-naked
 tranquilize
 convivial
 deconstruct
 outflow
 portage
+posthaste
 militaristic
 screensaver
 clumsily
@@ -33663,6 +33823,7 @@ egotism
 defensible
 conservancy
 devil-may-care
+emoticon
 knowhow
 underbrush
 souther
@@ -33688,9 +33849,11 @@ peevish
 riverfront
 gladden
 edification
+schizoid
 bunky
 generalization
 firebomb
+concave
 impaler
 retrain
 resonator
@@ -33701,11 +33864,14 @@ longshoreman
 great-grandpa
 co-ordinate
 tie-in
+acquiesce
 smelter
 hokey-pokey
 proportionate
+cordite
 devalue
 waxer
+afoul
 hillock
 civilize
 collude
@@ -33713,6 +33879,7 @@ accompanist
 leman
 egoism
 fencer
+guttersnipe
 parachutist
 deedy
 common-law
@@ -33766,11 +33933,13 @@ duct-tape
 non-believer
 classless
 newsprint
+reverberate
 tailbone
 biggy
 ironical
 purchaser
 cure-all
+italic
 steelhead
 rearguard
 fumigation
@@ -33819,8 +33988,10 @@ idler
 disciplinarian
 interoffice
 centrally
+winsome
 poverty-stricken
 prewar
+emanate
 pentathlon
 cozier
 celiac
@@ -33847,10 +34018,13 @@ bossman
 despotism
 fluffer
 rigidly
+preposition
 cowherd
 voiceless
 graver
+emote
 aider
+incubate
 unconquerable
 seventy-four
 liken
@@ -33890,6 +34064,7 @@ pontificate
 ghostbuster
 imprecise
 furball
+mammary
 cobblestone
 leaden
 cochlear
@@ -33902,6 +34077,7 @@ dukedom
 inclement
 overcompensate
 quarterdeck
+hearken
 unmentionable
 unchangeable
 haemorrhoids
@@ -33921,6 +34097,7 @@ easterly
 embarkation
 metastatic
 gridiron
+covey
 gamey
 assemblage
 groper
@@ -33952,6 +34129,7 @@ binocular
 manageress
 electrolysis
 amorphous
+hectare
 incurably
 witchery
 laver
@@ -33969,6 +34147,7 @@ intricately
 gainful
 corn-fed
 criminalist
+expunge
 honeypot
 dermatology
 roughage
@@ -33978,9 +34157,9 @@ ionization
 countertop
 steadfastly
 extrovert
-eavesdropper
 gonorrhoea
 inseminate
+diatribe
 bopper
 uppermost
 quantitative
@@ -34050,19 +34229,20 @@ jetlag
 subset
 conservator
 misbehavior
+optimize
 tap-dance
 colicky
 glazier
 graven
 overeager
 destitution
+rebut
 unreasonably
 umpteen
 abstention
 major-general
 serenely
 non-verbal
-fraidy
 gregarious
 exemplar
 deportment
@@ -34082,6 +34262,7 @@ bagful
 crankshaft
 precariously
 cunty
+facile
 neurotransmitter
 burnie
 discernment
@@ -34161,6 +34342,7 @@ gubernatorial
 cannula
 illegality
 crosstown
+perforce
 cowpoke
 raincheck
 fancy-free
@@ -34183,7 +34365,7 @@ tonal
 indifferently
 headphone
 reignite
-pedalling
+palindrome
 unmolested
 hemothorax
 unshakeable
@@ -34193,6 +34375,7 @@ handmaid
 pondy
 lurker
 precognition
+cudgel
 unripe
 overburden
 exaltation
@@ -34207,7 +34390,6 @@ mousie
 nullification
 off-load
 sheepish
-ruggedly
 pentameter
 mindlessly
 city-state
@@ -34241,6 +34423,7 @@ multimillion
 refinance
 broiler
 precipitous
+shellac
 bodger
 breakwater
 anchorwoman
@@ -34258,6 +34441,7 @@ side-effect
 flathead
 hoo-hah
 cat-and-mouse
+hurtle
 bantling
 reportage
 lay-by
@@ -34281,6 +34465,7 @@ mannish
 parity
 reverently
 blow-dryer
+deciduous
 transmute
 gushy
 outlay
@@ -34293,6 +34478,7 @@ newness
 archy
 disharmony
 profusion
+forsooth
 nooner
 foxglove
 insular
@@ -34316,6 +34502,7 @@ butt-ugly
 multipurpose
 constructor
 axial
+analgesic
 bluffer
 self-sufficiency
 moveable
@@ -34355,6 +34542,7 @@ ticky
 read-through
 landlubber
 wanderlust
+brandish
 micron
 half-mast
 underwrite
@@ -34374,11 +34562,11 @@ relaxer
 porta-potty
 monarchist
 materialist
+inveterate
 expressionist
 oversell
 beaky
 sophomoric
-initialed
 reintegrate
 scooper
 violator
@@ -34402,7 +34590,10 @@ tailcoat
 anteroom
 nicker
 majorette
+huckster
 reinvest
+emancipate
+officious
 transpire
 asymmetric
 poetess
@@ -34430,6 +34621,7 @@ ventral
 cookware
 senselessly
 jokey
+substrate
 tailback
 ninety-one
 concurrently
@@ -34449,6 +34641,7 @@ step-sister
 domestication
 zero-g
 exponent
+encroach
 gravitationally
 libelous
 adamantium
@@ -34459,6 +34652,7 @@ yappy
 smugness
 headcase
 impugn
+proviso
 dissemble
 unwinnable
 veiny
@@ -34474,8 +34668,11 @@ pacifism
 rapid-fire
 bottlenose
 pinprick
+indolence
 snowboarder
 ayurvedic
+curdle
+supersede
 regressive
 wide-angle
 toll-free
@@ -34487,6 +34684,7 @@ pip-squeak
 clitoral
 constrict
 parabola
+elliptic
 toolshed
 bitch-slap
 obstructive
@@ -34547,7 +34745,9 @@ antagonise
 superconductor
 lightwood
 impactful
+convex
 diplomatically
+catalytic
 doesnae
 unpalatable
 unmanly
@@ -34608,12 +34808,12 @@ astringent
 monochrome
 picture-perfect
 roguish
+didactic
 derivation
 posttraumatic
 top-heavy
 anarchism
 slacken
-aerials
 self-restraint
 microbiologist
 competitively
@@ -34682,6 +34882,7 @@ be-all
 assface
 reinvention
 demonize
+gilder
 furor
 whammo
 seven-thirty
@@ -34725,9 +34926,11 @@ wife-beater
 fasciitis
 summarise
 iodide
+munition
 defeatism
 xenophobic
 individualistic
+coalesce
 hydrocarbon
 powerfull
 tittle-tattle
@@ -34740,6 +34943,7 @@ churchy
 piggie
 magnanimity
 campy
+pleurisy
 pregame
 whiten
 sarcoidosis
@@ -34761,6 +34965,7 @@ ornithology
 dogwood
 fanboy
 indefinable
+convalesce
 healthily
 midwifery
 radicalism
@@ -34772,6 +34977,7 @@ abruption
 grimly
 gormless
 disproportionately
+configure
 immigrate
 power-up
 fertilise
@@ -34790,6 +34996,7 @@ upswing
 antivenom
 remarriage
 pedagogy
+aplastic
 apolitical
 programmable
 unladylike
@@ -34805,6 +35012,7 @@ entwine
 domesticate
 eyeless
 unluckily
+extant
 endoscope
 nonlethal
 trion
@@ -34828,6 +35036,7 @@ love-struck
 thematic
 differentiation
 relearn
+apprise
 nonentity
 ridgeline
 mayoress
@@ -34841,6 +35050,7 @@ skydive
 poetical
 triptych
 embalm
+doublet
 lassy
 metalhead
 melty
@@ -34852,6 +35062,7 @@ pugilist
 deep-dish
 providential
 furtively
+agape
 battle-ax
 speeder
 harmlessly
@@ -34882,6 +35093,7 @@ skylab
 meritocracy
 nibbler
 pitter
+immediacy
 seat-belt
 insubstantial
 hydrochloride
@@ -34933,10 +35145,12 @@ pressurize
 mudder
 redrum
 deputation
+vilify
 browner
 bloodstone
 ambulatory
 signatory
+votive
 contravention
 vindicator
 non-compete
@@ -34944,6 +35158,7 @@ empathise
 thereon
 shipowner
 megastar
+perfunctory
 conventionally
 meatless
 whoremonger
@@ -34965,6 +35180,7 @@ chiller
 knick-knack
 double-blind
 mistery
+proliferate
 ramal
 encephalopathy
 self-mutilation
@@ -35026,15 +35242,19 @@ inpatient
 criss-cross
 portraiture
 x-factor
+hosiery
 tapper
+perfusion
 kinkle
 nationalization
 bounteous
+requite
 cat-like
 short-order
 put-on
 diametrically
 seventy-seven
+fulminate
 manchild
 dragster
 co-ordination
@@ -35058,6 +35278,7 @@ buffoonery
 boric
 custom-built
 loosey-goosey
+dysplasia
 complainer
 onesies
 conversant
@@ -35107,6 +35328,7 @@ scrotal
 synchronous
 double-header
 retouch
+decease
 formalize
 entrepreneurship
 lip-synch
@@ -35132,6 +35354,7 @@ diode
 backless
 epiglottis
 tidier
+congruent
 carvery
 dodecahedron
 paycheque
@@ -35204,11 +35427,13 @@ hambone
 householder
 neoprene
 monstrously
+embolus
 thirtieth
 retaken
 comedienne
 improvisational
 autocracy
+interweb
 laryngeal
 derisive
 potash
@@ -35246,10 +35471,12 @@ discolouration
 rock-bottom
 empirically
 underclothes
+prolapse
 family-friendly
 variability
 overexert
 grandmamma
+epistle
 goalpost
 goatherd
 egyptology
@@ -35258,6 +35485,7 @@ downshift
 butty
 excusable
 magnifier
+doughty
 egomaniacal
 peepee
 coast-to-coast
@@ -35273,6 +35501,7 @@ slumdog
 initiator
 directionless
 money-maker
+demagogue
 granular
 high-definition
 two-timer
@@ -35281,6 +35510,7 @@ outthink
 redeploy
 cyanosis
 bristly
+pinafore
 foundational
 faceman
 tiddly
@@ -35296,7 +35526,6 @@ con-man
 contiguous
 to-be
 cynically
-anaesthetics
 schmear
 unfilial
 osteopath
@@ -35307,7 +35536,9 @@ casement
 piddly
 comb-over
 farcical
+whippet
 appellant
+accrue
 midstream
 toleration
 snaky
@@ -35419,6 +35650,7 @@ overplay
 unintelligibly
 self-importance
 alphabetize
+sucrose
 endear
 amuse-bouche
 soberly
@@ -35437,7 +35669,6 @@ big-ticket
 supercontinent
 enticement
 munter
-swashbuckling
 cosign
 pronouncement
 biplane
@@ -35469,7 +35700,6 @@ downforce
 fatalistic
 reeducation
 velveteen
-bloodcurdling
 slinger
 housey
 sporadically
@@ -35490,10 +35720,12 @@ foreword
 twangy
 abnegation
 hobbyist
+expiate
 herringbone
 steamroll
 plain-clothes
 cerebrospinal
+perforate
 self-incrimination
 webpage
 bellflower
@@ -35518,6 +35750,7 @@ wouldnae
 co-chair
 supercool
 dotage
+preempt
 corncob
 ripcord
 earldom
@@ -35544,6 +35777,7 @@ greediness
 musicality
 insoluble
 prater
+analytic
 make-over
 uncross
 carport
@@ -35569,6 +35803,7 @@ chiclet
 macer
 thoughtlessness
 read-out
+cerulean
 prudently
 nonbeliever
 snakehead
@@ -35609,6 +35844,7 @@ confectionary
 curvaceous
 czarina
 kilter
+deride
 defamatory
 lordly
 narcosis
@@ -35799,6 +36035,7 @@ ascendancy
 for-profit
 normalization
 numerically
+rugger
 bleeper
 collectable
 medallist
@@ -35963,7 +36200,6 @@ opioid
 chocolatier
 bootstrap
 leftie
-uninitiated
 predicate
 choosey
 cheapness
@@ -36010,11 +36246,13 @@ braindead
 impermanence
 detoxification
 throwdown
+inhouse
 rabbinical
 dingdong
 freeborn
 erector
 naturalism
+phenol
 highlighter
 soundless
 emasculate
@@ -36063,6 +36301,7 @@ bedroll
 ophthalmology
 unfriend
 stabby
+iniquitous
 bitey
 re-engage
 trustworthiness
@@ -36082,11 +36321,13 @@ victoriously
 renegotiation
 nonstarter
 pedicab
+credulity
 honker
 incipient
 steadier
 insupportable
 in-box
+antebellum
 teaspoonful
 endoscopic
 cystitis
@@ -36130,8 +36371,8 @@ equidistant
 supersize
 tie-up
 put-down
-bespectacled
 self-medicate
+henbane
 auric
 four-foot
 playbill
@@ -36139,7 +36380,6 @@ vampiric
 streaker
 rebec
 afterschool
-remodelling
 handsaw
 syncopation
 impeller
@@ -36152,6 +36392,7 @@ rebrand
 adjudication
 somatic
 memorization
+indolent
 tranquiliser
 uneasily
 refrigerate
@@ -36180,6 +36421,7 @@ re-form
 browbeat
 inebriation
 pitfall
+percolate
 waxwork
 cliffside
 nihilism
@@ -36191,6 +36433,8 @@ preeclampsia
 anaerobic
 timberline
 fry-up
+construe
+tantalize
 interdependent
 polycarbonate
 regicide
@@ -36207,6 +36451,7 @@ nightcrawler
 psychokinesis
 purgative
 neocortex
+astigmatism
 midpoint
 ectopic
 hellspawn
@@ -36334,6 +36579,7 @@ garfish
 catalepsy
 basilar
 occupier
+obligate
 notepaper
 uselessness
 cheeseball
@@ -36387,6 +36633,7 @@ all-weather
 existent
 cager
 infrasound
+jackdaw
 eggbeater
 peckerhead
 imperialistic
@@ -36422,12 +36669,14 @@ deviance
 tip-toe
 sameness
 headshrinker
+funicular
 dramatist
 dabbler
 exhalation
 seamy
 snowshoe
 hematocrit
+chorister
 creamery
 indoctrinate
 prevalence
@@ -36435,6 +36684,7 @@ soundman
 socio-economic
 thruway
 perusal
+rebuff
 spick-and-span
 arm-wrestle
 blogosphere
@@ -36467,6 +36717,7 @@ utilization
 re-enlist
 whiney
 impartially
+circuitous
 gunrunner
 leaderboard
 innately
@@ -36541,6 +36792,7 @@ contrivance
 yeomanry
 woodshop
 astronomically
+polemic
 hardtop
 neoclassical
 informality
@@ -36551,6 +36803,7 @@ psychodrama
 forlornly
 flatland
 decimation
+eventide
 metallurgist
 reacquaint
 hydrophone
@@ -36562,7 +36815,6 @@ axeman
 liquefaction
 shopaholic
 revocation
-unequalled
 conciliatory
 retread
 plagiarist
@@ -36570,7 +36822,6 @@ staticky
 monosyllabic
 saddler
 musicianship
-necessaries
 stripey
 castoff
 lameness
@@ -36637,11 +36888,13 @@ atomizer
 telephonic
 unlit
 ungainly
+fulsome
 cineplex
 moisturiser
 way-out
 sterilise
 pentobarbital
+catatonia
 weightlifter
 jagoff
 galvanic
@@ -36652,6 +36905,7 @@ spinosaurus
 doorframe
 baseboard
 whoop-ass
+citric
 barky
 resultant
 updraft
@@ -36664,6 +36918,7 @@ pre-eminent
 numberless
 slimey
 privatize
+emetic
 vocalize
 philosophize
 tow-truck
@@ -36697,6 +36952,7 @@ convulsive
 modernisation
 off-topic
 sewerage
+pedagogue
 clinician
 extravagantly
 turndown
@@ -36734,6 +36990,7 @@ imperishable
 anticlimax
 know-nothing
 nursey
+epithet
 multidimensional
 subbasement
 liveliness
@@ -36783,6 +37040,7 @@ brand-name
 perceptible
 crosstalk
 ruefully
+welter
 exactamundo
 microlight
 chinstrap
@@ -36822,13 +37080,13 @@ minimart
 self-serve
 ambler
 waterspout
+skyway
 half-truth
 stepper
 blackmoor
 exemplify
 seismologist
 disadvantageous
-shrewdly
 transworld
 greenroom
 anti-personnel
@@ -36920,6 +37178,7 @@ tricolour
 protoplasm
 subliminally
 bather
+exfoliate
 reformist
 recombinant
 rakish
@@ -37002,6 +37261,7 @@ gullibility
 proportionally
 fishball
 flippy
+obfuscate
 admonition
 fantail
 off-the-cuff
@@ -37043,6 +37303,7 @@ nucleic
 millionairess
 lethally
 serology
+niblick
 thematically
 sadomasochistic
 jet-black
@@ -37056,6 +37317,7 @@ re-examination
 mimeograph
 postmistress
 pronghorn
+streptomycin
 anthropologically
 deprogram
 tarty
@@ -37093,6 +37355,7 @@ penfold
 toxicologist
 coiffure
 octopussy
+latency
 tenderize
 acerbic
 firetrap
@@ -37114,7 +37377,9 @@ pianola
 dealbreaker
 roadmaster
 indelibly
+tricolor
 binomial
+swelter
 spectroscope
 mid-season
 thumbtack
@@ -37193,16 +37458,17 @@ regurgitation
 somnambulist
 whereabout
 transformational
+parthenogenesis
 wingless
 uncharitable
 heraldry
 shagger
 synthesise
 sweetcakes
+enjoin
 psychon
 co-dependent
 hypertrophic
-unequaled
 lachrymose
 luminary
 second-string
@@ -37267,6 +37533,7 @@ syrupy
 tonite
 wolfy
 treacherously
+ampoule
 interment
 cocoanut
 lovesickness
@@ -37383,6 +37650,7 @@ defibrillate
 demonically
 red-carpet
 chastisement
+mollycoddle
 rectification
 cantonment
 phone-in
@@ -37420,12 +37688,14 @@ redcap
 transitive
 oscillate
 riveter
+spangle
 racialist
 strongroom
 gestational
 lugubrious
 hawk-eye
 straightly
+profuse
 high-low
 countersuit
 objectification
@@ -37500,6 +37770,7 @@ panicker
 crabgrass
 whosever
 perjurer
+sputter
 goopy
 pistol-whip
 echoey
@@ -37536,6 +37807,7 @@ misanthropic
 economise
 nucleotide
 mee-maw
+adipose
 ice-breaker
 photosensitive
 hyperthermia
@@ -37596,6 +37868,7 @@ permaculture
 shipload
 backbeat
 clamshell
+whirligig
 slaughterer
 polyglot
 up-to-the-minute
@@ -37625,6 +37898,7 @@ iconoclast
 abbreviate
 electrocardiogram
 forewoman
+acetic
 butterman
 bullfinch
 north-northwest
@@ -37653,6 +37927,7 @@ derisively
 muscleman
 allergist
 sultanate
+travelogue
 returnable
 outfielder
 spiker
@@ -37663,6 +37938,7 @@ whalebone
 humpy
 idiosyncrasy
 flagrantly
+streptococcus
 postnatal
 knitter
 braggy
@@ -37730,6 +38006,7 @@ selectman
 abortive
 low-born
 outdraw
+mandrill
 cryostasis
 unalterable
 popstar
@@ -37739,7 +38016,6 @@ smoke-free
 mischance
 sentimentally
 teetotaller
-equalled
 uncannily
 superscript
 screener
@@ -37805,7 +38081,6 @@ split-level
 battleaxe
 vibrancy
 pepperwood
-shrewdness
 vasopressin
 encyclical
 bargain-basement
@@ -37824,6 +38099,7 @@ superficiality
 meltwater
 numberplate
 toppy
+gyrate
 isopod
 astrologist
 perfumery
@@ -37841,6 +38117,7 @@ injectable
 sculptress
 beanery
 runty
+matriculate
 stratospheric
 transience
 quilter
@@ -37862,6 +38139,7 @@ num-num
 compartmentalization
 outstrip
 mauler
+stile
 coarseness
 specky
 representational
@@ -37890,6 +38168,7 @@ hyperventilation
 cinematograph
 geosynchronous
 rearrangement
+surfeit
 atheistic
 feedbag
 operatically
@@ -38014,6 +38293,7 @@ leaper
 chinwag
 isotopic
 belabor
+anthracite
 herniation
 magnetite
 charterhouse
@@ -38057,6 +38337,7 @@ hailer
 egg-white
 perspicacity
 fourthly
+chaffinch
 penetrator
 cakehole
 brights
@@ -38090,9 +38371,11 @@ metahuman
 casal
 barger
 welsher
+redact
 crabmeat
 hell-raiser
 intermix
+permanganate
 evocation
 time-release
 foreknowledge
@@ -38115,6 +38398,7 @@ reformat
 de-escalate
 liger
 walkover
+onomatopoeia
 bettor
 aftercare
 apple-pie
@@ -38137,6 +38421,7 @@ peninsular
 occultism
 acetylcholine
 psychical
+tannin
 offsite
 verisimilitude
 gigahertz
@@ -38210,6 +38495,7 @@ flycatcher
 appreciable
 reconquer
 smudgy
+obdurate
 alienist
 diffraction
 tripartite
@@ -38219,6 +38505,7 @@ precession
 in-out
 nationalisation
 stylistically
+convulse
 airburst
 allspice
 blue-blood
@@ -38256,6 +38543,7 @@ deathwatch
 moonshiner
 clampdown
 languorous
+phlebitis
 osteoarthritis
 scheduler
 timestamp
@@ -38294,7 +38582,6 @@ expansionist
 brown-noser
 hurty
 geophysicist
-midmorning
 toiletry
 oxcart
 crapload
@@ -38332,8 +38619,8 @@ blatherskite
 beany
 rechargeable
 imbecility
+inimical
 grossness
-double-barreled
 profundity
 trembler
 thigh-high
@@ -38390,6 +38677,7 @@ bowerbird
 honorarium
 flatty
 word-of-mouth
+impermeable
 plurality
 coincidently
 forewarn
@@ -38397,6 +38685,7 @@ stand-out
 lawmaker
 rebelliousness
 shopgirl
+anodyne
 tech-savvy
 pollster
 inconveniently
@@ -38441,6 +38730,7 @@ warzone
 leadoff
 bragger
 frivolously
+bishopric
 otherworld
 throw-down
 formulaic
@@ -38544,11 +38834,13 @@ byway
 avulsion
 clip-clop
 toxicological
+intuit
 whiffy
 waterborne
 frigidity
 lime-green
 seismology
+autoclave
 huggable
 lobectomy
 symbology
@@ -38630,6 +38922,7 @@ interventionist
 charitably
 backhander
 niblet
+reproof
 whoop-de-do
 disengagement
 thickhead
@@ -38653,6 +38946,7 @@ corrupter
 nutritionally
 unmerciful
 atrociously
+glower
 subsidise
 filmstar
 waltzer
@@ -38690,6 +38984,7 @@ blackfella
 lodestar
 queen-size
 popliteal
+duodenal
 benthic
 dillydally
 big-head
@@ -38749,6 +39044,7 @@ wondrously
 zillionaire
 housetop
 north-western
+effluent
 stygian
 birdlike
 world-view
@@ -38837,7 +39133,6 @@ bespeak
 off-roader
 regenesis
 inbounds
-mentholated
 ice-skate
 maleness
 spanker
@@ -38899,6 +39194,7 @@ maidenly
 concertmaster
 gestate
 ravager
+connive
 chucker
 guinea-pig
 middle-of-the-road
@@ -38938,6 +39234,7 @@ nonsexual
 indemnify
 baldhead
 pusillanimous
+cenotaph
 teenybopper
 backsplash
 cultivator
@@ -39028,7 +39325,6 @@ licentiousness
 creepy-crawly
 under-the-table
 shipwright
-unlabeled
 superhot
 bush-league
 horrendously
@@ -39068,7 +39364,6 @@ etheric
 pontifical
 dragonslayer
 icecap
-imperiled
 double-click
 hotbox
 quackery
@@ -39086,6 +39381,7 @@ moonglow
 benchwarmer
 productively
 diddly-squat
+choleric
 adherent
 linkup
 good-by
@@ -39107,6 +39403,7 @@ thunderation
 unsteadily
 back-end
 vanner
+tremulous
 unbeknown
 meet-cute
 unappetizing
@@ -39145,6 +39442,7 @@ easterner
 mainspring
 palpation
 depressor
+suborn
 bandmate
 dejection
 two-up
@@ -39155,7 +39453,6 @@ do-rag
 futurism
 hitch-hike
 postulant
-fraidy-cat
 indisputably
 conic
 overenthusiastic
@@ -39252,6 +39549,7 @@ exfoliation
 wheezer
 perfectionism
 demagoguery
+roustabout
 lilliputian
 multitasker
 snorer
@@ -39283,6 +39581,7 @@ vilely
 sandhog
 cross-channel
 laparoscopy
+defray
 assiduous
 ironmonger
 sublimely
@@ -39363,10 +39662,12 @@ defilement
 sixtieth
 open-source
 jangly
+congeal
 orientate
 stroker
 pullet
 ganger
+exult
 diverter
 pooh-bah
 lovestruck
@@ -39374,6 +39675,7 @@ cattail
 participatory
 scriptural
 shark-fin
+polyamory
 coarsely
 heraldic
 somnambulism
@@ -39393,12 +39695,14 @@ isometric
 popery
 tachometer
 footrace
+nobble
 snowcap
 ricker
 threepeat
 scaler
 expectantly
 tusker
+bromine
 isolationism
 co-write
 unforgivably
@@ -39426,6 +39730,7 @@ topology
 blackheart
 mercuric
 microscopically
+tannic
 censer
 unbreak
 supergiant
@@ -39452,6 +39757,7 @@ imposture
 classicism
 dutchess
 zero-sum
+automate
 sexaholic
 flunitrazepam
 topographic
@@ -39486,6 +39792,7 @@ sublingual
 roselle
 amperage
 canonization
+paroxysm
 dy-no-mite
 redecoration
 classwork
@@ -39553,7 +39860,6 @@ pouncer
 handwork
 slimebag
 as-is
-double-barrelled
 wakeful
 loganberry
 white-bread
@@ -39585,6 +39891,7 @@ squiffy
 likability
 bilocation
 lardy
+opacity
 vulgarian
 overproduction
 grandiosity
@@ -39609,6 +39916,7 @@ prodigiously
 slashy
 carabiner
 freewill
+diaphanous
 self-immolation
 boozehound
 perpetuation
@@ -39674,6 +39982,7 @@ double-dip
 unsent
 harpooner
 button-up
+prismatic
 philologist
 by-your-leave
 ack-ack
@@ -39822,6 +40131,7 @@ greenbelt
 fangirl
 rank-and-file
 head-scratcher
+scatty
 juridical
 pericarditis
 mesoamerican
@@ -39882,6 +40192,7 @@ henceforward
 self-actualization
 muttonhead
 diddler
+inundate
 money-grubber
 entranceway
 dwarfism
@@ -39920,6 +40231,7 @@ planer
 demonstrable
 dimethyl
 odorous
+peripatetic
 throw-in
 scouser
 paternalistic
@@ -40014,6 +40326,7 @@ dissention
 time-line
 woebegone
 lynchpin
+disconsolate
 exploder
 glaciation
 enactment
@@ -40050,6 +40363,7 @@ carbonic
 interlocutory
 camerawoman
 hitch-hiker
+alluvial
 unutterably
 clapperboard
 stop-and-frisk
@@ -40167,6 +40481,7 @@ stitch-up
 gunsight
 crudeness
 unmannerly
+northland
 slugfest
 uploader
 roamer
@@ -40206,7 +40521,6 @@ sensationally
 exportation
 dug-out
 what-if
-atmospherics
 blackamoor
 chewer
 enthrall
@@ -40251,6 +40565,7 @@ cutely
 black-and-blue
 gunnysack
 lounger
+bleary
 corer
 refract
 postgrad
@@ -40312,6 +40627,7 @@ gynaecological
 photojournalism
 superfluid
 pseudo-science
+fetlock
 rubberneck
 refutation
 potholder
@@ -40449,7 +40765,6 @@ sailer
 absolutism
 reasonableness
 lovechild
-combinatorics
 axonal
 what-not
 despoil
@@ -40495,6 +40810,7 @@ unbreathable
 wagtail
 cross-stitch
 keyring
+conker
 conservatorship
 windless
 calculative
@@ -40549,7 +40865,6 @@ quitely
 chock-a-block
 sinfulness
 pissface
-disembowelling
 unmissable
 phonics
 plainness
@@ -40568,6 +40883,7 @@ photophobia
 depositor
 masticate
 floor-length
+inculcate
 emotionalism
 marlinspike
 titbit
@@ -40633,6 +40949,7 @@ anoxia
 scapular
 osteogenesis
 twelvemonth
+amoebic
 witchfinder
 tracheostomy
 oinker
@@ -40641,6 +40958,7 @@ exploitable
 fooler
 third-grader
 emulator
+mutable
 beatable
 hobnail
 cloudiness
@@ -40673,6 +40991,7 @@ re-sign
 arthouse
 antivenin
 tagalong
+noisome
 photoplay
 open-book
 semi-circle
@@ -40822,6 +41141,7 @@ numerologist
 toastmaster
 semi-professional
 tangentially
+jollity
 cybercrime
 ambassadorial
 mutagenic
@@ -40909,6 +41229,7 @@ vaudevillian
 half-dollar
 sacral
 incoherence
+capacious
 indecorous
 inexcusably
 bomb-ass
@@ -40929,7 +41250,6 @@ tonner
 militarization
 ragdoll
 bikie
-spectacled
 improbably
 touchline
 true-life
@@ -40944,6 +41264,7 @@ headwall
 crockpot
 fisherwoman
 glibly
+abstruse
 firewire
 blaggard
 cephalopod
@@ -41113,6 +41434,7 @@ soapstone
 linguistically
 microcellular
 refrigerant
+doggerel
 autodidact
 dotard
 fascistic
@@ -41204,6 +41526,7 @@ divey
 existentially
 estrin
 recurve
+barbel
 hit-and-miss
 photosynthetic
 inextricable
@@ -41328,7 +41651,6 @@ commercialize
 lamin
 starless
 cowardy
-bejewelled
 disinvite
 hushpuppy
 circumnavigation
@@ -41429,6 +41751,7 @@ ponyboy
 bisect
 quadriceps
 urbanism
+apposite
 translocation
 seismically
 gigantism
@@ -41465,6 +41788,7 @@ gonnabe
 better-off
 automatism
 psychometric
+invective
 authoritarianism
 gentlemanlike
 legatee
@@ -41532,6 +41856,7 @@ twiddly
 mannerless
 babbler
 endogenous
+burgher
 optometry
 portability
 dilator
@@ -41591,7 +41916,9 @@ hasher
 close-run
 thermobaric
 conviviality
+pottage
 redon
+agnosia
 hitcher
 silkscreen
 wordlessly
@@ -41620,6 +41947,7 @@ gingersnap
 statecraft
 paresthesia
 imaginatively
+enteric
 reenactor
 nonaggression
 heterogeneous
@@ -41639,6 +41967,7 @@ wildcatter
 smokiness
 revisionism
 hydroplane
+psittacosis
 creampuff
 footbath
 baryon
@@ -41687,6 +42016,7 @@ sonatina
 generative
 tear-jerker
 wordly
+deify
 overspent
 interminably
 paracentesis
@@ -41730,6 +42060,7 @@ pulchritudinous
 bipartisanship
 blue-black
 shitass
+centime
 mass-market
 ravenously
 pleasantness
@@ -41764,6 +42095,7 @@ styler
 transect
 jetway
 roleplay
+hackle
 cottager
 instar
 monkeyface
@@ -41785,6 +42117,7 @@ islamism
 paralyzer
 unhip
 fuzziness
+deprave
 synthesiser
 whitetip
 gigabyte
@@ -41960,6 +42293,7 @@ enviously
 lollygag
 impudently
 sunshiney
+analgesia
 fratricidal
 rhein
 east-southeast
@@ -42022,7 +42356,6 @@ prepper
 unfound
 next-to-last
 lo-fi
-rheumatics
 chloramphenicol
 everlast
 tightfisted
@@ -42220,6 +42553,7 @@ netter
 anaesthetise
 cryptid
 unceremonious
+cession
 blankness
 weeder
 night-watchman
@@ -42282,14 +42616,14 @@ nightbird
 obscurantism
 chatterer
 #kinds
-pronoun	you I it we me he they she him her who his us them something anything nothing everything someone yourself everyone myself anyone everybody somebody mine nobody yours anybody himself none themselves herself ourselves itself whom whoever ours yourselves thee nothin no-one hers ye theirs hoo thats wi nada youse moi meself yous yee whomever nowt thyself owt hisself you-know-who oot you-know-what nother ourself whosoever yuh themself
-preposition	to of in for on with like about at from by over off into before after than around through without since until under inside against between behind half along outside till during near except across within ben besides upon above beyond plus among towards onto outta per below despite throughout toward underneath beside unlike beneath amongst via minus versus unto alongside ere cum lest amidst ajax vs amid anti pre whence atop chez nr albeit wherein thru circa notwithstanding outwith afore contra rel astride withal
-determiner	that what this my your no all our some any these their other those which every enough another both such few each its whatever either neither whose several whatsoever fewer mai twenty-five whichever thine trillion twenty-four twenty-two twenty-one thirty-five dem twenty-three yon summat twenty-seven twenty-six thirty-two twenty-eight thirty-six hella theyre ninety-nine twenty-nine thirty-three thirty-eight thirty-seven ea thirty-one wor eighty-five thirty-four thirty-nine
-conjunction	and but so if as when where or because while though unless whether although nor cos whereas til wherefore cs sith bt
-number	one two three five four six ten million seven eight hundred thousand nine zero twenty billion fifty twelve thirty fifteen eleven forty sixteen thirteen eighteen fourteen sixty yan seventeen nineteen eighty seventy ninety forty-five seventy-five gro forty-eight forty-two fifty-five sixty-five forty-seven seventy-two forty-three forty-four forty-nine ninety-five fifty-two forty-six
-interjection	oh yeah yes okay hey uh hello hi huh ah um wow whoa bye ha hmm ooh goodbye eh mm-hmm la mmm er yo aah ow yep shh aw whoo ugh roger aye ho nah good-bye gosh hm ahh amen bravo gee erm uh-oh ouch yay na jeez oi marco fu uhh dammit di oops lo ay geez uh-uh ahem ew hiya gotcha ty argh aha hee aww unh ha-ha bam whew hallelujah howdy ciao agh hah hyah oui ra umm alas sh uk oooh innit duh shhh psst gracias mwah wah congrats merci yum yuck oof phew chu pow bonjour ta-da goddammit tsk hola ole oy bah der oh-oh hmmm blimey hup hurrah hurray golly uhm hai goody attaboy what-what yikes adios woah pfft hallo pooh ssh yoo-hoo voila hmph haha ee naw eww cor whee adieu uno moya yeh wham geronimo gah eureka salaam shalom aargh cheerio a-ha hyuk namaste rah damnit rog urgh oww nooo oop lol shucks goddam ach sheesh righto ta-ta thunk aagh mmhmm wakey yippee sos goddamnit nani yee-haw hoi hasta bok hahaha yuk lookit okey-dokey grrr alrighty aye-aye ooooh har vroom nuh-uh oink grr tada abracadabra mhm boing bla ur arf doh tata crikey whoopee eep chrissake dei holla fie drat begone nom noo brava tush diddle eee gesundheit giddyup jeepers goodie och arrivederci whup tch wassup peek-a-boo nyah humph nuh za uhuh aaagh allo eugh ungh ehm capisce heave-ho zoinks chrissakes phooey right-o basta giddap touche pah huh-uh yeow yadda pff lulla salam ten-four sssh peekaboo woohoo tio ta-ra ick wilco motherfuck haa cowabunga ribbit hosanna toodle-oo alleluia bleh prithee giddyap cripes hehe hocus-pocus whassup damme excusez-moi booyah fook ook toodles arigato eurgh ahm gg shazam caramba hullo ope oho oki hee-hee uhhuh mk whoopsie mhmm mahalo laters augh hee-haw brrr eek ta-dah diddly pish heigh-ho achoo katsu yeesh cock-a-doodle-doo hic rawr whoah hoh brr whatevs jinkies nini waa
-particle	uh-huh nope nia lor sia mah mou liao leh
-contraction	wanna gimme oughta tis whatcha lotta lemme atta theres ru woulda ima alla methinks whaddya getcha ul ight issa dass oughtta
+pronoun	you I it is we me he they she him her who his us them something anything nothing everything someone same yourself everyone myself anyone everybody hit somebody mine nobody yours anybody himself none buddy themselves herself ourselves itself whom plenty whoever ought ours yourselves thee nothin no-one tone self hers ye theirs hoo thats summit shorty shi thingy nada youse moi meself yous yee whomever naught homeboy nowt thyself owt hisself you-know-who oot blud you-know-what nother ourself whosoever aught yuh yrs themself
+preposition	to of in for on be with like out about at now come from by down only over off into before after away than around through came else without since gone until under times point inside against between behind half save along outside past till during round near except across bar within ben besides immediately upon cross above beyond plus among towards belong onto whenever post outta per wherever below directly despite opposite aboard throughout toward vice underneath beside unlike ad beneath pro bout abroad amongst upside pace spite via minus versus sub regardless unto alongside thorough absent midst overhead ere aka nearer mid par cum lest amidst fore ante baht ajax adjacent nigh vs amid anti pre whence atop chez nr albeit sans wherein thru syne thwart circa notwithstanding pon outwith astern doon afore abreast contra rel apropos astride withal iso
+determiner	that what this my your no all our some more little said any much these their other those ever which every enough another next many most both once such few each its whatever least couple either less anywhere certain neither whose several anytime thick multiple various somewhat whatsoever sufficient countless numerous fewer mai twenty-five whichever thine adequate yonder trillion twenty-four ample insufficient twenty-two twenty-one thirty-five nil dem twenty-three yon summat twenty-seven twenty-six thirty-two twenty-eight thirty-six beaucoup hella theyre ninety-nine twenty-nine boku thirty-three thirty-eight thirty-seven ea thirty-one wor eighty-five thirty-four thirty-nine
+conjunction	and but so if as when where or because also yet while though cause unless whether choose however although nor cos gin instantly whereas til whilst cuz slash coz ergo wherefore cs tho sith bt
+number	do one two three five four six ten million seven eight hundred thousand nine dick zero twenty billion fifty twelve thirty fifteen eleven forty tan pimp sixteen infinite thirteen eighteen fourteen sixty yan seventeen yin nineteen eighty seventy ninety lakh forty-five seventy-five fife tether billiard gro forty-eight forty-two fifty-five sixty-five forty-seven seventy-two forty-three forty-four forty-nine ninety-five fifty-two forty-six
+interjection	can oh well yeah see good yes time okay look would really man say hey way please sorry sure help uh wait night great done hello nice thanks bad understand hear hi hell morning boy actually huh shit heard fuck brother bring ah um later exactly check dear quite word story week fire cut shot trust welcome wow power whoa bye front team line fact alright ha uncle red shoot hmm fast sweet rather bet quiet fall ooh absolutely dude law goodbye choice eh attention peace honor ball surprise afternoon bastard blow scene respect tough church sad mm-hmm mum mama pleasure green la holy shop mmm er yo aah ow yep shh bother crap action indeed pop shame beauty goddamn corner language bullshit speed hardly understood pardon copy aw nonsense honestly whoo ugh roger heads aye ho nuts draw joy based soft loose sugar silence nah good-bye gosh cheese mood goodness bless tears period pity depends hm mercy bang yellow victory piss heh honour gods result ahh boom motherfucker bags score amen charming negative bravo chat gee bow capital erm title bye-bye blast bars rip yup cave heck uh-oh standard fetch tune woo hail ouch cock yay na heavens blah farewell snap jeez oi unable rubbish bum objection marco hip flip boo fu uhh nut click dammit potato di oops bump bingo hut lo apologies ay geez darn uh-uh content ahem hon arse wee neat ew hiya gotcha ty argh aha bully hee hack sigh aww cough unh hint ha-ha bam gasp whew yea hallelujah howdy pad behold wig scissors dash ciao cope bugger doo dang bark poop zip agh gracious incoming mon sock hah hyah yah oui ra umm hooray whoops hike bollocks tidy alas sh uk pause psych oooh innit fax hum zoom duh condolences shhh psst gracias mwah broom wah congrats mamma sniff merci yum yuck oof affirmative shoo meow crickets phew poo polo nay chu pow preach bonjour ta-da bummer goddammit tsk woe sod loo hola quack ole woof oy bah der pineapple whoosh oh-oh hmmm posh fiddle blimey props hup hurrah moo hurray bulletin jinx poof ting golly err uhm tweet slay honk viva ave hai havoc alligator dum goody righty attaboy fudge showtime what-what dung yikes timber adios cling shite woah ratio breaker zap pfft hallo pooh ssh knickers flop yoo-hoo git voila hmph rite scramble haha rumble mush ee tally naw eww cor ahoy checkmate dibs encore whiff whee mahjong ramen adieu sob vale uno moya sha yeh yahoo wham geronimo clang sook gah eureka salaam shalom viola aargh cheerio a-ha biff barf foo damnation hyuk namaste tut rah sup pew damnit rog gulp urgh oww nooo ditto oop lol shucks okey wacko goddam nuggets ach sheesh righto godspeed tick-tock hem dag ta-ta thunk coo baa aagh mmhmm dun banzai wakey yippee scat twit sos sayonara goddamnit nani yee-haw hoi horseshit zing hasta bok hahaha yuk lookit okey-dokey grrr alrighty aye-aye ooooh presto har vroom nuh-uh oink grr tada abracadabra mhm meh boing chit hep bla chop-chop ur arf gangway doh tata nix kudos crikey whoopee swish eep caw hummer chrissake hellfire attagirl dei holla fie drat begone nom tripe yow noo knock-knock brava humbug kaboom tush crud diddle eee salve mew gesundheit hone giddyup jeepers goodie drumroll och nyet plop arrivederci whup tch affirm nee scoreboard wassup blam peek-a-boo nyah humph handbags num nuh za uhuh aaagh allo eugh huzzah ungh ehm capisce excelsior heave-ho zoinks arr chrissakes phooey purr right-o yessir hoy basta opa omo giddap ack touche applesauce pah huh-uh yeow yadda tra pff deuces lulla salam ten-four sssh peekaboo woohoo tio ta-ra ick wilco motherfuck haa cowabunga cheep ribbit hosanna toodle-oo alleluia bleh prithee giddyap cripes hehe hocus-pocus whassup damme newsflash heyday jeet excusez-moi booyah ticktock fook blech ock ook toodles arigato bullseye glug eurgh ahm gg shazam cringe caramba hullo ope oho oki hee-hee uhhuh bruh cha-ching mk whoopsie mhmm mahalo tarnation laters augh hee-haw brrr eek ta-dah diddly pish okey-doke heigh-ho achoo shish katsu chock yeesh cock-a-doodle-doo hic rawr nosh whoah hoh brr whatevs jinkies sus aight nini waa
+particle	know stay ass uh-huh nope steady quote cha nia lor sia lar mah mou unquote liao ess leh lah
+contraction	am wanna kinda gimme bin oughta tis whatcha lotta gon sorta gunner lemme atta theres ru woulda taint ima alla methinks whaddya getcha int ul ight issa dass tint oughtta
 article	the a an
 #meanings
 un-	not, or the reverse
@@ -42951,7 +43285,7 @@ du-	two
 ^funer	burying the dead
 ^fragr	a sweet smell
 ^sorcer	magic
-^vir	poison, or a virus
+^vir	man, or poison
 ^phenomen	something seen
 ^prud	wise, or careful
 ^nom	a law, or a way of managing
@@ -43219,7 +43553,7 @@ du-	two
 ^quadri	four
 ^poly	many
 ^multi	many
-^pan	all
+^pan	all, or bread (company)
 ^mini	small
 ^neo	new
 ^an	to, or without
@@ -43270,7 +43604,7 @@ du-	two
 ^cite	to call
 ^lapse	to slip
 ^prove	good, or useful
-^mend	a fault
+^mend	entrust (recommend), or a fault (amend)
 ^late	carried
 ^close	to shut
 ^tense	stretched
@@ -43310,7 +43644,7 @@ du-	two
 ^fant	speak
 ^fense	strike
 ^fess	admit, speak
-^fest	swarm, attack
+^fest	joyful, or swarm
 ^fic	make, do
 ^fice	make, do
 ^ficult	easy to do
@@ -43409,78 +43743,566 @@ du-	two
 ^complish	fulfil
 ^cent	sing
 ^cost	side, rib
+to-	at, towards
+-st	older ending, as in against
+^ser	heavy, or a row
+^speci	kind, look
+^poss	be able
+^cret	set apart
+^ag	do, drive
+^stem	stand
+^nat	be born
+^peri	try
+^pati	suffer, bear
+-ior	more, compared with another
+^twi	two
+^ce	times
+^cape	cloak
+^sil	be quiet
+^gin	start
+^emy	friend
+^dit	give, put
+^stroy	build
+^gine	born talent
+^est	is
+^anim	breath, life
+^beau	beautiful
+^leg	law, choose or read
+^mon	shared
+^langu	tongue
+^yond	there, further
+pur-	forward, for
+^ample	take
+^main	stay
+^jeal	eager
+^tot	all
+^medic	heal
+^vers	turn
+-mony	state or result
+-ury	group or state
+^sen	old
+^peat	seek
+^lici	tempt
+^torn	turn
+^fair	do
+^fit	do, make
+^vant	before
+^sper	hope
+^sire	long for
+-edy	song, play
+^cap	hold, take
+^curi	care
+^trag	goat
+^jun	young
+^materi	stuff, wood
+^lief	light, or trust
+^pass	suffer, feel
+-ies	set or row
+^ambul	walk
+^spite	look down
+^gorge	throat
+^cult	grow, tend
+^com	feast
+^sode	coming in
+^libr	book
+^curr	run
+^vance	before
+^muse	the Muses
+^mob	move
+^cere	rite
+^gree	step
+^erc	keep busy
+^mot	move
+^sponse	promise
+^hod	way
+bene-	good, well
+^put	think
+^anni	year
+^reg	rule, king
+^territ	land
+^dise	wall
+^nov	new
+^veal	cover
+^solute	loosen
+^helico	spiral
+^furnit	equip
+^mut	change
+^norm	rule
+^testi	witness
+^chieve	head, finish
+^surd	deaf
+^velop	wrap
+^velope	wrap
+^gister	carry, record
+^vulner	wound
+^docu	teach
+^termine	end, limit
+^cip	take
+^frag	break
+^rit	custom
+^gradu	step
+^grad	step
+^genu	born
+^trem	shake
+^clare	clear
+cata-	down, against
+^val	strong, or farewell
+^dom	house
+^bel	war
+^establ	firm
+^medi	middle
+^stru	build
+^ceipt	take
+^manu	hand
+^mani	hand
+^cruc	cross
+^gard	watch
+^host	enemy
+^spair	hope
+^parlia	talk
+^archi	first, chief
+^barrass	bar
+^mat	moving, willing
+^cinct	belt, bind
+^ess	be
+^inter	within
+^parti	part
+^part	part
+^fin	end
+^mens	measure
+^min	stand out, or small
+^leth	death
+^phet	speak
+^phec	speak
+^phes	speak
+^plice	fold
+^sylum	right of seizure
+^carni	meat
+^not	know
+^publ	people
+^dote	give
+^creet	separate
+^feit	make
+^hide	horror
+^sol	alone, or used to
+^stit	stand
+^ration	reason
+^prot	first
+^ile	wander
+^trieve	find
+^van	empty
+^nuis	harm
+^lieve	lighten
+^allel	one another
+^spise	look at
+^lete	wipe out
+^edi	listen
+^cruit	grow
+^dynam	power
+^naiss	be born, know
+^quis	seek
+^pul	full
+^tor	twist
+^humili	low, ground
+^vint	wine
+^cardi	heart
+^morse	bite
+^calypse	cover
+^ort	rise, be born
+^strophe	turn
+^luci	light
+^luc	light
+bis-	twice
+^cuit	cooked
+^caps	box
+^cest	go
+^text	weave
+^vacc	cow
+^li	bind
+^monu	remind
+^lyze	loosen
+^lyst	loosen
+^lyt	loosen
+^prent	learn, grasp
+^virtu	worth, strength
+^tuit	watch, guard
+^miner	mine
+^facul	able
+^it	go
+^serp	creep
+^betes	go through
+^medy	heal
+^dur	hard, last
+^luct	struggle
+^statist	state
+^sidue	settle
+^agger	pile up
+^crit	judge
+^tingu	prick, mark
+^frequ	crowded
+^chief	end, head
+^poster	after
+^volt	turn, roll
+^infer	below
+^vertic	top, turning point
+^cub	lie down
+^formid	fear
+^post	place
+^site	food
+^mun	share, duty
+^cree	decide
+^cav	hollow
+^rur	country
+^joice	joy
+^ton	thunder, or tension
+^pret	go between
+^byss	bottom
+^celest	sky
+^dex	point out
+^fert	bear
+^duc	lead
+^ced	go
+^cay	fall
+^lat	carry, wide or hidden
+^later	side
+^liter	letter
+^punct	point, prick
+^punctu	point
+^fam	hunger
+^lic	leave behind
+^angu	narrow
+^scene	filth
+^ceit	take
+^lustr	light up
+^eem	buy
+^arti	skill
+^fact	made
+^fut	pour out
+^lig	choose, or tie
+^vote	promise
+^seg	cut
+^ent	be
+^linqu	leave
+^vect	carry
+^frain	bridle
+^ster	barren
+^alit	grow
+^marit	husband
+^cense	burn
+^ten	hold
+^hance	high
+^insul	island
+^flour	flower
+^ali	feed
+^exter	outside
+^anter	before
+^ulter	beyond
+^vali	strong
+^ed	eat
+^pat	suffer, feel
+^lime	threshold
+^vour	swallow
+^tribut	give, pay
+^culin	kitchen
+^state	stand
+^frict	rub
+^caust	burnt
+^preneur	taker
+^parat	make ready
+^atroc	cruel
+^solete	be used to
+^leuk	white
+^pud	shame
+^moder	limit
+^rid	laugh
+^geno	race, kind
+^ert	join, or skill
+^prive	single, own
+^doctr	teach
+^fanat	temple
+^ludicr	game
+^rept	crawl
+^traught	pulled
+^medit	think over
+^sens	feel
+^trigue	tangle
+^fisc	treasury
+^deavor	duty
+^deavour	duty
+^secut	follow
+^rod	gnaw
+^cre	separate, believe
+^meticul	fear
+^pulmon	lung
+^templ	temple
+^spicu	look
+^jac	lie, throw
+^via	road
+^tang	touch
+^vout	promise
+^nurt	feed
+^ept	fit
+^tric	tangle
+^hes	stick
+^duit	lead
+^robor	strength
+^elast	drive
+^dorse	back
+^sept	rot, or a partition (transept)
+^seps	rot
+^meno	month
+^phan	show
+^partum	birth
+^mortem	death
+^bellum	war
+^und	wave
+^alges	pain
+^gnos	know
+^amor	love
+^orex	appetite
+^aesthes	feeling
+^em	blood
+^thanas	death
+^calypt	covered
+^stom	mouth
+^lept	seize
+^leps	seize
+^phylax	guard
+^phylact	guard
+^apt	join
+^apse	join
+^stringe	pull tight
+^aud	hear
+^cred	believe
+^mort	death
+^nav	ship
+^fat	spoken, destined
+^jov	Jupiter
+^cordi	heart
+^vig	lively
+^vot	promise
+^just	right
+^fac	do
+^doc	teach
+^puer	boy
+^term	end
+^plur	more
+^prim	first
+^lament	wail
+^ard	burn
+^emul	rival
+^opul	wealth
+^remn	remain
+^foli	leaf
+^nigr	black
+^ocul	eye
+^vast	empty
+^vari	differing
+^gurgit	throat
+^crastin	tomorrow
+^verber	whip
+^dol	pain
+^quit	free
+^err	wander
+^sphyx	pulse
+^tenuse	stretch
+^cerpt	pluck
+^trive	find
+^son	sound
+^pudi	shame
+^petr	carry out
+^veil	watch
+^plet	fill
+^bust	burn
+^furi	rage
+^nomer	name
+^cave	hollow
+^qui	rest
+^cidu	fall
+^strate	spread
+^gru	agree
+^crue	grow
+^empt	buy, take
+^strue	build
+^fec	waste
+^quaint	know
+^stetr	midwife
+^lev	light
+^levi	light
+^agit	drive
+^vere	respect
+^omin	a sign of the future
+^plish	fill, complete
+^gnit	know
+^gnize	know
+^theli	tissue lining
+^thelio	tissue lining
+^equ	equal
+^olesc	grow
+^ren	kidney
+^lab	take
+^gu	drive, lead
+^cendiar	burn
+^plec	strike
+^trit	rub
+^agul	drive together
+^tag	touch
+^sicc	dry
+^viron	a circle
+^miscu	mix
+^pag	fasten, plant
+^pare	make ready
+^theos	god
+^par	appear
+^pell	call
+^pendic	hang
+^sidu	sit
+^ptote	falling
+^munic	share
+^still	drip
+^ficac	do
+^carpo	wrist
+^thalamo	the thalamus, a part of the brain
+^iti	go
+^git	drive, turn over in the mind
+^miser	wretched
+^cile	bring together
+^coct	cook
+^flagr	burn
+^tigu	touch
+^ting	touch
+^desmo	a band, a ligament
+^muls	milk
+^cad	fall
+^lir	a furrow, a track
+^pil	hair
+^stich	a line of verse
+^man	stay (permanent), hand (emancipate), or flow (emanate)
+^nunci	announce
+^hemer	day
+^vapo	steam
+^cresc	grow
+^ecr	sacred
+^ig	drive, act
+^oner	a burden
+^orc	an oath
+^pi	make amends
+^vag	wander
+^chro	time
+^petu	seek, go towards
+^spic	look
+^piti	seek
+^pugn	fight
+^candesc	glow
+^cant	sing
+^ebri	drunk
+^or	speak, pray
+^grate	thankful, pleasing
+^volute	roll
+^sili	leap
+^rig	water
+^tars	the ankle bones
+^tarso	the ankle bones
+^mult	many
+^livi	smooth over
+^stin	stand
+^cipito	head
+^cipit	head
+^coc	cook, ripen
+^flig	strike
+^tuber	a swelling
+^calcitr	kick
+^splend	shine
+^tic	be silent
+^apto	join
+^ol	grow (abolish), or smell (redolent)
+^bryo	swell, grow
+^aza	nitrogen
+^fili	a son or daughter
+^terran	earth, ground
+^lapid	stone
+^demi	people
+^wi	wireless, cut short
+^fi	fidelity (hi-fi) or fiction (sci-fi), cut short
 #prefixes
 co-
 in-
 re-
 ad-
-un-
 ex-
-dis-
 de-
+un-
+dis-
 pro-
+a-
 sub-
 pre-
-a-
 en-
 ob-
-over-
-per-
 inter-
-out-
+per-
+be-
+over-
 trans-
+ab-
+out-
+under-
+se-
+syn-
 up-
 super-
-under-
-mis-
 sur-
-syn-
-fore-
-ab-
-tele-
+mis-
 dia-
-se-
+for-
+fore-
+tele-
+para-
+tri-
+apo-
+auto-
 micro-
 hypo-
 mono-
-be-
+uni-
 down-
 bi-
+ana-
 with-
-uni-
 mid-
+epi-
+cata-
+step-
+ante-
+to-
 non-
-auto-
-tri-
+pur-
+peri-
+extra-
+anti-
 meta-
 post-
-step-
-extra-
-by-
-mal-
 di-
-para-
+mal-
+bene-
+multi-
+by-
 eu-
-anti-
 intro-
-apo-
 e-
-peri-
-epi-
+proto-
 circum-
 ultra-
 arch-
 infra-
-multi-
 contra-
 poly-
-for-
 dys-
 al-
-ana-
 penta-
+bis-
 octo-
-proto-
+counter-
 du-
 hemi-
 milli-
@@ -43494,135 +44316,147 @@ homo-
 centi-
 #suffixes
 -er
--ly
 -y
 -ion
+-ly
 -al
 -ate
 -ic
--ive
 -ity
+-ive
 -able
 -or
 -ment
--ful
 -ent
--less
+-ful
 -ous
--ist
--ation
 -ant
+-ation
 -ance
+-less
+-ist
 -ary
+-ure
+-ence
 -ness
 -en
--ar
--ence
--ure
--ious
--ize
--age
--ible
--ism
--ify
--ory
--ian
 -ty
+-th
+-ar
+-ible
+-le
+-ious
+-age
+-ize
+-ine
+-ish
+-ism
+-ory
+-ify
 -ery
+-ian
+-ile
 -ite
 -ship
 -tion
 -ess
--ish
 -ise
+-ward
 -us
 -on
--o
--hood
--th
 -ial
--ics
--ine
--ee
--ever
+-ior
+-o
 -some
--an
+-hood
+-ry
+-ics
+-cy
+-ee
+-eous
+-ice
+-ual
 -acy
 -itude
+-ia
+-ever
+-tic
+-an
 -man
 -at-
--eous
--ward
 -o-
--ia
 -self
--ice
+-ety
 -teen
 -ancy
--ry
--in-law
 -ster
 -it
--cy
--ern
--ative
--sis
--dom
--tic
--ety
--ition
--wards
--ical
--id
--aire
+-in-law
 -et
--uous
--selves
+-ition
 -ey
+-um
+-ern
+-ical
+-ative
+-ac
+-sis
+-ide
+-dom
+-etic
+-mony
+-wards
+-ard
+-id
 -oid
+-aire
+-uous
+-i-
+-itis
+-selves
+-edy
 -let
 -ot
--i-
+-in
 -osis
 -wise
+-ies
 -ette
--etic
+-ency
 -eer
 -sion
 -cha
 -ware
 -ade
--le
--ile
+-ule
 -mate
--ide
+-most
+-fy
+-ane
 -ass
 -atic
+-ose
 -head
 -crat
--ual
+-st
+-ury
 -end
 -our
 -ock
 -ways
 -craft
 -borne
--um
+-otic
 -ally
--most
 -ier
 -side
--ule
--ard
 -burger
 -icity
 -atory
--in
+-esque
 -istic
 -graphy
--ency
 -cracy
--itis
 -ome
 -one
 -proof
@@ -43630,7 +44464,6 @@ centi-
 -ina
 -ectomy
 -oma
--ac
 -n
 -i
 -off
@@ -43638,241 +44471,338 @@ centi-
 ^log
 ^spect
 ^fer
-^sist
 ^rect
-^tain
+^sist
 ^pose
-^mit
 ^dict
-^fect
-^tend
-^port
-^ject
+^mit
+^tain
 ^cess
-^cept
-^struct
-^serve
-^verse
-^vent
 ^lect
-^duct
+^port
+^fect
+^ject
+^vent
+^tend
+^cept
+^sent
+^serve
+^struct
+^nat
+^verse
+^tect
 ^sci
+^duct
+^rupt
 ^tract
 ^vert
-^rupt
-^tect
+^dit
 ^gress
 ^ply
 ^quire
 ^pend
 ^stitute
 ^fine
-^sent
 ^late
 ^fess
+^cide
 ^duce
 ^ceive
+^vise
+^fice
 ^side
-^cide
+^cid
 ^loc
+^leg
 ^sume
 ^vide
 ^volve
 ^electr
 ^secute
-^vise
+^speci
 ^stinct
 ^vis
+^lig
 ^nounce
+^ment
 ^equi
+^sta
+^tent
+^clude
+^plic
 ^terr
 ^sider
 ^mand
 ^mune
 ^pense
 ^pete
+^sert
 ^sign
-^tent
-^clude
+^ceed
+^sequ
+^nov
 ^vade
+^mise
+^cret
+^gener
 ^cord
+^vi
 ^tinue
 ^pute
+^miss
 ^pract
+^horr
 ^vive
 ^gest
+^cite
 ^fense
 ^sure
 ^myst
 ^sult
+^sper
 ^fuse
+^lev
+^pass
 ^fide
-^ceed
+^mote
+^cas
+^liber
 ^spire
+^ven
+^iti
 ^ped
+^cip
+^fic
 ^tribute
+^voc
 ^geo
 ^prehend
 ^prob
-^vi
+^ser
+^peri
+^pati
 ^memor
+^sponse
+^mon
 ^necess
 ^nect
 ^phys
+^vince
+^sen
+^cult
 ^ident
 ^scribe
 ^test
 ^stant
+^it
 ^vey
 ^tense
 ^spond
-^sequ
+^sess
+^crit
+^com
+^bol
+^mend
+^vest
 ^prove
-^ven
+^lude
 ^iatr
 ^dic
-^fic
-^voc
+^creet
 ^voke
+^min
 ^pel
 ^domin
-^plic
 ^claim
 ^cuse
+^pan
+^poss
 ^trol
+^solute
+^stem
 ^plete
-^cid
+^est
+^prise
+^ag
+^preci
+^anim
 ^cel
-^horr
+^sil
 ^venge
+^hod
+^part
 ^celebr
 ^pear
 ^popul
-^separ
+^pare
 ^sacro
-^incide
+^duc
+^mob
 ^therap
-^liber
-^bol
-^communic
+^fin
+^tort
+^fit
+^cise
+^velop
+^propri
+^munic
 ^mire
 ^tempor
-^vest
+^reg
 ^flict
+^gister
 ^journ
 ^corpor
 ^sono
 ^volunt
 ^philo
-^accur
 ^negoti
 ^psych
+^ess
 ^plore
 ^un
-^sess
 ^vict
 ^mechan
 ^solve
-^flect
+^regi
 ^crat
 ^urb
 ^migr
 ^gnose
 ^sect
-^lude
 ^calcul
 ^penetr
+^scend
+^cest
+^post
 ^plement
 ^vibr
-^mise
-^gener
-^prise
+^beau
+^vid
 ^ficult
-^preci
-^appar
+^par
+^rid
 ^sui
 ^cuss
-^cognize
+^gnize
 ^brilli
 ^foc
 ^surg
 ^theor
+^cent
 ^geni
 ^vite
 ^quest
 ^jur
+^liver
+^cap
+^curi
 ^rive
-^intellig
 ^plode
 ^simil
 ^proach
+^libr
 ^feder
 ^capit
 ^illion
 ^path
-^ment
-^cise
-^cas
+^qualit
+^feat
+^vir
+^mot
+^lief
+^trag
 ^crease
+^vere
 ^academ
 ^strateg
 ^turb
-^propri
+^ple
 ^anxi
 ^jure
 ^lysis
 ^delic
 ^bine
 ^eco
+^docu
 ^onym
 ^pliment
 ^demo
+^pet
 ^tire
+^bel
 ^econom
+^logue
+^trem
 ^intim
 ^grat
 ^proxim
+^mut
 ^limin
 ^cur
 ^hesit
 ^fict
 ^suade
-^relev
+^gard
+^ort
+^pens
+^frequ
 ^radic
+^archi
+^semble
+^parti
+^mens
+^arti
+^val
+^flect
 ^cupy
 ^hibit
+^humili
 ^herit
 ^caut
 ^hyster
 ^veget
 ^sanct
+^ration
 ^veri
 ^flor
 ^pharma
 ^trude
+^mani
+^pul
+^fant
 ^hydro
 ^phor
 ^optim
+^tuit
+^ign
 ^tach
+^pret
+^medit
 ^script
 ^irrit
-^scend
-^tort
 ^thermo
+^fert
 ^thetic
+^luct
 ^hale
+^ton
+^edi
 ^sorcer
 ^close
 ^simul
 ^mod
+^tingu
+^sol
 ^gymn
 ^hypn
 ^spir
 ^holo
 ^bapt
 ^flate
+^dox
 ^celer
-^mend
+^carn
 ^stell
 ^archaeo
 ^fidel
@@ -43881,260 +44811,163 @@ centi-
 ^aristo
 ^here
 ^anthropo
-^pan
 ^picto
+^tot
 ^tact
+^gin
+^stroy
+^twi
 ^energ
 ^pregn
+^gine
 ^majest
 ^milit
-^apolog
 ^vice
+^ample
 ^crimin
+^main
+^jeal
+^medic
+^peat
 ^ledge
 ^gust
+^vant
+^sire
+^jun
 ^techno
-^vince
 ^pert
 ^neg
+^curr
+^tail
 ^aster
-^suspic
+^vance
+^spic
 ^charit
 ^nucleo
-^feat
-^relig
-^vir
-^environ
+^vers
+^cere
+^plast
+^erc
+^stat
+^viron
 ^plex
+^territ
 ^atmo
-^rever
 ^merce
+^norm
+^fac
+^super
 ^ultim
 ^plaint
-^mote
-^perman
+^chieve
+^man
 ^fere
+^vulner
 ^posit
+^ops
+^termine
 ^ore
+^altern
+^stru
+^gradu
+^genu
 ^cracy
-^compan
-^logue
+^clare
+^establ
 ^allerg
+^sort
 ^pon
 ^rog
+^manu
 ^pound
 ^ann
 ^gratul
+^frag
+^host
 ^gram
 ^quer
+^parlia
+^barrass
 ^legitim
 ^senti
 ^dure
+^mat
 ^rase
 ^orchestr
 ^evitable
-^semble
-^complish
+^plish
 ^volcan
+^publ
 ^naut
 ^pand
 ^frig
+^virtu
 ^phenomen
 ^caval
 ^saur
 ^bacteri
 ^found
+^fuge
+^prot
+^grad
 ^fract
 ^authent
-^miss
-^pens
+^trieve
+^lieve
+^spise
+^cruit
+^vote
 ^vene
 ^pred
 ^femin
 ^cline
-^fant
 ^gen
+^strophe
 ^fasc
 ^sole
+^empt
 ^mense
 ^thes
 ^voy
-^contag
-^vid
+^tag
+^li
+^monu
 ^scent
 ^crite
 ^spontane
+^miner
+^later
 ^lide
 ^specul
 ^ploit
 ^semin
-^ign
+^betes
+^pent
+^sidue
 ^tinct
-^cite
+^agger
+^trigue
 ^phon
+^chief
 ^greg
 ^versy
 ^dulge
 ^ballist
 ^fragr
-^sert
+^via
+^volt
+^feit
+^naiss
+^text
+^ced
 ^simultane
 ^agri
-^regi
-^haust
-^tyran
-^adequ
-^deleg
-^arch
-^crypt
-^delir
-^barbar
-^imit
-^oblivi
-^silic
-^ideo
-^ov
-^neuro
-^exorc
-^turbul
-^concile
-^infern
-^dox
-^carn
-^nostalg
-^suffici
-^stimul
-^nutri
-^choreo
-^plicit
-^prodig
-^aes
-^sulph
-^junct
-^phobe
-^audac
-^lign
-^cens
-^heres
-^nihil
-^chlor
-^loqu
-^pire
-^lumin
-^amput
-^rest
-^plause
-^portune
-^vorce
-^funer
-^cern
-^solut
-^guarant
-^qualit
-^sault
-^cent
-^cert
-^plain
-^homi
-^league
-^magnific
-^dign
-^nom
-^liqu
-^altern
-^pet
-^formul
-^crete
-^illus
-^hilar
-^capacit
-^innoc
-^pover
-^melod
-^scape
-^harmon
-^drome
-^exo
-^astro
-^magister
-^gon
-^numer
-^vincible
-^monast
-^juven
-^alti
-^propag
-^sta
-^pone
-^mence
-^demic
-^anatom
-^chron
-^demn
-^gred
-^typo
-^tard
-^promin
-^immin
-^fratern
-^ceal
-^noia
-^trast
-^incid
-^sorb
-^anomal
-^melanchol
-^spectr
-^aer
-^quadr
-^veloc
-^plaud
+^stit
 ^fici
-^adulter
-^quant
-^cyan
-^electro
-^scure
-^fice
-^coron
-^nitro
-^metro
-^polis
-^abdomin
-^mascul
-^coloss
-^ethn
-^lige
-^feroc
-^utero
-^penit
-^unanim
-^notar
-^ops
-^calc
-^sperse
-^ptom
-^horo
-^judic
-^pecc
-^magn
-^prud
-^nebul
-^somn
-^esthesia
-^meteo
-^genit
-^perpetu
-^summar
-^avi
-^phasis
-^chrono
-^tox
-^pedo
-^phile
-^acoust
-^hom
-^aero
+^haust
+^petr
+^rrhea
+^lyst
 #rude
 AF
 AFU

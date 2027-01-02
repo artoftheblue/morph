@@ -657,7 +657,7 @@ du-|two
 ^funer|burying the dead
 ^fragr|a sweet smell
 ^sorcer|magic
-^vir|poison, or a virus
+^vir|man, or poison
 ^phenomen|something seen
 ^prud|wise, or careful
 ^nom|a law, or a way of managing
@@ -925,7 +925,7 @@ du-|two
 ^quadri|four
 ^poly|many
 ^multi|many
-^pan|all
+^pan|all, or bread (company)
 ^mini|small
 ^neo|new
 ^an|to, or without
@@ -976,7 +976,7 @@ du-|two
 ^cite|to call
 ^lapse|to slip
 ^prove|good, or useful
-^mend|a fault
+^mend|entrust (recommend), or a fault (amend)
 ^late|carried
 ^close|to shut
 ^tense|stretched
@@ -1016,7 +1016,7 @@ du-|two
 ^fant|speak
 ^fense|strike
 ^fess|admit, speak
-^fest|swarm, attack
+^fest|joyful, or swarm
 ^fic|make, do
 ^fice|make, do
 ^ficult|easy to do
@@ -1115,3 +1115,484 @@ du-|two
 ^complish|fulfil
 ^cent|sing
 ^cost|side, rib
+to-|at, towards
+-st|older ending, as in against
+^ser|heavy, or a row
+^speci|kind, look
+^poss|be able
+^cret|set apart
+^ag|do, drive
+^stem|stand
+^nat|be born
+^peri|try
+^pati|suffer, bear
+-ior|more, compared with another
+^twi|two
+^ce|times
+^cape|cloak
+^sil|be quiet
+^gin|start
+^emy|friend
+^dit|give, put
+^stroy|build
+^gine|born talent
+^est|is
+^anim|breath, life
+^beau|beautiful
+^leg|law, choose or read
+^mon|shared
+^langu|tongue
+^yond|there, further
+pur-|forward, for
+^ample|take
+^main|stay
+^jeal|eager
+^tot|all
+^medic|heal
+^vers|turn
+-mony|state or result
+-ury|group or state
+^sen|old
+^peat|seek
+^lici|tempt
+^torn|turn
+^fair|do
+^fit|do, make
+^vant|before
+^sper|hope
+^sire|long for
+-edy|song, play
+^cap|hold, take
+^curi|care
+^trag|goat
+^jun|young
+^materi|stuff, wood
+^lief|light, or trust
+^pass|suffer, feel
+-ies|set or row
+^ambul|walk
+^spite|look down
+^gorge|throat
+^cult|grow, tend
+^com|feast
+^sode|coming in
+^libr|book
+^curr|run
+^vance|before
+^muse|the Muses
+^mob|move
+^cere|rite
+^gree|step
+^erc|keep busy
+^mot|move
+^sponse|promise
+^hod|way
+bene-|good, well
+^put|think
+^anni|year
+^reg|rule, king
+^territ|land
+^dise|wall
+^nov|new
+^veal|cover
+^solute|loosen
+^helico|spiral
+^furnit|equip
+^mut|change
+^norm|rule
+^testi|witness
+^chieve|head, finish
+^surd|deaf
+^velop|wrap
+^velope|wrap
+^gister|carry, record
+^vulner|wound
+^docu|teach
+^termine|end, limit
+^cip|take
+^frag|break
+^rit|custom
+^gradu|step
+^grad|step
+^genu|born
+^trem|shake
+^clare|clear
+cata-|down, against
+^val|strong, or farewell
+^dom|house
+^bel|war
+^establ|firm
+^medi|middle
+^stru|build
+^ceipt|take
+^manu|hand
+^mani|hand
+^cruc|cross
+^gard|watch
+^host|enemy
+^spair|hope
+^parlia|talk
+^archi|first, chief
+^barrass|bar
+^mat|moving, willing
+^cinct|belt, bind
+^ess|be
+^inter|within
+^parti|part
+^part|part
+^fin|end
+^mens|measure
+^min|stand out, or small
+^leth|death
+^phet|speak
+^phec|speak
+^phes|speak
+^plice|fold
+^sylum|right of seizure
+^carni|meat
+^not|know
+^publ|people
+^dote|give
+^creet|separate
+^feit|make
+^hide|horror
+^sol|alone, or used to
+^stit|stand
+^ration|reason
+^prot|first
+^ile|wander
+^trieve|find
+^van|empty
+^nuis|harm
+^lieve|lighten
+^allel|one another
+^spise|look at
+^lete|wipe out
+^edi|listen
+^cruit|grow
+^dynam|power
+^naiss|be born, know
+^quis|seek
+^pul|full
+^tor|twist
+^humili|low, ground
+^vint|wine
+^cardi|heart
+^morse|bite
+^calypse|cover
+^ort|rise, be born
+^strophe|turn
+^luci|light
+^luc|light
+bis-|twice
+^cuit|cooked
+^caps|box
+^cest|go
+^text|weave
+^vacc|cow
+^li|bind
+^monu|remind
+^lyze|loosen
+^lyst|loosen
+^lyt|loosen
+^prent|learn, grasp
+^virtu|worth, strength
+^tuit|watch, guard
+^miner|mine
+^facul|able
+^it|go
+^serp|creep
+^betes|go through
+^medy|heal
+^dur|hard, last
+^luct|struggle
+^statist|state
+^sidue|settle
+^agger|pile up
+^crit|judge
+^tingu|prick, mark
+^frequ|crowded
+^chief|end, head
+^poster|after
+^volt|turn, roll
+^infer|below
+^vertic|top, turning point
+^cub|lie down
+^formid|fear
+^post|place
+^site|food
+^mun|share, duty
+^cree|decide
+^cav|hollow
+^rur|country
+^joice|joy
+^ton|thunder, or tension
+^pret|go between
+^byss|bottom
+^celest|sky
+^dex|point out
+^fert|bear
+^duc|lead
+^ced|go
+^cay|fall
+^lat|carry, wide or hidden
+^later|side
+^liter|letter
+^punct|point, prick
+^punctu|point
+^fam|hunger
+^lic|leave behind
+^angu|narrow
+^scene|filth
+^ceit|take
+^lustr|light up
+^eem|buy
+^arti|skill
+^fact|made
+^fut|pour out
+^lig|choose, or tie
+^vote|promise
+^seg|cut
+^ent|be
+^linqu|leave
+^vect|carry
+^frain|bridle
+^ster|barren
+^alit|grow
+^marit|husband
+^cense|burn
+^ten|hold
+^hance|high
+^insul|island
+^flour|flower
+^ali|feed
+^exter|outside
+^anter|before
+^ulter|beyond
+^vali|strong
+^ed|eat
+^pat|suffer, feel
+^lime|threshold
+^vour|swallow
+^tribut|give, pay
+^culin|kitchen
+^state|stand
+^frict|rub
+^caust|burnt
+^preneur|taker
+^parat|make ready
+^atroc|cruel
+^solete|be used to
+^leuk|white
+^pud|shame
+^moder|limit
+^rid|laugh
+^geno|race, kind
+^ert|join, or skill
+^prive|single, own
+^doctr|teach
+^fanat|temple
+^ludicr|game
+^rept|crawl
+^traught|pulled
+^medit|think over
+^sens|feel
+^trigue|tangle
+^fisc|treasury
+^deavor|duty
+^deavour|duty
+^secut|follow
+^rod|gnaw
+^cre|separate, believe
+^meticul|fear
+^pulmon|lung
+^templ|temple
+^spicu|look
+^jac|lie, throw
+^via|road
+^tang|touch
+^vout|promise
+^nurt|feed
+^ept|fit
+^tric|tangle
+^hes|stick
+^duit|lead
+^robor|strength
+^elast|drive
+^dorse|back
+^sept|rot, or a partition (transept)
+^seps|rot
+^meno|month
+^phan|show
+^partum|birth
+^mortem|death
+^bellum|war
+^und|wave
+^alges|pain
+^gnos|know
+^amor|love
+^orex|appetite
+^aesthes|feeling
+^em|blood
+^thanas|death
+^calypt|covered
+^stom|mouth
+^lept|seize
+^leps|seize
+^phylax|guard
+^phylact|guard
+^apt|join
+^apse|join
+^stringe|pull tight
+^aud|hear
+^cred|believe
+^mort|death
+^nav|ship
+^fat|spoken, destined
+^jov|Jupiter
+^cordi|heart
+^vig|lively
+^vot|promise
+^just|right
+^fac|do
+^doc|teach
+^puer|boy
+^term|end
+^plur|more
+^prim|first
+^lament|wail
+^ard|burn
+^emul|rival
+^opul|wealth
+^remn|remain
+^foli|leaf
+^nigr|black
+^ocul|eye
+^vast|empty
+^vari|differing
+^gurgit|throat
+^crastin|tomorrow
+^verber|whip
+^dol|pain
+^quit|free
+^err|wander
+^sphyx|pulse
+^tenuse|stretch
+^cerpt|pluck
+^trive|find
+^son|sound
+^pudi|shame
+^petr|carry out
+^veil|watch
+^plet|fill
+^bust|burn
+^furi|rage
+^nomer|name
+^cave|hollow
+^qui|rest
+^cidu|fall
+^strate|spread
+^gru|agree
+^crue|grow
+^empt|buy, take
+^strue|build
+^fec|waste
+^quaint|know
+^stetr|midwife
+^lev|light
+^levi|light
+^agit|drive
+^vere|respect
+^omin|a sign of the future
+^plish|fill, complete
+^gnit|know
+^gnize|know
+^theli|tissue lining
+^thelio|tissue lining
+^equ|equal
+^olesc|grow
+^ren|kidney
+^lab|take
+^gu|drive, lead
+^cendiar|burn
+^plec|strike
+^trit|rub
+^agul|drive together
+^tag|touch
+^sicc|dry
+^viron|a circle
+^miscu|mix
+^pag|fasten, plant
+^pare|make ready
+^theos|god
+^par|appear
+^pell|call
+^pendic|hang
+^sidu|sit
+^ptote|falling
+^munic|share
+^still|drip
+^ficac|do
+^carpo|wrist
+^thalamo|the thalamus, a part of the brain
+^iti|go
+^git|drive, turn over in the mind
+^miser|wretched
+^cile|bring together
+^coct|cook
+^flagr|burn
+^tigu|touch
+^ting|touch
+^desmo|a band, a ligament
+^muls|milk
+^cad|fall
+^lir|a furrow, a track
+^pil|hair
+^stich|a line of verse
+^man|stay (permanent), hand (emancipate), or flow (emanate)
+^nunci|announce
+^hemer|day
+^vapo|steam
+^cresc|grow
+^ecr|sacred
+^ig|drive, act
+^oner|a burden
+^orc|an oath
+^pi|make amends
+^vag|wander
+^chro|time
+^petu|seek, go towards
+^spic|look
+^piti|seek
+^pugn|fight
+^candesc|glow
+^cant|sing
+^ebri|drunk
+^or|speak, pray
+^grate|thankful, pleasing
+^volute|roll
+^sili|leap
+^rig|water
+^tars|the ankle bones
+^tarso|the ankle bones
+^mult|many
+^livi|smooth over
+^stin|stand
+^cipito|head
+^cipit|head
+^coc|cook, ripen
+^flig|strike
+^tuber|a swelling
+^calcitr|kick
+^splend|shine
+^tic|be silent
+^apto|join
+^ol|grow (abolish), or smell (redolent)
+^bryo|swell, grow
+^aza|nitrogen
+^fili|a son or daughter
+^terran|earth, ground
+^lapid|stone
+^demi|people
+^wi|wireless, cut short
+^fi|fidelity (hi-fi) or fiction (sci-fi), cut short
