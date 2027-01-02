@@ -1,4 +1,5 @@
 const Suggest = (() => {
+  const HIDDEN = new Set(["'s"]), offered = () => Object.keys(Morph.FORMS).filter((f) => !HIDDEN.has(f));
   const LABEL = { n: 'noun', v: 'verb', a: 'adjective', r: 'adverb', prefix: 'prefix', suffix: 'suffix', infix: 'link', root: 'root', form: 'ending', stem: 'part', unknown: 'unknown' };
   const WORDS = 'play break act help happy friend teach light work hand book house sun rain snow day night port form use care hope kind dark fresh real love know read write run walk cook drive build paint black blue high good great big small man child wife foot ball bed room door water fire air land sea ship school home heart head eye star moon'.split(' ');
   let common = [], sorted = [], indexed = false;
@@ -24,7 +25,7 @@ const Suggest = (() => {
     meanings = new Map(parts.meanings.map((l) => l.split('\t')));
     levels = new Map((parts.levels || []).flatMap((l, i) => l.split('\t')[1].split(' ').map((w) => [w.replace(/_/g, ' '), i])));
     old = new Set(parts.old);
-    tabs = { prefixes: parts.prefixes, roots: parts.roots, suffixes: parts.suffixes };
+    tabs = { prefixes: parts.prefixes, roots: parts.roots, suffixes: parts.suffixes.filter((p) => !HIDDEN.has((p.t || p).slice(1))) };
   }
 
   const open = () => { indexed = true; };
@@ -127,7 +128,7 @@ const Suggest = (() => {
     if (!back) ids.filter((id) => id.endsWith('-') && id[0] !== '-' && id.startsWith(core)).forEach((id) => add(Morph.piece(id)));
     if (!front && core.length > 1 || back) ids.filter((id) => id[0] === '-' && id.slice(1).startsWith(core)).forEach((id) => add(Morph.piece(id)));
     if (!front && !back) {
-      for (const f in Morph.FORMS) if (core.length > 2 && Morph.FORMS[f].label.includes(core)) add(Morph.formPiece(f));
+      for (const f of offered()) if (core.length > 2 && Morph.FORMS[f].label.includes(core)) add(Morph.formPiece(f));
       const words = completions(q, 200);
       words.slice(0, 12).forEach((w) => add(wordPiece(w)));
       if (core.length > 2) {
@@ -153,7 +154,7 @@ const Suggest = (() => {
     const endings = [], prefixes = [], suffixes = [], before = [], after = [], longer = [], names = new Set(), direct = new Set();
     if (p.k === 'word') {
       const other = [];
-      for (const f in Morph.FORMS) {
+      for (const f of offered()) {
         const q = Morph.formPiece(f), m = Morph.merge(p, q);
         if (!m || !m.form || names.has(q.t)) continue;
         names.add(q.t);
@@ -162,7 +163,8 @@ const Suggest = (() => {
       endings.push(...other);
     }
     if (p.k === 'form') for (const w of filtered() ? common.filter(permits) : common) before.push([0, () => { const q = wordPiece(w), m = q && !q.form && Morph.merge(q, p); return m && m.form ? q : null; }]);
-    for (const { side, rest, hits, soft } of Morph.partners(p, true).sort((a, b) => ('[]'.includes(a.side)) - ('[]'.includes(b.side)))) {
+    const mine = Morph.partners(p, true), known = new Set(mine.map((q) => q.side + q.rest)), more = p.form ? [] : Morph.twins(p).flatMap((who) => Morph.partners(who).filter((q) => !known.has(q.side + q.rest) && known.add(q.side + q.rest)).map((q) => ({ ...q, who })));
+    for (const { side, rest, hits, soft, who = p } of [...mine, ...more].sort((a, b) => ('[]'.includes(a.side)) - ('[]'.includes(b.side)))) {
       let best = null, least = Infinity;
       for (const [i, n] of hits) {
         const w = Morph.word(i), v = score(w);
@@ -170,8 +172,9 @@ const Suggest = (() => {
       }
       if (!best || mild && crude(rest)) continue;
       const atoms = rest.split(' '), first = atoms[0], last = atoms[atoms.length - 1];
+      if (atoms.some((id) => HIDDEN.has(id.slice(1)) && /^[+-]/.test(id))) continue;
       if (soft && side !== '>' && !(side === '<' && last.endsWith('-')) || first[0] === '+' && atoms.length > 1) continue;
-      const row = [least + (atoms.length > 1 ? 1e7 : 0), () => Morph.partner(side, rest, ...best)];
+      const row = [least + (atoms.length > 1 ? 1e7 : 0), () => { const q = Morph.partner(side, rest, ...best); return q && (side === '>' || side === '<') ? Morph.fitting(who, side === '<', q) : q; }];
       if (atoms.length < 2 && (side === '>' || side === '<')) direct.add(side + rest);
       if (side === ']' || side === '[') {
         if (direct.has((side === ']' ? '>' : '<') + rest)) continue;
@@ -207,11 +210,12 @@ const Suggest = (() => {
       const first = new Set(WORDS), plain = (w) => () => { const p = wordPiece(w); return p && !p.form && p.pos !== 'x' ? p : null; };
       return [...WORDS, ...common.slice(0, 6000).filter((w) => !first.has(w))].filter(permits).map(plain);
     }
-    if (name === 'endings') return [...new Map(Object.keys(Morph.FORMS).map(Morph.formPiece).reverse().map((p) => [p.t, p])).values()].reverse();
+    if (name === 'endings') return [...new Map(offered().map(Morph.formPiece).reverse().map((p) => [p.t, p])).values()].reverse();
     return (tabs[name] || []).map((id) => () => { const p = Morph.piece(id); return allows(p) ? p : null; });
   }
 
-  return { load, open, ready, allows, sieve, filtered, kind, search, fits, random, tab };
+  const rankOf = (w) => rank.has(w) ? rank.get(w) : derived.has(w) ? 2e5 + derived.get(w) : 1e6;
+  return { rankOf, permits, load, open, ready, allows, sieve, filtered, kind, search, fits, random, tab };
 })();
 
 if (typeof module !== 'undefined') module.exports = Suggest;

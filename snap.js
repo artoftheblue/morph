@@ -6,7 +6,8 @@ const Snap = (() => {
   const beside = (a, b) => across(a, b) >= down(a, b);
   const near = (a, b, far) => beside(a, b) ? across(a, b) < far && down(a, b) < -0.2 * Math.min(a.h, b.h) : down(a, b) < far * 0.5 && across(a, b) < -0.35 * Math.min(a.w, b.w);
   const pace = (a, b) => beside(a, b) ? across(a, b) : 1e4 + down(a, b);
-  const drawn = (c) => ({ x: c.x + (c.tx || 0), y: c.y + (c.ty || 0), w: c.w, h: c.h });
+  const span = (c) => c.look ? c.look.w : c.w;
+  const drawn = (c) => ({ x: c.x + (c.tx || 0), y: c.y + (c.ty || 0), w: span(c), h: c.h });
   const active = () => [...drags.values()].filter((d) => d.chip && !d.group && d.moved && d.chip.held && !d.over);
   const open = (d) => chips.filter((o) => o !== d.chip && !o.held && !o.join);
   let on = true, looked = null, grip = UNIT, pull = 0.4, lit = true;
@@ -17,9 +18,24 @@ const Snap = (() => {
     if (known && known.p === o.p && known.own === c.p) return known;
     const found = { p: o.p, own: c.p, left: Morph.merge(c.p, o.p, false), right: Morph.merge(o.p, c.p, false) };
     found.real = !!(found.left || found.right);
+    found.sides = [found.left && Suggest.allows(found.left) ? [c.p, o.p, found.left] : null, found.right && Suggest.allows(found.right) ? [o.p, c.p, found.right] : null].filter(Boolean).map((m) => Morph.seats(...m).first === c.p ? -1 : 1);
+    found.lean = found.sides.length && found.sides.every((s) => s === found.sides[0]) ? found.sides[0] : 0;
+    found.looks = [null, null];
     found.any = !!(found.left && Suggest.allows(found.left) || found.right && Suggest.allows(found.right));
     d.fits.set(o, found);
     return found;
+  }
+  function looks(d, o, p, left) {
+    const f = fits(d, o), n = left ? 0 : 1;
+    if (f.looks[n] && f.looks[n].p === p) return f.looks[n];
+    const [a, b] = Morph.guises(left ? d.chip.p : o.p, left ? o.p : d.chip.p, p);
+    return f.looks[n] = { p, held: left ? a : b, other: left ? b : a };
+  }
+  function wanted(d) {
+    if (d.match) return d.match;
+    if (!d.fits) return null;
+    const c = d.chip, close = open(d).filter((o) => d.fits.has(o) && d.fits.get(o).any).map((o) => ({ o, far: apart(c, o) })).filter((h) => h.far < REACH * 0.7).sort((p, q) => p.far - q.far)[0];
+    return close ? joined(d, close.o) : null;
   }
   function joined(d, o) {
     const f = fits(d, o), left = d.chip.x <= o.x;
@@ -66,19 +82,31 @@ const Snap = (() => {
       if (performance.now() > stop) break;
       if (!o.join) fits(hint, o);
     }
+    const veils = new Map();
+    for (const d of live) {
+      const w = wanted(d);
+      if (!w || !w.p || w.p.k !== 'word') continue;
+      const q = looks(d, w.o, w.p, w.left);
+      veils.set(d.chip, q.held);
+      veils.set(w.o, q.other);
+    }
+    for (const c of chips) if (veils.has(c) ? veils.get(c) !== c.veiled : c.veiled) veil(c, veils.get(c) || null);
     for (const d of live) {
       const now = d.match ? d.match.o : null;
       if (now && now !== d.docked) playSound('dock');
       d.docked = now;
       if (!now) continue;
       const c = d.chip, o = now, flat = beside(c, o), side = flat ? (c.x <= o.x ? -1 : 1) : 0, rise = flat ? 0 : c.y <= o.y ? -1 : 1, close = clamp(1 - apart(c, o) / Math.max(1, flat ? grip : grip * 0.5), 0, 1), hold = pull ** 0.8 * (0.8 + 0.18 * close), shake = still.matches ? 0 : UNIT * 0.06 * pull, tilt = UNIT * 0.16 * pull;
-      to.set(c, { x: (flat ? o.x + side * (o.w + c.w) / 2 - c.x : 0) * hold + (Math.random() - 0.5) * shake, y: (flat ? o.y - c.y : o.y + rise * (o.h + c.h) / 2 - c.y) * hold + (Math.random() - 0.5) * shake });
+      to.set(c, { x: (flat ? o.x + side * (span(o) + span(c)) / 2 - c.x : 0) * hold + (Math.random() - 0.5) * shake, y: (flat ? o.y - c.y : o.y + rise * (o.h + c.h) / 2 - c.y) * hold + (Math.random() - 0.5) * shake });
       to.set(o, { x: side * tilt + (Math.random() - 0.5) * shake, y: rise * tilt + (Math.random() - 0.5) * shake });
     }
     crackle(Math.max(0, ...live.map((d) => d.match ? 1 : Math.max(0, ...open(d).filter((o) => d.fits && d.fits.has(o) && d.fits.get(o).any).map((o) => (1 - apart(d.chip, o) / REACH) * 0.7)))));
     let busy = false;
     for (const c of chips) {
       const suits = live.some((d) => d.chip !== c && d.fits && d.fits.has(c) && d.fits.get(c).any) || !!hint && hint.fits.has(c) && hint.fits.get(c).any, choosy = !c.held && !suits && live.some((d) => d.fits && [...d.fits.values()].some((f) => f.any)), t = to.get(c) || { x: 0, y: 0 };
+      const told = suits ? live.find((d) => d.chip !== c && d.fits && d.fits.has(c) && d.fits.get(c).any) : null, source = told ? told.fits.get(c) : hint && suits ? hint.fits.get(c) : null, mine = live.find((d) => d.chip === c), goal = mine && mine.match ? fits(mine, mine.match.o) : null;
+      if (source) c.slot = told && told.match && told.match.o === c ? null : source.own;
+      if (source) c.lean = source.lean; else if (goal) c.lean = -goal.lean; else if (!c.fit && !c.glow) c.lean = 0;
       c.fit = (c.fit || 0) + ((suits ? 1 : 0) - (c.fit || 0)) * rate(16);
       c.dim = (c.dim || 0) + ((choosy ? 1 : 0) - (c.dim || 0)) * rate(16);
       if (to.has(c) || c.tx || c.ty) { spring(c, 'x', t.x, dt); spring(c, 'y', t.y, dt); }
@@ -140,8 +168,10 @@ const Snap = (() => {
           for (let i = 0; i < 2; i++) bolt(g, { x: x + (next() - 0.5) * UNIT * 0.3, y: top }, { x: x + (next() - 0.5) * UNIT * 0.3, y: low }, next, wide * 1.4, 1);
           continue;
         }
-        const n = sure ? 3 : power > 0.35 ? 2 : 1;
-        for (let i = 0; i < n; i++) { const luck = next(), [p, q] = ends(a, b, next); if (still.matches || luck < 0.4 + power) bolt(g, p, q, next, wide * (0.65 + 0.6 * power), power); }
+        const n = sure ? 3 : power > 0.35 ? 2 : 1, lean = d.fits.has(o) ? d.fits.get(o).lean : 0, astray = lean && beside(a, b) && Math.sign(a.x - b.x) !== lean;
+        for (let i = 0; i < n; i++) { const luck = next(), [p, q] = ends(a, b, next);
+          if (astray) Object.assign(q, { x: b.x + lean * b.w * (0.36 + next() * 0.12), y: b.y + (i % 2 ? 1 : -1) * b.h / 2 });
+          if (still.matches || luck < 0.4 + power) bolt(g, p, q, next, wide * (0.65 + 0.6 * power), power); }
       }
     }
     g.restore();
@@ -149,6 +179,21 @@ const Snap = (() => {
   function halo(g, c, w, r, alpha) {
     const beat = still.matches ? 1 : 0.85 + 0.15 * Math.sin(performance.now() / 170), lit = Math.max((c.fit || 0) * 0.85 * beat, on ? c.glow || 0 : 0);
     if (lit <= 0) return;
+    const lean = c.lean || 0;
+    if (lean && c.slot && !c.held) {
+      const wide = c.h * 0.6, gap = 10, tone = shade(colourOf(c.slot) || '#888888', document.documentElement.dataset.theme === 'dark' ? 0.3 : 0);
+      g.beginPath();
+      g.roundRect(lean < 0 ? -gap - wide : w + gap, c.h * 0.06, wide, c.h * 0.88, rounded(c.slot) ? c.h * 0.22 : c.h * 0.08);
+      g.fillStyle = tone;
+      g.globalAlpha = alpha * lit * 0.3;
+      g.fill();
+      g.lineWidth = 2.6;
+      g.setLineDash([7, 5]);
+      g.strokeStyle = tone;
+      g.globalAlpha = alpha * lit;
+      g.stroke();
+      g.setLineDash([]);
+    }
     for (const [out, wide, part, tone] of [[6, 10, 0.26, GLOW], [3.6, 4.6, 0.9, GLOW], [3.6, 2.4, 1, CORE]]) {
       g.beginPath();
       g.roundRect(-out, -out, w + out * 2, c.h + out * 2, r + out);

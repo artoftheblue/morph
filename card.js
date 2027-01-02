@@ -6,7 +6,7 @@ const Card = (() => {
   const ROLE = { prefix: 'prefix', suffix: 'suffix', infix: 'link', root: 'root', form: 'ending', unknown: 'unknown' };
   const FORM = {
     pl: ['plural', 'More than one.', 'cat → cats, child → children'],
-    s3: ['he/she form', 'What he, she or it does.', 'go → goes, try → tries'],
+    s3: ['he/she/it form', 'What he, she or it does.', 'go → goes, try → tries'],
     ing: ['-ing form', 'An action that is going on, or the activity itself.', 'run → running, make → making'],
     ed: ['past', 'An action that is finished.', 'walk → walked, go → went'],
     en: ['past participle', 'Used after “have” or “be”, or to describe something.', 'break → broken, write → written'],
@@ -14,9 +14,10 @@ const Card = (() => {
     est: ['superlative', 'Ahead of all the others.', 'big → biggest, good → best'],
     "'s": ['possessive', 'Belongs to someone or something.', 'teacher → teacher’s, teachers → teachers’'],
   };
-  const OF = { pl: 'plural of', s3: 'he/she form of', ing: '-ing form of', ed: 'past of', en: 'past participle of', er: 'comparative of', est: 'superlative of', "'s": 'possessive of' };
+  const OF = { pl: 'plural of', s3: 'he/she/it form of', ing: '-ing form of', ed: 'past of', en: 'past participle of', er: 'comparative of', est: 'superlative of', "'s": 'possessive of' };
   const files = new Map();
-  let index = null, turn = 0;
+  let index = null, turn = 0, charted = false;
+  try { charted = localStorage.getItem('morpholizer-family-graph') === '1'; } catch (_) {}
 
   const json = (url) => download(url, 'json', 3, 300);
   function find(id) {
@@ -41,10 +42,11 @@ const Card = (() => {
     return q;
   }
 
-  function say(word) {
+  function say(word, lang) {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(word);
-    u.lang = 'en-GB';
+    const u = new SpeechSynthesisUtterance(word), voices = speechSynthesis.getVoices(), voice = voices.find((v) => v.lang.replace('_', '-') === lang);
+    u.lang = lang;
+    if (voice) u.voice = voice;
     u.rate = 0.9;
     speechSynthesis.speak(u);
   }
@@ -93,60 +95,132 @@ const Card = (() => {
     return [make('h3', '', 'forms'), table];
   }
 
-  function soundLine(info) {
-    const line = make('p', 'sound');
-    if (info.uk) line.append(make('span', '', 'UK'), ' ' + info.uk + ' ');
-    if (info.us) line.append(make('span', '', 'US'), ' ' + info.us);
-    if (info.p) line.append(info.p);
+  const SPEAKER = '<svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'.replace(/500/g, '5');
+  function soundLine(word, info) {
+    const line = make('p', 'sound'), speaks = 'speechSynthesis' in window;
+    const one = (name, text, lang) => {
+      const part = make('span', 'voice');
+      if (name) part.append(make('small', '', name));
+      if (text) part.append(make('span', 'said', text));
+      if (speaks) { const b = button('', () => say(word, lang), 'say'); b.innerHTML = SPEAKER; b.title = 'Listen'; b.setAttribute('aria-label', name ? `Listen, ${name}` : 'Listen'); part.append(b); }
+      line.append(part);
+    };
+    if (info && info.uk) one('UK', info.uk, 'en-GB');
+    if (info && info.us) one('US', info.us, 'en-US');
+    if (info && info.p) one('', info.p, 'en-GB');
+    if (!line.childNodes.length) one('', '', 'en-GB');
     return line;
   }
+  const KIN = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7.500 12C12.500 12 11 5.500 16.500 5.500M7.500 12H17M7.500 12C12.500 12 11 18.500 16.500 18.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g fill="currentColor"><circle cx="5.500" cy="12" r="3.400"/><circle cx="18.500" cy="5" r="2.700"/><circle cx="19" cy="12" r="2.700"/><circle cx="18.500" cy="19" r="2.700"/></g></svg>'.replace(/(\d)00/g, '$1');
 
-  function jobRow(jobs) {
-    const row = make('div', 'jobs');
-    for (const { p, on, run } of jobs) { const b = button(p.base ? `${OF[p.form]} ${p.base}` : p.form === 'pl' ? 'plural ending' : p.form === 's3' ? 'verb ending' : p.k === 'prefix' ? p.t : Suggest.kind(p), run); b.setAttribute('aria-pressed', on); row.append(b); }
-    if (jobs[0].p.k === 'prefix') { row.classList.add('grid'); row.classList.toggle('odd', jobs.length > 5 && jobs.length % 2 > 0); row.style.setProperty('--across', jobs.length < 6 ? jobs.length : Math.ceil(jobs.length / 2)); }
-    else if (jobs.length > 4 || [...row.children].reduce((n, b) => n + b.textContent.length, 0) > 34) row.classList.add('many');
-    return row;
+  const fitted = new ResizeObserver((list) => { for (const { target } of list) target.fit(); });
+  function jobRow(jobs, spellings, moved) {
+    const box = make('div', 'kinds'), row = make('div', 'jobs'), drop = make('select');
+    const name = ({ p }) => spellings ? p.t : p.base ? `${OF[p.form]} ${p.base}` : p.form === 'pl' ? 'plural ending' : p.form === 's3' ? 'verb ending' : Suggest.kind(p);
+    for (const [i, job] of jobs.entries()) {
+      const b = button(name(job), job.run), choice = make('option', '', name(job));
+      b.setAttribute('aria-pressed', job.on);
+      choice.value = i;
+      choice.selected = job.on;
+      row.append(b);
+      drop.append(choice);
+    }
+    drop.setAttribute('aria-label', spellings ? 'Spelling' : 'Kind of word');
+    drop.onchange = () => jobs[drop.value].run();
+    box.append(row, drop);
+    box.fit = () => { const was = box.classList.contains('slim'), slim = row.offsetWidth > box.clientWidth; if (slim !== was) { box.classList.toggle('slim', slim); moved(); } };
+    fitted.observe(box);
+    return box;
+  }
+  function jobRows(jobs, moved) {
+    const now = jobs.find((j) => j.on), group = ({ p }) => p.k === 'prefix' ? 'prefix' : p.k === 'form' ? p.form : null, own = now && group(now) ? jobs.filter((j) => group(j) === group(now)) : [];
+    const kinds = jobs.filter((j) => !group(j) || (own.includes(j) ? j === now : jobs.find((q) => group(q) === group(j)) === j));
+    return [kinds.length > 1 && jobRow(kinds, false, moved), own.length > 1 && jobRow(own, true, moved)].filter(Boolean);
   }
 
-  function show(node, p, actions, add, moved, jobs = []) {
+  let shrink = () => false;
+  function show(node, p, actions, add, moved, jobs = [], spelt = []) {
+    shrink = () => false;
     const mine = ++turn;
+    fitted.disconnect();
     node.textContent = '';
+    node.classList.remove('charted');
     const body = make('div', 'body');
     const head = make('header');
     head.append(make('h2', '', p.t));
-    const speaks = p.k === 'word' && 'speechSynthesis' in window;
-    if (speaks) {
-      const b = button('', () => say(p.t), 'say');
-      b.setAttribute('aria-label', 'Listen');
-      b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-      head.append(b);
-    }
     body.append(head);
-    if (jobs.length) body.append(jobRow(jobs));
+    if (jobs.length) body.append(...jobRows(jobs, moved));
+    if (spelt.length) body.append(jobRow(spelt, true, moved));
     const top = body.childNodes.length;
     const base = p.k === 'word' ? lemma(p) : null;
     const key = base ? base.t : p.parts.length === 1 ? p.parts[0] : null;
     const roots = [...new Set((base || p).parts.filter((x) => Morph.role(x) === 'root'))].slice(0, 2);
     const fill = (info, infos, state) => {
       while (body.childNodes.length > top) body.lastChild.remove();
-      if (info && p.k === 'word' && !p.form) body.append(soundLine(info));
+      while (head.childNodes.length > 1) head.lastChild.remove();
+      if (charted && state === 'Loading…' && roots.length) return;
+      if (p.k === 'word' && state !== 'Loading…') body.append(soundLine(p.t, p.form && p.t !== p.base ? null : info));
       if (p.k === 'word' && p.form) body.append(make('p', 'note', `${OF[p.form]} ${p.base}`));
       if (p.parts.length > 1) body.append(partRows(p, infos));
-      if (p.k === 'form') for (const f of p.t === '-s' && !p.origin ? ['pl', 's3'] : [p.form]) body.append(make('h3', '', FORM[f][0]), make('p', '', FORM[f][1]), make('q', '', FORM[f][2]));
+      if (p.k === 'form') for (const f of (p.form === 'pl' || p.form === 's3') && !p.origin && !jobs.length ? ['pl', 's3'] : [p.form]) body.append(make('h3', '', FORM[f][0]), make('p', '', FORM[f][1]), make('q', '', FORM[f][2]));
       else if (p.k === 'unknown') body.append(make('p', 'note', 'Not in the word list.'));
       else if (state) body.append(make('p', 'note', state));
       if (info && info.m && p.parts.length === 1) body.append(make('p', 'note', jobs.length ? info.m.replace(/ \(also [^)]*\)$/, '') : info.m));
       if (info) body.append(...definitions(info, p.k === 'word' && !p.form ? Suggest.kind(p) : ''));
       if (base) body.append(...formTable(base.t));
       if (info && info.y) body.append(make('h3', '', 'similar words'), make('p', '', info.y.join(', ')));
-      const family = [];
-      const lists = roots.map((r) => (infos.get(r) || {}).f || []);
-      for (let i = 0; i < 14 && family.length < 12; i++) for (const l of lists) if (l[i] && l[i] !== p.t && l[i] !== key && !family.includes(l[i])) family.push(l[i]);
+      const family = infos.size ? [...new Set(roots.flatMap((r) => Graph.words(r)))].filter((w) => w !== p.t && w !== key) : [];
       if (family.length) {
-        const box = make('div', 'family');
-        for (const w of family) { const b = button(w, null); add(w, b); box.append(b); }
-        body.append(make('h3', '', 'word family'), box);
+        const small = innerWidth < 720, chart = charted, turn = () => { charted = !chart; try { localStorage.setItem('morpholizer-family-graph', charted ? '1' : ''); } catch (_) {} fill(info, infos, state); node.scrollTop = body.scrollTop = 0; body.scrollLeft = 0; moved(); }, turnTo = button('', turn, 'kin');
+        turnTo.innerHTML = KIN;
+        turnTo.title = 'Word family';
+        turnTo.setAttribute('aria-label', 'Word family');
+        turnTo.setAttribute('aria-pressed', chart);
+        head.append(turnTo);
+        let box;
+        if (chart) {
+          while (body.childNodes.length > top + (p.k === 'word' ? 1 : 0)) body.lastChild.remove();
+          const made = Graph.draw(p, add, small), zoom = make('div', 'slide'), number = make('input');
+          Object.assign(number, { type: 'text', inputMode: 'numeric', autocomplete: 'off', maxLength: 3 });
+          number.setAttribute('role', 'spinbutton');
+          number.setAttribute('aria-label', 'Zoom');
+          zoom.append(number);
+          box = make('div', 'map');
+          box.append(made.box);
+          node.style.setProperty('--chart', Math.min(made.width, 620) + 54 + 'px');
+          node.style.setProperty('--tall', made.height + 20 + 'px');
+          body.append(box);
+          if (made.kin) { const key = make('p', 'key'); key.innerHTML = '<span><i></i>built from</span><span><i class="kin"></i>same origin</span>'; body.append(key); }
+          let dial = null;
+          const view = Graph.roam(box, made, (k) => { if (dial) dial.show(Math.round(k * 100)); }), tools = make('div', 'zoom');
+          dial = slider(zoom, 5, 200, (n) => view.zoom(n / 100));
+          const vast = button('', () => stretch(!node.classList.contains('vast')), ''), stretch = (on) => { node.classList.toggle('vast', on); vast.textContent = on ? 'Exit full screen' : 'Full screen'; moved(); if (on) view.spread(); else view.start(); };
+          shrink = () => { if (!node.classList.contains('vast')) return false; stretch(false); return true; };
+          tools.append(zoom, button('Whole tree', view.all), vast);
+          node.querySelectorAll('.zoom').forEach((n) => n.remove());
+          node.append(tools);
+          node.classList.add('charted');
+          vast.textContent = node.classList.contains('vast') ? 'Exit full screen' : 'Full screen';
+          moved();
+          if (node.classList.contains('vast')) view.spread(); else view.start();
+          box.fit = view.settle;
+          fitted.observe(box);
+        } else {
+          box = make('div', 'family');
+          const plain = [...new Set(roots.flatMap((r) => Graph.simple(r, 30)))].filter((w) => w !== p.t && w !== key);
+          for (const w of plain.length > 2 ? plain : family.slice(0, 30)) { const b = button(w, null); add(w, b); box.append(b); }
+          const title = make('div', 'kinship'), graph = button('', turn, 'chart');
+          graph.innerHTML = KIN;
+          graph.title = 'Show as a graph';
+          graph.setAttribute('aria-label', 'Show as a graph');
+          title.append(make('h3', '', 'word family'), graph);
+          box.fit = () => { const all = [...box.children]; for (const b of all) b.hidden = false; const lines = [...new Set(all.map((b) => b.offsetTop))].sort((x, y) => x - y); for (const b of all) b.hidden = b.offsetTop > lines[1]; };
+          body.append(title, box);
+          fitted.observe(box);
+        }
+        node.classList.toggle('charted', chart);
+        if (!chart) { node.classList.remove('vast'); node.querySelectorAll('.zoom').forEach((n) => n.remove()); }
+        if (chart) return;
       }
       if (info && info.d) {
         const simple = info.s ? 'simple' : 'en';
@@ -174,5 +248,5 @@ const Card = (() => {
       moved();
     }).catch(() => { if (mine === turn) { fill(null, new Map(), 'The definition could not be loaded.'); moved(); } });
   }
-  return { show, find };
+  return { show, find, shrink: () => shrink() };
 })();

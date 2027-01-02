@@ -1,43 +1,85 @@
 const Boards = (() => {
-  const LIST_KEY = 'morpholizer-boards', LAST_KEY = 'morpholizer-previous', OPEN_KEY = 'morpholizer-open-board';
-  const PRESETS = {
-    'Saying no': ['un- in- dis- non- a-', 'happy fair correct visible possible polite', 'legal regular honest agree sense lucky'],
-    'Making nouns': ['-ness -ment -ion -er -ity -ship', 'kind happy dark move agree enjoy', 'act create teach real friend'],
-    'Making adjectives': ['-ful -less -y -ous -able -ish', 'care hope rain danger fame', 'break wash child help sun'],
-    Plurals: ['+pl +pl +pl', 'cat box baby leaf tomato', 'child mouse tooth man sheep'],
-    'Irregular verbs': ['+ed +en +ing +s3', 'go eat break write take', 'see swim buy think cut'],
-    Comparing: ['+er +est +er +est', 'big happy large good bad', 'far easy beautiful fast'],
-    Compounds: ['sun rain snow fire', 'flower bow man light fall', 'house book work place ball', 'tooth brush foot key board'],
-    'Struct family': ['co- de- in- re- ob- infra-', '^struct', '-ion -ure -or -ive +ed +ing'],
-    'Latin roots': ['trans- ex- re- in- pro- sub-', '^port ^spect ^dict ^scribe ^ject ^duce', '-ion -or -able'],
-    'Greek roots': ['tele- micro- auto- peri-', 'photo ^bio ^geo ^thermo ^astro', 'graph phone scope meter ^log ^nom -y'],
-    'One word, two meanings': ['un- lock -able un- lock -able'],
-    'One spelling, many jobs': ['light play water book', 'run left back hand', 'round fast open well'],
-    'The longest one': ['anti- dis- establish -ment -arian -ism'],
-    'Endings filled in': ['-less -ful -ness -ly -ness -ly', 'mean will excite bless frighten', 'craft state sale sport bee', 'man wax person'],
-    'Mild and gentle': ['^leni', '-ent -ence -ency'],
+  const LIST_KEY = 'morpholizer-boards', LAST_KEY = 'morpholizer-previous', OPEN_KEY = 'morpholizer-open-board', SHOWN_KEY = 'morpholizer-shown-board';
+  const GROUPS = {
+    Endings: {
+      'One and many': ['+pl +pl +pl +pl', 'cat box city leaf hero', 'child mouse foot person', 'sheep fish deer'],
+      'Now and then': ['+s3 +ing +ed +ed +en', 'play stop try panic', 'go eat write take break', 'cut put'],
+      'Big, bigger, biggest': ['+er +er +est +est', 'big happy large thin', 'good bad far', 'funny early'],
+      'Extra letters': ['+ing +ed +er -y -er', 'run stop big sun swim', 'panic traffic', 'question opera drama tobacco', '-aire -ic -ist'],
+      'Missing endings': ['-less -ful -ness -ly -man', 'mean will help excite hurry', 'craft sport state sale person'],
+    },
+    'Prefixes and suffixes': {
+      'Saying no': ['un- dis- mis- non-', 'happy fair kind:a agree like:v', 'understand lead sense stop', 'in-', 'legal possible regular correct visible'],
+      'One prefix, many spellings': ['in- co- ad- sub-', 'legal regular possible', '^rupt ^lect ^nect ^mit', '^cept ^tract ^fect', '^port ^gest ^fer'],
+      'Making nouns': ['-ness -ment -ion -ity -ship -dom', 'kind:a dark:a happy agree enjoy', 'act create real active friend free king'],
+      'Making adjectives': ['-ful -less -y -ous -able -ish', 'care hope rain danger fame', 'enjoy accept child fool sun'],
+      'Making verbs': ['-ify -ise -en en-', 'simple class pure', 'real organ apology', 'dark wide short', 'large courage rich able'],
+      People: ['-er -or -ist -ian -ant -ee', 'teach write run act invent', 'art novel music library', 'assist employ train'],
+    },
+    Roots: {
+      'Latin roots': ['ex- in- re- trans- pro- sub-', '^port ^spect ^dict ^scribe ^ject ^duce', '-ion -or -able'],
+      'Greek roots': ['tele- micro- auto- peri-', 'photo ^bio ^geo ^thermo ^astro', 'graph phone scope meter ^log ^nom -y'],
+      'Receive and reception': ['re- de- co- per- ex- in-', '^ceive ^ceive ^cept ^cept ^cept', '-ion -ive -or -able'],
+      'Building with struct': ['co- de- in- re- ob- infra-', '^struct', '-ion -ure -or -ive +ed +ing'],
+      'Hidden parts': ['re- com- mend', 'post- partum be- cause', 'fore home back -ward', 'advise +ing -ly', 'all one to night break fast'],
+    },
+    'Whole words': {
+      Compounds: ['sun rain snow fire', 'flower bow man light fall', 'house book work place ball', 'tooth brush foot key board'],
+      'Swap the order': ['boat house', 'over turn', 'set up', 'look out', 'hang take work'],
+      'One spelling, many jobs': ['+ing +ed +er -ly -er', 'light play water book', 'run back hand', 'round fast open'],
+      'Two meanings': ['un- lock -able un- lock -able'],
+      Jumbled: ['-ness un- happy', '-able break un-', '-ment agree dis-', '-ly -ful care', '-ion ^struct co- re-', '-ness -less help'],
+      'The longest one': ['-ism dis- -ment establish -arian anti-'],
+    },
+    'Test boards': {
+      Splits: [
+        'amphibious suspicious literal delirious obsequious',
+        'later creation nursery refugee European eighteenth',
+        'arachnodactyly telephone biology democracy appendectomy',
+        'reunification classification helplessness lenient',
+        'salesperson spokesman excitedly affright arrhythmia',
+        'recommend postpartum forward because secret alone advisingly unhappily',
+        'anion coion polyion',
+        'transport describe conception receive television',
+      ],
+      'Changing prefixes': [
+        'impossible irregular illegal immigrate',
+        'connect compose collaborate corrupt cooperate',
+        'attract accept support suggest offer omit effort emit',
+        'divert differ symbol anarchy annihilate',
+        'e-mail dioxide alchemy surname',
+        'im- con- ac- sup- of- ef- dif- sym- an- tran-',
+        'legal sign fright',
+      ],
+      'Tricky endings': [
+        'boxes tries heroes trees values',
+        'running written hidden quizzes bigger',
+        'panicking trafficker questionnaire postquestionnaire tobacconist Congolese operatic',
+        'went children better worst sang mice oxen feet',
+        'cuts left read lead',
+        'sheep fish deer cut box cat',
+        '+pl -es +ed +en -er +er',
+      ],
+      'Kinds to switch': [
+        'round over like past',
+        'ion ly -ly -er -en',
+        'log port light water',
+        'arachno- dactyly music -ology bio -logy',
+        '-ness -less glompf',
+        '-at- -ification ^cept ^amphib',
+      ],
+      'Odd spellings': [
+        "can't I'm it's o'clock fo'c'sle",
+        'iPod Southern café naïve',
+        'far-fetched know-it-all scaredy-cat self-defence',
+        'tooth_fairy ice_cream tooth fairy',
+        'pneumonoultramicroscopicsilicovolcanoconiosis',
+        'floccinaucinihilipilification',
+      ],
+      'Rude words': ['shit fuck ass piss bitch', 'dog chicken bull horse jack dumb smart mind', 'head hole face wit', '-y -er un- +ing +ed +s3'],
+    },
   };
-  const TESTS = {
-    'Edge cases': [
-      'amphibious amphibian suspicious literal delirious obsequious pyromaniac discovery',
-      'later creation nursery refugee European eighteen eighth fully loosen princess',
-      'arachnodactyly telephone biology thermometer democracy paralysis astronaut psychosis appendectomy',
-      'transport describe conception receive admission reunification possibility inspiration television',
-      'workplace desktop babysit crossroads far-fetched know-it-all scaredy-cat tooth_fairy ice_cream self-defence',
-      'salesperson spokesman bridesmaid excitedly makes hopes affright arrhythmia',
-      'impossible irregular illegal immigrate connect compose collaborate corrupt cooperate',
-      'attract accept support suggest offer omit effort emit divert differ symbol anarchy annihilate e-mail',
-      'im- con- ac- sup- of- ef- dif- sym- an- tran-',
-      'went children better worst sang mice oxen cuts left read lead feet',
-      "can't I'm it's o'clock iPod Southern café naïve fo'c'sle",
-      'unlockable biweekly nowadays nevertheless handful website werewolf cranberry',
-      'pneumonoultramicroscopicsilicovolcanoconiosis floccinaucinihilipilification antidisestablishmentarianism',
-      '^cept ^amphib -at- -ification +pl +en -er +er -ology -logy glompf',
-      'mean -less -ful will -ness -i- -ent ^leni shoot star swim pool bake powder',
-      'arachno- dactyly work place dog house tooth fairy music -ology bio -logy late -er',
-    ],
-    'Rude words': ['shit fuck ass piss bitch', 'dog chicken bull horse jack dumb smart mind', 'head hole face wit', '-y -er un- +ing +ed +s3'],
-  };
+  const PRESETS = Object.assign({}, ...Object.values(GROUPS));
   const node = el('boards');
   let current = '', trouble = '', asking = null;
 
@@ -95,7 +137,7 @@ const Boards = (() => {
     show();
   }
   const openSaved = (b) => swap(() => { placeChips(b.chips); lookAt(b.at); }, b.name || '');
-  const openPreset = (name) => swap(() => { arrange(PRESETS[name] || TESTS[name]); showAll(); snapCamera(); }, '');
+  const openPreset = (name) => { swap(() => { arrange(PRESETS[name]); showAll(); snapCamera(); }, ''); store(SHOWN_KEY, pieces()); };
 
   function setCurrent(name) {
     current = name;
@@ -103,6 +145,9 @@ const Boards = (() => {
   }
   const mark = (list) => JSON.stringify(list.map((c) => [c.p.k, c.p.t, c.p.pos || '', Math.round(c.x), Math.round(c.y)].join('|')).sort());
   const saved = () => all().find((b) => b.name === current);
+  const pieces = () => chips.map((c) => [c.p.k, c.p.t, c.p.pos || ''].join('|')).sort().join();
+  const unsaved = () => { if (!chips.length) return false; const b = saved(); return b ? mark(b.chips) !== mark(snapshot().chips) : stored(SHOWN_KEY, '') !== pieces(); };
+  const leave = (key, to, go) => { if (unsaved()) ask({ kind: 'leave', key, to, go }); else go(); };
   function saveAs(name) {
     const list = all(), was = list.findIndex((b) => b.name === name), entry = { name, ...snapshot() };
     if (was < 0) list.unshift(entry); else list[was] = entry;
@@ -121,8 +166,9 @@ const Boards = (() => {
   function ask(what) {
     asking = what;
     show();
-    const first = node.querySelector('.keep input') || node.querySelector('.asked button:last-child');
-    if (what && first) first.focus({ focusVisible: false });
+    const leaves = what && what.kind === 'leave', first = leaves ? !TOUCH && node.querySelector('.leaving input, .leaving .yes') : node.querySelector('.keep input') || node.querySelector('.asked button:last-child');
+    if (leaves) { node.scrollTop = 0; node.querySelector('.keep').classList.add('called'); }
+    if (what && first) first.focus({ focusVisible: false, preventScroll: leaves });
   }
 
   const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
@@ -163,11 +209,34 @@ const Boards = (() => {
     box.append(make('p', '', text), press(yes, run, 'yes'), press('Cancel', () => ask(null)));
     return box;
   }
+  function leaving() {
+    const form = make('form', 'row leaving'), name = current ? null : make('input'), { go, to } = asking, save = make('button', 'yes', 'Save');
+    save.type = 'submit';
+    form.append(make('p', '', `Save this board before opening ${to}?`));
+    if (name) {
+      Object.assign(name, { maxLength: 40, placeholder: freeName(), autocomplete: 'off', value: asking.name || '' });
+      name.setAttribute('aria-label', 'Board name');
+      form.append(name);
+    }
+    if (asking.taken) form.append(make('p', 'trouble', `${asking.name} already exists`));
+    form.append(save, press('Don’t save', go), press('Cancel', () => ask(null)));
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const wanted = current || name.value.trim() || freeName();
+      if (!current && all().some((b) => b.name === wanted)) { ask({ ...asking, name: wanted, taken: true }); return; }
+      saveAs(wanted);
+      if (!trouble) go();
+    };
+    form.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); ask(null); } };
+    return form;
+  }
+  const isLeaving = (key) => asking && asking.kind === 'leave' && asking.key === key;
   function head(last) {
     const box = make('section', 'keep'), title = make('header'), row = make('div', 'row');
     title.append(make('h3', '', current || 'New board'), make('span', 'state'));
     box.append(title);
-    if (asking && asking.kind === 'name') {
+    if (asking && asking.kind === 'leave') box.append(leaving());
+    else if (asking && asking.kind === 'name') {
       const form = make('form', 'row'), name = make('input'), go = make('button', 'yes', 'Save');
       name.maxLength = 40;
       name.placeholder = freeName();
@@ -183,7 +252,7 @@ const Boards = (() => {
       form.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); ask(null); } };
       form.append(name, go, press('Cancel', () => ask(null)));
       box.append(form);
-    } else if (asking && asking.kind === 'replace') box.append(question(`Replace “${asking.name}” with this board?`, 'Replace', () => saveAs(asking.name)));
+    } else if (asking && asking.kind === 'replace') box.append(question(`Replace ${asking.name} with this board?`, 'Replace', () => saveAs(asking.name)));
     else {
       const update = press('Save changes', () => ask({ kind: 'replace', name: current })), fresh = press(current ? 'Save as new' : 'Save board', () => ask({ kind: 'name' }), current ? '' : 'yes'), back = press('Previous board', () => openSaved(last));
       update.dataset.go = 'update';
@@ -207,13 +276,14 @@ const Boards = (() => {
         if (asking && asking.kind === 'delete' && asking.name === b.name) {
           const row = make('tr', 'saved'), cell = make('td');
           cell.colSpan = 3;
-          cell.append(question(`Delete “${b.name}”?`, 'Delete', () => drop(b.name)));
+          cell.append(question(`Delete ${b.name}?`, 'Delete', () => drop(b.name)));
           row.append(cell);
           body.append(row);
           continue;
         }
-        const row = line(b.name, b.chips.length, () => openSaved(b)), gone = press('×', (e) => { e.stopPropagation(); ask({ kind: 'delete', name: b.name }); }, 'gone'), cell = make('td');
+        const row = line(b.name, b.chips.length, () => leave('saved ' + b.name, b.name, () => openSaved(b))), gone = press('×', (e) => { e.stopPropagation(); ask({ kind: 'delete', name: b.name }); }, 'gone'), cell = make('td');
         row.className = b.name === current ? 'saved now' : 'saved';
+        row.classList.toggle('aimed', !!isLeaving('saved ' + b.name));
         row.dataset.name = b.name;
         gone.setAttribute('aria-label', 'Delete ' + b.name);
         cell.append(gone);
@@ -221,9 +291,13 @@ const Boards = (() => {
         body.append(row);
       }
     }
-    for (const [title, group] of [['Presets', PRESETS], ['Test boards', TESTS]]) {
+    for (const [title, group] of Object.entries(GROUPS)) {
       const body = table(title, false);
-      for (const n in group) body.append(line(n, group[n].join(' ').split(' ').length, () => openPreset(n)));
+      for (const n in group) {
+        const row = line(n, group[n].join(' ').split(' ').length, () => leave('preset ' + n, n, () => openPreset(n)));
+        row.classList.toggle('aimed', !!isLeaving('preset ' + n));
+        body.append(row);
+      }
     }
     node.scrollTop = at;
   }
@@ -261,5 +335,8 @@ const Boards = (() => {
   }
 
   current = stored(OPEN_KEY, '');
-  return { show, tally, scatter, keep, forget: () => { setCurrent(''); if (tab === 'boards') show(); }, open: openPreset, presets: { ...PRESETS, ...TESTS } };
+  const last = () => { const b = stored(LAST_KEY, null); return !!b && Array.isArray(b.chips) && b.chips.length > 0; };
+  function forgetPast() { try { localStorage.removeItem(LAST_KEY); } catch (_) {} if (tab === 'boards') show(); }
+  function dropAll() { store(LIST_KEY, []); setCurrent(''); asking = null; if (tab === 'boards') show(); }
+  return { past: last, forgetPast, dropAll, count: () => all().length, show, tally, scatter, keep, forget: () => { setCurrent(''); if (tab === 'boards') show(); }, open: openPreset, presets: PRESETS };
 })();

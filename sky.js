@@ -1,7 +1,8 @@
 const Sky = (() => {
   const KEY = 'morpholizer-background', CELL = 128, NEAR = 330, FAR = 80, STEP_MS = 50, REST_MS = 120000, EACH = 4;
-  const TONES = ['#6BB858', '#AF5F63', '#CAB94C', '#8F5FAF', '#5FA2BC', '#BCA05F', '#74CED9', '#D070A0'];
-  const canvas = document.getElementById('sky'), LINE = [138, 141, 187].map((v) => v / 255), PAINT = TONES.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255));
+  const TONES = ['#6BB858', '#AF5F63', '#CAB94C', '#8F5FAF', '#5FA2BC', '#BCA05F', '#74CED9', '#D070A0'], parts = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+  const canvas = document.getElementById('sky'), LINE = [138, 141, 187].map((v) => v / 255), PAINT = TONES.map(parts);
+  let thread = '#8a8dbb';
   let gl = null, g = null, data = new Float32Array(9 * 6 * 4000), used = 0, pen = null;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const cells = new Map();
@@ -85,7 +86,7 @@ const Sky = (() => {
     const d = canvas.width / w, mx = (area.l + area.r) / 2, my = (area.t + area.b) / 2, rx = (area.r - area.l) / 2, ry = (area.b - area.t) / 2;
     const edge = (px, py) => Math.max(Math.abs(px - mx) / rx, Math.abs(py - my) / ry);
     used = 0;
-    if (g) { g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineWidth = 1; g.strokeStyle = '#8a8dbb'; }
+    if (g) { g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.lineWidth = 1; g.strokeStyle = thread; }
     for (let l = Math.ceil(Math.log2(FAR / CELL / k)); CELL * 2 ** l * k < NEAR; l++) {
       const size = CELL * 2 ** l, px = size * k, ink = smooth(FAR, FAR * 1.6, px) * (1 - smooth(NEAR * 0.55, NEAR, px)), reach = px * 1.08;
       if (ink < 0.03) continue;
@@ -140,9 +141,15 @@ const Sky = (() => {
     try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (_) {}
     paint();
   }
+  function dress(line, tones) {
+    line.forEach((v, i) => { LINE[i] = v / 255; });
+    thread = `rgb(${line.join()})`;
+    TONES.forEach((_, i) => { TONES[i] = tones[i % tones.length]; PAINT[i] = parts(TONES[i]); });
+    paint();
+  }
   let kept = null;
   try { kept = localStorage.getItem(KEY); } catch (_) {}
   set(kept !== '0');
   drift();
-  return { paint, set, start: () => { awake = awake || performance.now(); setTimeout(() => { paint(); canvas.classList.add('on'); }, 60); }, get on() { return on; }, get painted() { return last; } };
+  return { paint, set, dress, start: () => { awake = awake || performance.now(); setTimeout(() => { paint(); canvas.classList.add('on'); }, 60); }, get on() { return on; }, get painted() { return last; } };
 })();
